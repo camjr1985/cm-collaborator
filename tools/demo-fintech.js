@@ -56,7 +56,7 @@
       SL: function (x, y, w, h, text, color, fs) { const o = { type: "shape", shape: "rect", align: "left", x: x, y: y, w: w, h: h, text: text || "", color: color || "#ffffff", tcolor: "#1c2033" }; if (fs) o.fs = fs; return push(o); },
       A: function (from, to) { return push({ type: "arrow", from: from, to: to, x1: 0, y1: 0, x2: 0, y2: 0, color: "#3B4A6B", route: "elbow", head: true }); },
       H: function (x, y, w, title, sub) {
-        const hh = sub ? 112 : 84;
+        const hh = sub ? (sub.length > 160 ? 140 : 112) : 84;
         push({ type: "shape", shape: "rect", x: x, y: y, w: w, h: hh, text: "", color: "#0E1A33", tcolor: "#ffffff", brand: true });
         push({ type: "shape", shape: "rect", x: x, y: y + hh, w: w, h: 6, text: "", color: "#2CC4B3", tcolor: "#0E1A33", brand: true });
         push({ type: "text", x: x + 36, y: y + 20, w: Math.min(w - 72, 1300), fs: 34, text: title, color: "#ffffff" });
@@ -261,9 +261,9 @@
   ];
   function boardRoteiro(owner) {
     const k = kit(owner);
-    const y = k.H(0, 0, 1900, "Roteiro da apresentação – VerdePay (fintech fictícia)", "Siga os passos na ordem e marque cada item. Tempo total: cerca de 30 minutos. Antes de começar: entre na conta, confirme o idioma PT-BR e deixe o planejamento e a central de operações abertos em outras abas.") + 40;
+    const y = k.H(0, 0, 1900, "Roteiro da apresentação – VerdePay (fintech fictícia)", "Siga os passos na ordem e marque cada item. Tempo total: cerca de 30 minutos. Antes de começar: entre na conta, confirme o idioma PT-BR e deixe o planejamento e a central de operações abertos em outras abas.") + 70;
     STEPS.forEach(function (s, i) {
-      const x = (i % 2) * 960, yy = y + Math.floor(i / 2) * 300;
+      const x = (i % 2) * 960, yy = y + Math.floor(i / 2) * 330;
       k.F(x, yy, 920, 270, s[0], i >= 6 && i <= 11 ? BG.teal : BG.navy);
       k.SL(x + 24, yy + 50, 872, 56, s[1], "#ffffff", 16);
       k.SL(x + 24, yy + 114, 872, 70, s[2], BG.yellow, 16);
@@ -273,7 +273,7 @@
   }
   function boardConcepcao(owner) {
     const k = kit(owner);
-    let y = k.H(0, 0, 2000, "Concepção – visão do produto e Lean Canvas", "A VerdePay é uma fintech FICTÍCIA, usada para demonstração: conta digital PJ para MEIs e pequenas empresas. Discovery em maio de 2026.") + 30;
+    let y = k.H(0, 0, 2000, "Concepção – visão do produto e Lean Canvas", "A VerdePay é uma fintech FICTÍCIA, usada para demonstração: conta digital PJ para MEIs e pequenas empresas. Discovery em maio de 2026.") + 70;
     k.SL(0, y, 2000, 90, "Visão: “Ser o caixa do pequeno negócio brasileiro: abrir a conta em minutos, receber por Pix e boleto sem tarifa escondida e saber, todos os dias, quanto sobra no fim do mês.”", BG.teal, 22);
     y += 120;
     const W = 380, H = 420, gap = 25;
@@ -287,19 +287,19 @@
       k.F(x, y, W, H, c[0], c[1]);
       c[2].forEach(function (t, j) { k.S(x + 20 + (j % 2) * 175, y + 50 + Math.floor(j / 2) * 150, t, c[3], 165, 135); });
     });
-    y += H + gap;
+    y += H + 60;
     [["Métricas-chave", BG.orange, ["Contas ativas", "Volume de Pix recebido", "Ativação em 7 dias", "Taxa de fraude"], C.orange, 1], ["Canais", BG.teal, ["Indicação com bônus", "Associações comerciais", "Lojas de aplicativos e redes sociais"], C.teal, 3]].forEach(function (c) {
       const x = c[4] * (W + gap);
       k.F(x, y, W, 330, c[0], c[1]);
       c[2].forEach(function (t, j) { k.S(x + 20 + (j % 2) * 175, y + 50 + Math.floor(j / 2) * 140, t, c[3], 165, 125); });
     });
-    y += 360;
+    y += 390;
     const half = 985;
     k.F(0, y, half, 260, "Estrutura de custos", BG.gray);
     ["Nuvem e processamento", "Parceiros: emissor do cartão e bureau de KYC", "Time de produto e tecnologia", "Marketing de aquisição"].forEach(function (t, j) { k.S(20 + j * 240, y + 60, t, C.gray, 220, 130); });
     k.F(half + 30, y, 2000 - half - 30, 260, "Fontes de receita", BG.green);
     ["Tarifa por boleto pago (R$ 1,90)", "Intercâmbio do cartão de débito", "Antecipação de recebíveis (2027)", "Plano Pro com relatórios avançados"].forEach(function (t, j) { k.S(half + 50 + j * 240, y + 60, t, C.green, 220, 130); });
-    y += 300;
+    y += 330;
     k.F(0, y, 2000, 300, "Hipóteses e validação (discovery, maio de 2026)", BG.white);
     [["✅ Validada: 72% dos 40 MEIs entrevistados pagam tarifa mensal e querem trocar de banco", C.green], ["✅ Validada: abrir a conta sem ir à agência é decisivo para 8 em cada 10", C.green], ["✅ Validada: cobrar com Pix QR reduz a inadimplência (teste com 15 negócios)", C.green], ["🧪 Em teste: o dono quer a previsão de saldo para 30 dias", C.yellow], ["🧪 Em teste: antecipação de recebíveis com taxa abaixo de 2,5% ao mês", C.yellow], ["❌ Descartada: maquininha física própria no lançamento", C.red]].forEach(function (h, j) { k.S(20 + j * 325, y + 60, h[0], h[1], 305, 200); });
     return toData(k.out);
@@ -323,7 +323,7 @@
   ];
   function boardPersona(owner) {
     const k = kit(owner);
-    const y = k.H(0, 0, 2220, "Mapa de persona – para quem a VerdePay existe", "Três personas fictícias, construídas a partir de 40 entrevistas da discovery (maio de 2026).") + 30;
+    const y = k.H(0, 0, 2220, "Mapa de persona – para quem a VerdePay existe", "Três personas fictícias, construídas a partir de 40 entrevistas da discovery (maio de 2026).") + 70;
     PERSONAS.forEach(function (p, i) {
       const x = i * 750, W = 720;
       k.F(x, y, W, 1360, p.name, [BG.yellow, BG.blue, BG.purple][i]);
@@ -339,7 +339,7 @@
   }
   function boardStoryMap(owner) {
     const k = kit(owner);
-    let y = k.H(0, 0, 2300, "Construção do backlog – story map", "Jornada do cliente → atividades → histórias, fatiadas em releases. Cada nota amarela é uma história do planejamento “VerdePay · App Conta PJ”.") + 30;
+    let y = k.H(0, 0, 2300, "Construção do backlog – story map", "Jornada do cliente → atividades → histórias, fatiadas em releases. Cada nota amarela é uma história do planejamento “VerdePay · App Conta PJ”.") + 70;
     const ACT = [
       ["Abrir a conta", [["Cadastro com CNPJ", "Prova de vida (selfie)", "Análise KYC/KYB"], ["Convidar sócios e permissões", "Abertura em menos de 10 min"], ["Empresas com dois ou mais sócios"]]],
       ["Movimentar dinheiro", [["Saldo e extrato", "Enviar Pix por chave", "Comprovantes em PDF"], ["Pix copia e cola e QR", "Agendamento de Pix", "Devolução de Pix (MED)"], ["Open Finance: saldo de outros bancos"]]],
@@ -356,14 +356,14 @@
     REL.forEach(function (r, ri) {
       k.F(0, y, 2260, 470, r[0], r[1]);
       ACT.forEach(function (a, i) { (a[1][ri] || []).forEach(function (t, j) { k.S(30 + i * CW + (j % 2) * 165, y + 50 + Math.floor(j / 2) * 140, t, C.yellow, 155, 125); }); });
-      y += 500;
+      y += 530;
     });
     k.SL(0, y, 2260, 70, "Corte de escopo: maquininha física e conta PF ficaram fora do roadmap (hipótese descartada na discovery). Priorização: MoSCoW e valor × esforço no refinamento semanal com o PO.", BG.yellow, 18);
     return toData(k.out);
   }
   function boardRetro(owner) {
     const k = kit(owner);
-    let y = k.H(0, 0, 2200, "Retrospectivas e planos de ação", "Quatro retrospectivas do projeto. Cada ação tem dono e prazo e é acompanhada no planejamento, no épico “Melhoria contínua: ações das retrospectivas”.") + 30;
+    let y = k.H(0, 0, 2200, "Retrospectivas e planos de ação", "Quatro retrospectivas do projeto. Cada ação tem dono e prazo e é acompanhada no planejamento, no épico “Melhoria contínua: ações das retrospectivas”.") + 70;
     const ST = { done: "✅ Concluída", doing: "🔄 Em andamento", todo: "⏳ A fazer" };
     RETROS.forEach(function (r) {
       k.F(0, y, 2200, 440, "Retrospectiva da Sprint " + r.s + " (" + br(sStart(r.s)) + " a " + br(sEnd(r.s)) + ") · Objetivo: " + GOALS[r.s], BG.white);
@@ -374,26 +374,26 @@
       });
       k.T(1580, y + 50, "✅ Ações (dono · prazo)", 19, 600);
       r.actions.forEach(function (a, j) { k.SL(1580, y + 90 + j * 150, 600, 135, a[0] + "\nDono: " + T[a[1]].name + " · Prazo: Sprint " + a[2] + " (" + br(sEnd(a[2])) + ")\n" + ST[a[3]], a[3] === "done" ? BG.green : a[3] === "doing" ? BG.yellow : BG.gray, 16); });
-      y += 470;
+      y += 520;
     });
-    k.F(0, y, 2200, 120 + RETROS.length * 2 * 36, "Plano de ação consolidado", BG.navy);
+    k.F(0, y, 2200, 90 + RETROS.length * 2 * 30, "Plano de ação consolidado", BG.navy);
     const lines = []; RETROS.forEach(function (r) { r.actions.forEach(function (a) { lines.push(ST[a[3]] + "   " + a[0] + " — " + T[a[1]].name + " — Sprint " + a[2] + " (origem: retrospectiva da Sprint " + r.s + ")"); }); });
     k.T(30, y + 60, lines.join("\n"), 18, 2140);
     return toData(k.out);
   }
   function boardCapacidade(owner, st) {
     const k = kit(owner);
-    let y = k.H(0, 0, 2200, "Big numbers e capacidade da equipe", "Resultados de seis meses de projeto (13 sprints fechadas, de 01/06 a 27/11/2026) e a capacidade da Sprint 14 (" + br(sStart(14)) + " a " + br(sEnd(14)) + ").") + 30;
+    let y = k.H(0, 0, 2200, "Big numbers e capacidade da equipe", "Resultados de seis meses de projeto (13 sprints fechadas, de 01/06 a 27/11/2026) e a capacidade da Sprint 14 (" + br(sStart(14)) + " a " + br(sEnd(14)) + ").") + 70;
     const tiles = [
       [nf(st.sprints), "sprints fechadas"], [nf(st.spDone), "story points entregues"], [nf(st.vel, 1), "SP por sprint (média)"], [nf(st.predict, 0) + "%", "previsibilidade (entregue ÷ comprometido)"],
       [nf(st.stories), "histórias entregues"], [nf(st.bugs), "bugs corrigidos"], [nf(st.lead, 1) + " dias", "lead time médio"], [nf(st.cycle, 1) + " dias", "cycle time médio"],
       ["11,2 mil", "contas ativas"], ["99,91%", "disponibilidade do Pix"], ["3 de 5", "marcos entregues"], ["88%", "P1 resolvidos no SLA"]
     ];
-    tiles.forEach(function (t, i) { const x = (i % 4) * 550, yy = y + Math.floor(i / 4) * 170; k.Sh(x, yy, 520, 150, "rect", t[0] + "\n" + t[1], i < 8 ? "#0E1A33" : "#16264A", "#ffffff"); });
-    y += 3 * 170 + 30;
+    tiles.forEach(function (t, i) { const x = (i % 4) * 550, yy = y + Math.floor(i / 4) * 170; k.Sh(x, yy, 520, 150, "rect", t[0] + "\n" + t[1], i < 8 ? "#0E1A33" : "#16264A", "#ffffff"); k.out[k.out.length - 1].fs = 26; });
+    y += 3 * 170 + 70;
     k.F(0, y, 2200, 300, "Velocidade por sprint (story points entregues × comprometidos)", BG.white);
     st.perSprint.forEach(function (v, i) { k.SL(20 + i * 166, y + 60, 156, 210, "Sprint " + (i + 1) + "\n\nEntregue: " + v + "\nComprometido: " + st.committed[i] + (v < st.committed[i] ? "\n↪ sobra para a seguinte" : ""), v < st.committed[i] ? BG.yellow : BG.green, 15); });
-    y += 330;
+    y += 370;
     const CAP = [
       ["Marina Souza", T.marina.title, "10", "80%", 8, 8, "✅ 100%"],
       ["Bruno Teixeira", T.bruno.title, "10", "80%", 8, 8, "✅ 100%"],
@@ -414,13 +414,13 @@
   }
   function boardServico(owner) {
     const k = kit(owner);
-    let y = k.H(0, 0, 2000, "Do projeto ao serviço – passagem para operação", "Preparada na Sprint 12, com lançamento em 16/10/2026, hypercare de 6 semanas e entrada em serviço em 27/11/2026, seis meses após o início do projeto. A operação roda na central “VerdePay · Central de operações” (ITSM).") + 30;
+    let y = k.H(0, 0, 2000, "Do projeto ao serviço – passagem para operação", "Preparada na Sprint 12, com lançamento em 16/10/2026, hypercare de 6 semanas e entrada em serviço em 27/11/2026, seis meses após o início do projeto. A operação roda na central “VerdePay · Central de operações” (ITSM).") + 70;
     const a = k.Sh(0, y, 470, 110, "rect", "Projeto\n01/06 a 16/10/2026 · Sprints 1 a 10", BG.navy);
     const b = k.Sh(510, y, 470, 110, "rect", "Lançamento e hypercare\n16/10 a 27/11/2026 · time de produto no N3", BG.yellow);
     const c = k.Sh(1020, y, 470, 110, "rect", "Entrada em serviço · 27/11/2026\nA operação assume com SLAs e plantão", BG.green);
     const d = k.Sh(1530, y, 470, 110, "rect", "Serviço + evolução\nCentral de operações + Sprints 14 em diante", "#0E1A33", "#ffffff");
     k.A(a, b); k.A(b, c); k.A(c, d);
-    y += 150;
+    y += 190;
     const W = 640, G = 40;
     [["1. Critérios de prontidão operacional", BG.green, "☑ Teste de carga: 5 mil Pix por minuto com p95 abaixo de 800 ms\n☑ Pentest do app e da API sem falha crítica aberta\n☑ Runbooks dos cenários críticos publicados\n☑ Plantão 24×7 definido (SRE e SOC)\n☑ Backup e restauração testados (RPO de 5 min e RTO de 1 h)\n☑ Aceite formal da operação e do PO"],
       ["2. Monitoramento e alertas", BG.blue, "• Painéis de latência, erros e saturação por serviço\n• SLOs: Pix 99,95% · login 99,9% · cobrança 99,9%\n• Alertas ligados ao orçamento de erro, direto para o plantão\n• SIEM e WAF monitorados pelo SOC\n• Incidente aberto automaticamente na central de operações"],
@@ -429,11 +429,11 @@
       ["5. Runbooks e base de conhecimento", BG.teal, "• Latência alta no banco do Pix\n• Fila de Pix recebido com atraso\n• Certificado TLS perto do vencimento\n• Credential stuffing no login\n• Phishing com a marca VerdePay\n• Contestação de Pix (MED)"],
       ["6. Riscos e continuidade", BG.red, "• Falha do provedor de nuvem: segunda região ativa\n• Falha do parceiro de cartão: aviso no app e fila de reprocessamento\n• Vazamento de dados: plano LGPD, com comunicação à ANPD\n• Fraude em massa: bloqueio preventivo e regra emergencial"]
     ].forEach(function (b2, i) {
-      const x = (i % 3) * (W + G), yy = y + Math.floor(i / 3) * 420;
+      const x = (i % 3) * (W + G), yy = y + Math.floor(i / 3) * 450;
       k.F(x, yy, W, 390, b2[0], b2[1]);
       k.SL(x + 20, yy + 50, W - 40, 320, b2[2], "#ffffff", 17);
     });
-    y += 860;
+    y += 940;
     k.F(0, y, 2000, 230, "Como projeto e serviço continuam ligados", BG.navy);
     k.SL(20, y + 50, 1960, 160, "• O planejamento “VerdePay · App Conta PJ” está ligado à central em ⋯ → Configurações → Projetos + Serviço, e mostra a aba Serviço.\n• Incidentes que exigem código viram itens do planejamento (ex.: bug do extrato na Sprint 14).\n• Problemas geram soluções definitivas no backlog (ex.: réplica de leitura do banco do Pix na Sprint 15; MFA por aplicativo no backlog).\n• Mudanças de produção passam pelo comitê de mudanças (CAB) na central.", "#ffffff", 17);
     return toData(k.out);
