@@ -256,7 +256,7 @@
     ["9. Retrospectivas e planos de ação · 2 min", "Onde: quadro “4 · Retrospectivas e planos de ação”.", "Fale: cada retrospectiva gerou ações com dono e prazo, e elas são acompanhadas no planejamento.", ["Mostrar uma retrospectiva completa", "No planejamento, abrir o épico “Melhoria contínua”"]],
     ["10. Capacidade da equipe · 2 min", "Onde: quadro “5 · Big numbers e capacidade da equipe”.", "Fale: a capacidade da Sprint 14 por pessoa (férias, plantão e foco) comparada ao compromisso e à média histórica.", ["Mostrar a decisão de tirar a conciliação com ERP da sprint"]],
     ["11. Do projeto ao serviço · 3 min", "Onde: quadro “6 · Do projeto ao serviço” e aba Serviço do planejamento.", "Fale: lançamento em 16/10, hypercare de 6 semanas e entrada em serviço em 27/11, seis meses após o início.", ["Mostrar a matriz de escalonamento e os SLAs", "Na aba Serviço, mostrar chamados ligados a itens do planejamento"]],
-    ["12. Central de operações (ITSM) · 3 min", "Onde: central “VerdePay · Central de operações”.", "Fale: incidentes de infraestrutura, aplicação e cibersegurança, com prioridade, SLA, problema, mudança, CMDB e base de conhecimento.", ["Abrir um incidente de cada tipo", "Mostrar o problema e a mudança ligados", "Mostrar o CMDB e um runbook"]],
+    ["12. Central de operações (ITSM) · 3 min", "Onde: central “VerdePay · Central de operações”.", "Fale: incidentes de infraestrutura, aplicação e cibersegurança, com prioridade, SLA, problema, mudança, CMDB e base de conhecimento.", ["Na Fila, clicar em “Todos abertos”", "Abrir um incidente de cada tipo", "Mostrar o problema, a mudança ligada, o CMDB e um runbook"]],
     ["13. Fechamento · 1 min", "Onde: volte a Meus quadros.", "Fale: “Da ideia à execução, organize o trabalho em um só lugar.” Proponha um piloto de 30 dias com um caso real do cliente.", ["Combinar o próximo passo e a data"]]
   ];
   function boardRoteiro(owner) {
@@ -472,16 +472,16 @@
     const R = [
       ["incident", "[Infra] Latência alta no banco de dados do Pix", "O p95 do Pix subiu de 400 ms para 3,2 s às 9h de segunda-feira. Alerta automático do monitoramento. Mitigado com o aumento do pool de conexões; a causa raiz está no PRB-0001.", "high", "high", "resolved", 54, 5, "lucas"],
       ["incident", "[Infra] Nó do cluster Kubernetes indisponível em uma zona", "Um nó ficou indisponível e os pods foram remanejados automaticamente. Sem impacto para os clientes.", "medium", "medium", "closed", 190, 5, "lucas"],
-      ["incident", "[Infra] Certificado TLS da API de cobrança vence em 5 dias", "Alerta preventivo do monitoramento. A renovação está na mudança CHG-0002.", "high", "medium", "doing", 20, 3, "lucas"],
+      ["incident", "[Infra] Certificado TLS da API de cobrança vence em 5 dias", "Alerta preventivo do monitoramento. A renovação está na mudança CHG-0002.", "high", "medium", "doing", 5, 3, "lucas"],
       ["incident", "[Infra] Fila de Pix recebido com atraso de processamento", "Atraso médio de 40 s na notificação de Pix recebido. Consumidores escalados; em acompanhamento.", "high", "high", "doing", 3, 2, "lucas"],
-      ["incident", "[App] Falha no login com biometria no iOS 18.2", "Clientes de iPhone não conseguem entrar com Face ID depois de atualizar o sistema. Contorno: entrar com a senha.", "medium", "high", "doing", 9, 6, "marina"],
+      ["incident", "[App] Falha no login com biometria no iOS 18.2", "Clientes de iPhone não conseguem entrar com Face ID depois de atualizar o sistema. Contorno: entrar com a senha.", "medium", "high", "doing", 5, 6, "marina"],
       ["incident", "[App] Pix QR dinâmico não é gerado para alguns clientes", "Erro ao gerar o QR de cobranças com vencimento no fim de semana. Aguardando exemplos do cliente.", "medium", "medium", "waiting", 30, 3, "camila"],
-      ["incident", "[App] Extrato não carrega em contas com muitos lançamentos", "Tempo esgotado em contas com mais de 5 mil lançamentos. A correção está no planejamento, na Sprint 14.", "medium", "medium", "doing", 70, 1, "bruno", "bugExtrato"],
+      ["incident", "[App] Extrato não carrega em contas com muitos lançamentos", "Tempo esgotado em contas com mais de 5 mil lançamentos. A correção está no planejamento, na Sprint 14.", "medium", "medium", "doing", 20, 1, "bruno", "bugExtrato"],
       ["incident", "[App] Push de compra no cartão chega com atraso", "Notificações com até 10 minutos de atraso. Corrigido na Sprint 13.", "low", "medium", "resolved", 330, 4, "bruno"],
       ["incident", "[App] Erro intermitente ao gerar boletos em lote", "Lotes com mais de 200 boletos falhavam. Corrigido na Sprint 11, durante o hypercare.", "medium", "medium", "closed", 900, 3, "bruno"],
       ["incident", "[Cyber] Credential stuffing na API de login (12 mil tentativas)", "Pico de tentativas de login vindas de 300 IPs. O WAF bloqueou e nenhuma conta foi comprometida. Ver PRB-0003.", "high", "high", "resolved", 120, 6, "patricia"],
-      ["incident", "[Cyber] Campanha de phishing usando a marca VerdePay", "SMS falsos pedem atualização de cadastro. Pedido de derrubada do domínio feito e alerta publicado no app.", "high", "high", "doing", 6, 7, "patricia"],
-      ["incident", "[Cyber] Vulnerabilidade crítica em biblioteca de log do back-end", "Vulnerabilidade crítica (CVE) publicada hoje. Inventário concluído; a correção está na mudança CHG-0004.", "high", "high", "doing", 4, 7, "patricia"],
+      ["incident", "[Cyber] Campanha de phishing usando a marca VerdePay", "SMS falsos pedem atualização de cadastro. Pedido de derrubada do domínio feito e alerta publicado no app.", "high", "high", "doing", 2, 7, "patricia"],
+      ["incident", "[Cyber] Vulnerabilidade crítica em biblioteca de log do back-end", "Vulnerabilidade crítica (CVE) publicada hoje. Inventário concluído; a correção está na mudança CHG-0004.", "high", "high", "doing", 1.5, 7, "patricia"],
       ["incident", "[Cyber] Acesso administrativo fora do horário no console de nuvem", "Alerta do SIEM: login de administrador às 3h. Em verificação com o dono da conta.", "medium", "high", "new", 1, 7, ""],
       ["problem", "Picos de latência no banco do Pix às segundas, 9h", "Causa raiz: as consultas da conciliação concorrem com o Pix. Erro conhecido; a solução definitiva é a réplica de leitura (CHG-0001), planejada na Sprint 15.", "high", "medium", "known", 50, 5, "lucas", "replica"],
       ["problem", "Falhas recorrentes na biometria após atualizações do iOS", "Três incidentes em dois meses. Em análise com o fornecedor do SDK de biometria.", "medium", "medium", "analysis", 8, 6, "marina"],
@@ -491,7 +491,7 @@
       ["change", "WAF com limitação de taxa no login", "Mudança emergencial aplicada após o ataque de credential stuffing.", "high", "high", "implemented", 115, 6, "patricia"],
       ["change", "Atualizar a biblioteca de log vulnerável em todos os serviços", "Mudança emergencial em avaliação pelo comitê de mudanças (CAB): 14 serviços afetados.", "high", "high", "assess", 3, 7, "patricia"],
       ["request", "Acesso de leitura aos logs de produção para a equipe de cobrança", "Acesso temporário por 30 dias para investigar o incidente do Pix QR.", "low", "medium", "approval", 26, 5, ""],
-      ["request", "Novo ambiente de homologação para o parceiro de cartão", "Ambiente isolado para os testes de tokenização da carteira digital.", "medium", "medium", "doing", 60, 5, "lucas"],
+      ["request", "Novo ambiente de homologação para o parceiro de cartão", "Ambiente isolado para os testes de tokenização da carteira digital.", "medium", "medium", "doing", 30, 5, "lucas"],
       ["improvement", "Resposta automática a incidentes de fraude (SOAR)", "Automatizar o bloqueio preventivo e a comunicação com o cliente nos alertas de fraude.", "medium", "low", "approved", 400, 7, "patricia"]
     ];
     const counters = { INC: 0, REQ: 0, TSK: 0, PRB: 0, CHG: 0, IMP: 0 }, records = {}, history = {}, mine = {}, links = {};
