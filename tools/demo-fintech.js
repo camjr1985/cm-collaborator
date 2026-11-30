@@ -438,14 +438,15 @@
     k.SL(20, y + 50, 1960, 160, "• O planejamento “VerdePay · App Conta PJ” está ligado à central em ⋯ → Configurações → Projetos + Serviço, e mostra a aba Serviço.\n• Incidentes que exigem código viram itens do planejamento (ex.: bug do extrato na Sprint 14).\n• Problemas geram soluções definitivas no backlog (ex.: réplica de leitura do banco do Pix na Sprint 15; MFA por aplicativo no backlog).\n• Mudanças de produção passam pelo comitê de mudanças (CAB) na central.", "#ffffff", 17);
     return toData(k.out);
   }
+  // [id, title, builder, gallery kit used for the card preview]
   const BOARDS = [
-    ["verdepay-0-roteiro", "0 · Roteiro da apresentação (checklist)", boardRoteiro],
-    ["verdepay-1-concepcao", "1 · Concepção – visão e Lean Canvas", boardConcepcao],
-    ["verdepay-2-persona", "2 · Mapa de persona", boardPersona],
-    ["verdepay-3-backlog", "3 · Construção do backlog – story map", boardStoryMap],
-    ["verdepay-4-retro", "4 · Retrospectivas e planos de ação", boardRetro],
-    ["verdepay-5-capacidade", "5 · Big numbers e capacidade da equipe", boardCapacidade],
-    ["verdepay-6-servico", "6 · Do projeto ao serviço", boardServico]
+    ["verdepay-0-roteiro", "0 · Roteiro da apresentação (checklist)", boardRoteiro, "betatest"],
+    ["verdepay-1-concepcao", "1 · Concepção – visão e Lean Canvas", boardConcepcao, "leancanvas"],
+    ["verdepay-2-persona", "2 · Mapa de persona", boardPersona, "empathy"],
+    ["verdepay-3-backlog", "3 · Construção do backlog – story map", boardStoryMap, "storymap"],
+    ["verdepay-4-retro", "4 · Retrospectivas e planos de ação", boardRetro, "retro"],
+    ["verdepay-5-capacidade", "5 · Big numbers e capacidade da equipe", boardCapacidade, "piplanning"],
+    ["verdepay-6-servico", "6 · Do projeto ao serviço", boardServico, "process"]
   ];
 
   /* ================= ITSM ================= */
@@ -573,8 +574,10 @@
       u["orgs/" + ORG + "/workspaces/" + WS] = { name: WSNAME };
       u["userOrgs/" + key(owner) + "/" + ORG] = "owner";
       BOARDS.forEach(function (b, i) {
-        u["boards/" + b[0]] = { info: { title: b[1], ws: WS, template: "blank", created: nowTs + i, createdBy: owner }, data: b[2](owner, P.stats) };
-        u["workspaces/" + WS].boards[b[0]] = { title: b[1], template: "blank", created: nowTs + i };
+        const tpl = window.MB_KITS && window.MB_KITS[b[3]] ? b[3] : "blank", bd = b[2](owner, P.stats);
+        bd.meta.template = tpl === "blank" ? "blank-v1" : tpl + "-v1";
+        u["boards/" + b[0]] = { info: { title: b[1], ws: WS, template: tpl, created: nowTs - i * 1000, createdBy: owner }, data: bd };
+        u["workspaces/" + WS].boards[b[0]] = { title: b[1], template: tpl, created: nowTs - i * 1000 };
       });
       u["planning/" + PID] = { info: { title: "VerdePay · App Conta PJ", ws: WS, method: "scrum", created: ts("2026-05-25", 9), createdBy: owner, area: "general", demo: true }, data: P.data };
       u["workspaces/" + WS].plannings[PID] = { title: "VerdePay · App Conta PJ", method: "scrum", created: nowTs };
