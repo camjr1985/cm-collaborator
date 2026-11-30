@@ -65,7 +65,7 @@
       }
     };
   }
-  function toData(out) { const st = {}; out.forEach(function (o) { st[o.id] = o; }); return { stickies: st }; }
+  function toData(out) { const st = {}; out.forEach(function (o) { st[o.id] = o; }); return { stickies: st, meta: { template: "blank-v1", bg: "light", created: Date.now() } }; }
 
   /* ================= planning data ================= */
   const S1 = "2026-06-01";
