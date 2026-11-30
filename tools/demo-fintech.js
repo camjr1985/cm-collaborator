@@ -553,7 +553,8 @@
     if (!member) return Promise.reject(new Error("member e-mail required"));
     team(owner, member);
     const u = {};
-    return load("../assets/js/itsm-core.js").then(function () {
+    // the ITSM rules only let counters grow, so a re-run removes the demo centre first
+    return load("../assets/js/itsm-core.js").then(function () { return db.ref("itsm/" + IID).remove().catch(function () { /* first run */ }); }).then(function () {
       const P = buildPlanning(owner, member, nowTs), cen = buildCentre(owner, member, nowTs, P.refs);
       // planning items that came from the ITSM centre
       Object.keys(cen.links).forEach(function (r) { const it = P.data.items[P.refs[r]]; if (it) it.src = { itsm: IID, rec: cen.links[r] }; });
