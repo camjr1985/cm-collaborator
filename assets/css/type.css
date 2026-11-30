@@ -120,6 +120,8 @@ code, kbd, pre { font-family: var(--font-mono); }
 .plan-tile b { display: inline-flex; align-items: center; gap: 8px; }
 .board-card .tpl-pv { position: relative; }
 .modsw-ic[data-m="sst"], .modsw-hic[data-m="sst"] { background: rgba(27,175,122,.14); color: #12804a; }
+.modsw-ic[data-m="security"], .modsw-hic[data-m="security"] { background: rgba(14,26,51,.08); color: #1f3a8a; }
+.mod-tile-ic[data-m="security"] { background: rgba(142,162,255,.16); color: #b9c6ff; }
 .mod-tile-ic[data-m="sst"] { background: rgba(27,175,122,.18); color: #5fd38d; }
 
 /* presentation video of each module (Módulos menu, module gate, home page) */
