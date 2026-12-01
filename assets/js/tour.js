@@ -10,7 +10,7 @@
   const put = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } };
 
   const css = "" +
-    "#cmJg{position:fixed;right:16px;bottom:16px;z-index:900;width:340px;max-width:calc(100vw - 32px);background:#fff;color:#172036;border:1px solid #e3e7ef;border-radius:14px;box-shadow:0 18px 50px rgba(14,26,51,.22);font:var(--fs-13,13px)/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;max-height:calc(100vh - 90px)}" +
+    "#cmJg{position:relative;box-sizing:border-box;margin:16px;width:calc(100% - 32px);max-width:1200px;background:#fff;color:#172036;border:1px solid #e3e7ef;border-radius:14px;box-shadow:0 18px 50px rgba(14,26,51,.22);font:var(--fs-13,13px)/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;max-height:55vh}" +
     "#cmJg header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #e3e7ef;background:linear-gradient(135deg,#0e1a33,#1f4fa3);color:#fff;border-radius:14px 14px 0 0}" +
     "#cmJg header b{font-family:Poppins,sans-serif;font-size:var(--fs-14,14px);display:block}#cmJg header small{opacity:.85}" +
     "#cmJg header button{margin-left:auto;background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:var(--fs-14,14px)}" +
@@ -32,7 +32,7 @@
     "#cmTourTip p{margin:0 0 10px;color:#4a5468}#cmTourTip .r{display:flex;gap:6px;justify-content:flex-end;align-items:center}#cmTourTip .r .x{margin-right:auto;background:none;border:0;color:#626a80;cursor:pointer;padding:0}" +
     "#cmTourTip button.b{border:1px solid #e3e7ef;background:#fff;border-radius:8px;padding:6px 12px;font-weight:600;cursor:pointer}#cmTourTip button.p{background:#2f80ed;border-color:#2f80ed;color:#fff}" +
     "body.cm-touring #cmJg{display:none}" +
-    "@media (max-width:640px){#cmJg{right:8px;left:8px;width:auto;bottom:8px;max-height:58vh}}";
+    "@media (max-width:640px){#cmJg{margin:8px;width:calc(100% - 16px);max-height:58vh}}";
   function style() { if (document.getElementById("cmTourCss")) return; const s = document.createElement("style"); s.id = "cmTourCss"; s.textContent = css; document.head.appendChild(s); }
 
   /* ---------- coach marks ---------- */
@@ -94,11 +94,12 @@
   function journey(cfg) {
     style();
     const K = "cm:jg:" + cfg.key, st = get(K) || {};
+    if (st.min == null) st.min = true;
     let box = document.getElementById("cmJg"), items = cfg.items || [], open = null;
     function draw() {
       const n = items.filter(function (x) { return x.done; }).length, first = items.findIndex(function (x) { return !x.done; });
       if (open == null || (items[open] && items[open].done && open !== first)) open = first;
-      if (!box) { box = document.createElement("section"); box.id = "cmJg"; box.setAttribute("aria-label", L("Guided journey", "Jornada guiada")); document.body.appendChild(box); }
+      if (!box) { box = document.createElement("section"); box.id = "cmJg"; box.setAttribute("aria-label", L("Guided journey", "Jornada guiada")); const app = document.getElementById("app"); document.body.insertBefore(box, app && app.parentNode === document.body ? app : document.body.firstChild); }
       box.className = st.min ? "min" : "";
       box.innerHTML = "<header><span><b>" + esc(cfg.title || L("Guided journey", "Jornada guiada")) + "</b><small>" + n + " " + esc(L("of", "de")) + " " + items.length + " " + esc(L("steps done", "passos concluídos")) + '</small></span><button data-min title="' + esc(st.min ? L("Expand", "Expandir") : L("Minimise", "Minimizar")) + '">' + (st.min ? "▴" : "▾") + '</button><button data-close style="margin-left:4px" title="' + esc(L("Close", "Fechar")) + '">✕</button></header>' +
         '<div class="jg-prog"><i style="width:' + (items.length ? n / items.length * 100 : 0) + '%"></i></div>' +
@@ -108,14 +109,15 @@
           return '<li data-i="' + i + '" class="' + (x.done ? "ok" : "") + (i === open ? " cur" : "") + '"><span class="n">' + (x.done ? "✓" : i + 1) + '</span><span><span class="t">' + esc(x.t) + "</span>" +
             (i === open ? "<p>" + esc(x.d || "") + '</p><button class="jg-go" data-go="' + i + '">' + esc(x.done ? L("Show again", "Mostrar de novo") : L("Show me where ▸", "Mostrar onde ▸")) + "</button>" : "") + "</span></li>";
         }).join("") + "</ol>";
-      box.querySelector("[data-min]").onclick = function () { st.min = !st.min; put(K, st); draw(); };
-      box.querySelector("[data-close]").onclick = function () { st.hidden = 1; put(K, st); hide(); if (cfg.onClose) cfg.onClose(); };
+      box.querySelector("[data-min]").setAttribute("aria-expanded", String(!st.min));
+      box.querySelector("[data-min]").onclick = function () { st.min = !st.min; put(K, st); draw(); box.querySelector("[data-min]").focus(); };
+      box.querySelector("[data-close]").onclick = function () { st.hidden = 1; put(K, st); hide(); if (cfg.onClose) cfg.onClose(); const trigger = cfg.trigger && document.querySelector(cfg.trigger); if (trigger) trigger.focus(); };
       box.querySelectorAll("li[data-i]").forEach(function (li) { li.onclick = function (e) { if (e.target.closest("[data-go]")) return; open = Number(li.dataset.i); draw(); }; });
-      box.querySelectorAll("[data-go]").forEach(function (b) { b.onclick = function () { const it = items[Number(b.dataset.go)]; st.min = 1; put(K, st); draw(); run(it.steps || [], function () { st.min = 0; put(K, st); if (cfg.refresh) items = cfg.refresh() || items; draw(); }); }; });
+      box.querySelectorAll("[data-go]").forEach(function (b) { b.onclick = function () { const it = items[Number(b.dataset.go)]; st.min = 1; put(K, st); draw(); run(it.steps || [], function () { st.min = 1; put(K, st); if (cfg.refresh) items = cfg.refresh() || items; draw(); }); }; });
     }
     function hide() { if (box) { box.remove(); box = null; } }
     const api = {
-      show: function () { st.hidden = 0; put(K, st); draw(); },
+      show: function () { st.hidden = 0; st.min = false; put(K, st); draw(); box.scrollIntoView({ block: "start" }); box.querySelector("[data-min]").focus(); },
       hide: hide,
       update: function (list) { items = list; if (box) draw(); },
       progress: function () { return { done: items.filter(function (x) { return x.done; }).length, total: items.length }; },

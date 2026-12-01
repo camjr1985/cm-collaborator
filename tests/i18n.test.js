@@ -1,6 +1,13 @@
 /* Regression: locale routing, static HTML safety, grammatical titles and legacy CSV contracts. */
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.join(__dirname,'..');
+test('mixed-language guard catches new Portuguese phrases outside the catalogue',async()=>{
+ const {untranslatedSourceLabels}=await import('./mixed-language.mjs');
+ const unknown='Antes de gravar, mostramos uma mensagem nova.';
+ assert.deepEqual(untranslatedSourceLabels([unknown],{},'es'),[unknown]);
+ assert.deepEqual(untranslatedSourceLabels(['Salvar','SLA Incidentes'],{},'en',new Set(['Salvar','SLA Incidentes'])),[]);
+ assert.deepEqual(untranslatedSourceLabels(['Register the employees'],{},'en'),[]);
+});
 function load(locale){const doc={documentElement:{},readyState:'loading',addEventListener(){}};
  const w={};const c={window:w,document:doc,navigator:{language:'en'},location:{search:'?lang='+locale},localStorage:{getItem(){return null;},setItem(){}},URLSearchParams,URL};
  vm.createContext(c);for(const f of ['i18n-es.js','i18n-ui.js','i18n.js','itsm-core.js'])vm.runInContext(fs.readFileSync(path.join(root,'assets/js',f),'utf8'),c);return c;}

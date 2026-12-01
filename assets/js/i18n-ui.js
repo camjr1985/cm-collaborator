@@ -6502,6 +6502,11 @@
     "Search by key, title or requester",
     "Buscar por clave, título o solicitante",
     "Pesquisar por chave, título ou requerente"
+  ],
+  ". Antes de gravar, mostramos o que vai mudar. Para carregar só os SLAs, use o modelo CSV.": [
+    ". Before saving, we show you what will change. To load only the SLAs, use the CSV template.",
+    ". Antes de guardar, te mostramos qué cambiará. Para cargar solo los SLA, utiliza la plantilla CSV.",
+    ". Antes de guardar, mostramos o que vai mudar. Para carregar apenas os SLA, utilize o modelo CSV."
   ]
 };
   window.CM_PTPT = {
@@ -7715,7 +7720,13 @@
   "Papel": "Função",
   "Origem": "Origem",
   "Pessoa": "Pessoa",
-  "Buscar por chave, título ou solicitante": "Pesquisar por chave, título ou requerente"
+  "Buscar por chave, título ou solicitante": "Pesquisar por chave, título ou requerente",
+  "(você)": "(utilizador atual)",
+  "Exporte a lista de convocação": "Exporte a lista de convocatória",
+  "Escolha uma empresa para consultar o plano.": "Selecione uma empresa para consultar o plano.",
+  "Contexto do workspace": "Contexto do workspace",
+  "Este workspace não está disponível no seu acesso de administração.": "Este workspace não está disponível no seu acesso de administração.",
+  ". Antes de gravar, mostramos o que vai mudar. Para carregar só os SLAs, use o modelo CSV.": ". Antes de guardar, mostramos o que vai mudar. Para carregar apenas os SLA, utilize o modelo CSV."
 };
   window.MB_ES = Object.assign(window.MB_ES || {}, {
   "For teams that deliver projects and also run the service: the planning shows the centre's incidents, SLA, problems and changes.": "Para equipos que entregan proyectos y también gestionan el servicio: la planificación muestra los incidentes, SLA, problemas y cambios de la central.",
@@ -8067,7 +8078,16 @@
   "Export the CSV and send it to the leaders/clinic.": "Exporta el CSV y envíalo a los responsables o a la clínica.",
   "Days without accidents, FR/SR, CAT, overdue items and the KPIs of the plannings – the monthly SST meeting starts here.": "Días sin accidentes, índices de frecuencia y gravedad, CAT, vencimientos e indicadores de planificación: empieza aquí la reunión mensual de SST.",
   "The red tiles need attention today.": "Los bloques rojos requieren atención hoy.",
-  "Click here to see the KPIs created in the plannings.": "Haz clic para ver los indicadores creados en las planificaciones."
+  "Click here to see the KPIs created in the plannings.": "Haz clic para ver los indicadores creados en las planificaciones.",
+  "You": "Tú",
+  "(you)": "(tú)",
+  "Export the call list": "Exportar la lista de convocatoria",
+  "Choose a company to review its plan.": "Selecciona una empresa para consultar su plan.",
+  "Workspace context": "Contexto del espacio de trabajo",
+  "This workspace is not available in your administration access.": "Este espacio de trabajo no está disponible en tu acceso de administración.",
+  "Customer journey": "Recorrido del cliente",
+  "Sprint planning": "Planificación del sprint",
+  "System demo": "Demostración del sistema"
 });
   const own = function (o,k) { return Object.prototype.hasOwnProperty.call(o,k); };
   function text(s) {

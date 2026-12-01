@@ -15,19 +15,21 @@
   const ROLES = [["designer", UI("Designer")], ["ux", UI("UX")], ["ui", UI("UI")], ["architect", "Architect"], ["pm", "Product / Project manager"], ["other", "Other"]];
   const FEATURES = [["templates", UI("Templates")], ["sticky", UI("Post-its")], ["frames", UI("Frames")], ["shapes", "Shapes & connectors"], ["media", "Images, GIFs & icons"], ["comments", "Comments & voting"], ["timer", UI("Timer")], ["collab", "Real-time collaboration"]];
 
-  function scale(name, from, to, low, high) {
-    let h = '<div class="fb-scale" role="radiogroup">';
+  let scaleId = 0;
+  function scale(name, from, to, low, high, question) {
+    const endsId = "fbScaleEnds" + (++scaleId);
+    let h = '<div class="fb-scale" role="radiogroup" aria-label="' + esc(t(question)) + '" aria-describedby="' + endsId + '">';
     for (let i = from; i <= to; i++) h += '<label><input type="radio" name="' + name + '" value="' + i + '" required><span>' + i + "</span></label>";
-    return h + '</div><div class="fb-ends"><span>' + esc(t(low)) + "</span><span>" + esc(t(high)) + "</span></div>";
+    return h + '</div><div class="fb-ends" id="' + endsId + '"><span>' + esc(t(low)) + "</span><span>" + esc(t(high)) + "</span></div>";
   }
 
   function html() {
     return '<form class="fb-form" novalidate>' +
       '<div class="fb-q"><div class="fb-l">' + esc(t("What best describes your role?")) + '</div><div class="fb-chips">' +
       ROLES.map(function (r) { return '<label class="chip"><input type="radio" name="role" value="' + r[0] + '" required><span>' + esc(t(r[1])) + "</span></label>"; }).join("") + "</div></div>" +
-      '<div class="fb-q"><div class="fb-l"><b>1.</b> ' + esc(t("Overall, how satisfied are you with CM Collaborator?")) + "</div>" + scale("sat", 1, 5, "Not satisfied", "Very satisfied") + "</div>" +
-      '<div class="fb-q"><div class="fb-l"><b>2.</b> ' + esc(t("How easy was it to create and organise content on the board?")) + "</div>" + scale("ease", 1, 5, "Very hard", "Very easy") + "</div>" +
-      '<div class="fb-q"><div class="fb-l"><b>3.</b> ' + esc(t("How likely are you to recommend CM Collaborator to a colleague?")) + "</div>" + scale("nps", 0, 10, "Not at all likely", "Extremely likely") + "</div>" +
+      '<div class="fb-q"><div class="fb-l"><b>1.</b> ' + esc(t("Overall, how satisfied are you with CM Collaborator?")) + "</div>" + scale("sat", 1, 5, "Not satisfied", "Very satisfied", "Overall, how satisfied are you with CM Collaborator?") + "</div>" +
+      '<div class="fb-q"><div class="fb-l"><b>2.</b> ' + esc(t("How easy was it to create and organise content on the board?")) + "</div>" + scale("ease", 1, 5, "Very hard", "Very easy", "How easy was it to create and organise content on the board?") + "</div>" +
+      '<div class="fb-q"><div class="fb-l"><b>3.</b> ' + esc(t("How likely are you to recommend CM Collaborator to a colleague?")) + "</div>" + scale("nps", 0, 10, "Not at all likely", "Extremely likely", "How likely are you to recommend CM Collaborator to a colleague?") + "</div>" +
       '<div class="fb-q"><div class="fb-l"><b>4.</b> ' + esc(t("Which features did you try?")) + '</div><div class="fb-chips">' +
       FEATURES.map(function (f) { return '<label class="chip"><input type="checkbox" name="feat" value="' + f[0] + '"><span>' + esc(t(f[1])) + "</span></label>"; }).join("") + "</div></div>" +
       '<div class="fb-q"><label class="fb-l" for="fbPain"><b>5.</b> ' + esc(t("What was the biggest difficulty, bug or missing feature?")) + '</label><textarea id="fbPain" name="pain" rows="3" maxlength="4000"></textarea></div>' +
