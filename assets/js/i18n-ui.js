@@ -8091,7 +8091,10 @@
   "Personal": "Personal",
   "no owner": "sin propietario",
   "workspace": "espacio de trabajo",
-  "workspaces": "espacios de trabajo"
+  "workspaces": "espacios de trabajo",
+  "Welcome": "Bienvenida",
+  "Prospecting": "Prospección",
+  "Prospecting e-mail sent": "E-mail de prospección enviado"
 });
   const own = function (o,k) { return Object.prototype.hasOwnProperty.call(o,k); };
   function text(s) {

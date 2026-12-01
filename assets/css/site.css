@@ -857,3 +857,26 @@ div.ov-tile { cursor: default; }
 .np-welcome h3 { margin-top: 0; }
 @media (max-width: 560px) { .np-f .g2 { grid-template-columns: 1fr; } }
 .np-f .g2 input { width: 100%; }
+
+/* Admin – Users & licences table: fixed column widths, no overflow under the sticky "Manage" column */
+@media (min-width: 881px) {
+  .utbl { table-layout: fixed; min-width: 860px; }
+  .utbl col.w-ck { width: 36px; } .utbl col.w-person { width: auto; } .utbl col.w-ws { width: 15%; }
+  .utbl col.w-acc { width: 132px; } .utbl col.w-role { width: 72px; } .utbl col.w-valid { width: 92px; }
+  .utbl col.w-st { width: 140px; } .utbl col.w-mods { width: 96px; } .utbl col.w-mails { width: 118px; } .utbl col.w-go { width: 116px; }
+  .utbl td { overflow: hidden; }
+  .utbl td .lnk-u { max-width: 100%; } .utbl td .lnk-u > span:last-child { min-width: 0; }
+  .utbl td .lnk-u b, .utbl td .lnk-u .muted { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .utbl td.wsn { min-width: 0; max-width: none; overflow-wrap: anywhere; }
+  .utbl td.wsn small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .utbl td.c-mods .lic { display: inline-block; margin: 1px 2px 1px 0; }
+}
+@media (min-width: 881px) and (max-width: 1440px) { .utbl col.w-mails { display: none; } .utbl { min-width: 760px; } }
+@media (min-width: 881px) and (max-width: 1340px) { .utbl col.w-mods { display: none; } }
+@media (min-width: 881px) and (max-width: 1180px) { .utbl col.w-role, .utbl td.c-role, .utbl th.c-role { display: none; } .utbl { min-width: 700px; } }
+.utbl td.acc span { display: block; white-space: nowrap; line-height: 1.45; }
+.utbl td.mails { white-space: normal; }
+.mchip { display: inline-block; white-space: nowrap; font-size: var(--fs-11); line-height: 1.5; padding: 1px 7px; margin: 1px 0; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-3); }
+.mchip.on { color: #5fd38d; border-color: rgba(95,211,141,.35); }
+.mchip.pr { color: #f2d585; border-color: rgba(242,213,133,.4); }
+@media (max-width: 880px) { .utbl colgroup { display: none; } .utbl td.acc span { display: inline; } .utbl td.acc span + span::before { content: " · "; } .mchip { margin-right: 4px; } }
