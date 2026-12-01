@@ -4,7 +4,7 @@
 # Uso: curl -fsSL <site>/itsm/agent/install.sh | sudo bash -s -- --token <TOKEN> --url <URL> [--ports "host:porta,..."] [--services "nginx,postgresql"] [--interval 5]
 #      sudo bash install.sh --uninstall
 set -euo pipefail
-SITE="https://camjr1985.github.io/cm-collaborator/itsm/agent"
+SITE="https://cmcollaborator.com/itsm/agent"
 TOKEN=""; URL=""; PORTS=""; SERVICES=""; INTERVAL=5; UNINSTALL=0
 while [ $# -gt 0 ]; do
   case "$1" in

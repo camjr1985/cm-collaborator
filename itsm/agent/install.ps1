@@ -4,7 +4,7 @@
 #      powershell -ExecutionPolicy Bypass -File install.ps1 -Uninstall
 param([string]$Token = "", [string]$Url = "", [string]$Ports = "", [string]$Services = "", [int]$Interval = 5, [switch]$Uninstall)
 $ErrorActionPreference = "Stop"
-$site = "https://camjr1985.github.io/cm-collaborator/itsm/agent"
+$site = "https://cmcollaborator.com/itsm/agent"
 $dir = Join-Path $env:ProgramData "CMAgent"
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw "Abra o PowerShell como Administrador." }
 if ($Uninstall) { Unregister-ScheduledTask -TaskName "CM Collaborator Agent" -Confirm:$false -ErrorAction SilentlyContinue; Remove-Item $dir -Recurse -Force -ErrorAction SilentlyContinue; "Agente CM removido."; exit 0 }
