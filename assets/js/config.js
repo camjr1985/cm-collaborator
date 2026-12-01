@@ -48,6 +48,8 @@ window.CMCOLLAB_MS_LOGIN = false;
 window.CMCOLLAB_MS_TENANT = "";
 window.CMCOLLAB_MAILER = "https://script.google.com/macros/s/AKfycbzwjTYTJqWeThRA-2guI4E_uNTIF6eKv-0qc_-WikxwbBIYaxlZ3ygh4ZDLczIRmNI/exec";
 window.CMCOLLAB_BRAND = "CM Collaborator";
+/* Public base URL of the site (with trailing slash) – used in absolute links that leave the browser (e-mails, agents, shares). */
+window.CMCOLLAB_SITE = "https://cmcollaborator.com/";
 /* Embedded AI (Firebase AI Logic · Gemini Developer API, protected by App Check / reCAPTCHA Enterprise). */
 window.CMCOLLAB_AI = {
   sdk: "12.19.0",

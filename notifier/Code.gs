@@ -20,7 +20,7 @@ var CFG = {
   company: "Digital Agile Technology",
   apiKey: "AIzaSyCd46gn1BXzMEq1JNbjcQ9WTCUa7fvjcNg",
   db: "https://cm-collaborator-default-rtdb.europe-west1.firebasedatabase.app",
-  site: "https://camjr1985.github.io/cm-collaborator/",
+  site: "https://cmcollaborator.com/",
   replyTo: "",            // optional: address that receives replies (leave empty to keep this account)
   maxPerCall: 25
 };

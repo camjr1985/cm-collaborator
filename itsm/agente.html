@@ -44,7 +44,7 @@
     <section>
       <h2>Linux (Ubuntu, Debian, RHEL, Amazon Linux)</h2>
       <p>Requisitos: <code>bash</code>, <code>curl</code> e acesso de root. Funciona em servidores físicos, VMs e instâncias EC2.</p>
-      <pre>curl -fsSL https://camjr1985.github.io/cm-collaborator/itsm/agent/install.sh | sudo bash -s -- --token SEU_TOKEN --url URL_DA_CENTRAL</pre>
+      <pre>curl -fsSL https://cmcollaborator.com/itsm/agent/install.sh | sudo bash -s -- --token SEU_TOKEN --url URL_DA_CENTRAL</pre>
       <p>Opções (no fim do comando):</p>
       <ul>
         <li><code>--ports "localhost:5432,10.0.0.5:3306"</code> – testa se o banco ou serviço responde na porta (PostgreSQL, MySQL, SQL Server etc.).</li>
@@ -56,13 +56,13 @@
       <h3>Testar e remover</h3>
       <pre>sudo /usr/local/bin/cm-agent.sh          # envia um batimento agora
 systemctl list-timers cm-agent.timer     # próximo envio
-curl -fsSL https://camjr1985.github.io/cm-collaborator/itsm/agent/install.sh | sudo bash -s -- --uninstall</pre>
+curl -fsSL https://cmcollaborator.com/itsm/agent/install.sh | sudo bash -s -- --uninstall</pre>
     </section>
 
     <section>
       <h2>Windows Server (2016 ou mais novo)</h2>
       <p>Abra o <b>PowerShell como Administrador</b> e cole o comando da aba Monitoramento:</p>
-      <pre>iwr https://camjr1985.github.io/cm-collaborator/itsm/agent/install.ps1 -UseBasicParsing -OutFile $env:TEMP\cm-install.ps1; powershell -ExecutionPolicy Bypass -File $env:TEMP\cm-install.ps1 -Token SEU_TOKEN -Url URL_DA_CENTRAL</pre>
+      <pre>iwr https://cmcollaborator.com/itsm/agent/install.ps1 -UseBasicParsing -OutFile $env:TEMP\cm-install.ps1; powershell -ExecutionPolicy Bypass -File $env:TEMP\cm-install.ps1 -Token SEU_TOKEN -Url URL_DA_CENTRAL</pre>
       <p>Opções: <code>-Ports "localhost:1433"</code>, <code>-Services "MSSQLSERVER,W3SVC"</code>, <code>-Interval 10</code>.</p>
       <p>Instala em <code>C:\ProgramData\CMAgent</code> (acesso só de SYSTEM e Administradores) e cria a tarefa agendada <b>CM Collaborator Agent</b>, que roda como SYSTEM.</p>
       <pre>powershell -ExecutionPolicy Bypass -File C:\ProgramData\CMAgent\cm-agent.ps1     # envia agora
