@@ -125,7 +125,7 @@
   ],
   "workspaces": [
     "workspaces",
-    "workspaces",
+    "espacios de trabajo",
     null
   ],
   "Gestão de serviços (ITSM) ·": [
@@ -5190,7 +5190,7 @@
   ],
   "workspace": [
     "workspace",
-    "workspace",
+    "espacio de trabajo",
     null
   ],
   "UX": [
@@ -8087,7 +8087,11 @@
   "This workspace is not available in your administration access.": "Este espacio de trabajo no está disponible en tu acceso de administración.",
   "Customer journey": "Recorrido del cliente",
   "Sprint planning": "Planificación del sprint",
-  "System demo": "Demostración del sistema"
+  "System demo": "Demostración del sistema",
+  "Personal": "Personal",
+  "no owner": "sin propietario",
+  "workspace": "espacio de trabajo",
+  "workspaces": "espacios de trabajo"
 });
   const own = function (o,k) { return Object.prototype.hasOwnProperty.call(o,k); };
   function text(s) {

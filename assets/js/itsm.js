@@ -42,8 +42,19 @@
   function fmtD(t) { if (!t) return ""; return new Date(t).toLocaleDateString(LOC, { day: "2-digit", month: "short" }); }
   function ago(t) {
     if (!t) return ""; const m = Math.round((now() - t) / 60000);
-    if (m < 1) return UI("agora"); if (m < 60) return UI("há ") + m + " min"; const h = Math.round(m / 60); if (h < 24) return UI("há ") + h + " h"; const d = Math.round(h / 24); return UI("há ") + d + (d === 1 ? UI(" dia") : UI(" dias"));
+    if (m < 1) return UI("agora");
+    let rtf = null; try { rtf = new Intl.RelativeTimeFormat(LOC, { numeric: "always", style: "short" }); } catch (e) { rtf = null; }
+    const h = Math.round(m / 60), d = Math.round(h / 24);
+    if (rtf) return m < 60 ? rtf.format(-m, "minute") : h < 24 ? rtf.format(-h, "hour") : rtf.format(-d, "day");
+    if (m < 60) return UI("há ") + m + " min"; if (h < 24) return UI("há ") + h + " h"; return UI("há ") + d + (d === 1 ? UI(" dia") : UI(" dias"));
   }
+  /* Demo workspaces only: translated display text (stored data is never changed). */
+  function demoLocalize(d) {
+    if (!window.CMDemoI18n || !info || !window.CMDemoI18n.isDemo(info.ws)) return d;
+    Object.keys(d.kb || {}).forEach(function (k) { const a = d.kb[k]; if (a && !a.__src) Object.defineProperty(a, "__src", { value: { title: a.title, body: a.body }, enumerable: false }); });
+    return window.CMDemoI18n.localizeData(d, info.ws);
+  }
+  function DT(x) { return window.CMDemoI18n ? window.CMDemoI18n.text(x, info && info.ws) : x; }
   function toLocalInput(t) { if (!t) return ""; const d = new Date(t - new Date(t).getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); }
   function fromLocalInput(v) { return v ? new Date(v).getTime() : null; }
   function S() { return data.settings || {}; }
@@ -204,7 +215,7 @@
       Object.keys(wss).forEach(function (w) {
         const x = wss[w] || {}, nm = (x.info || {}).name || w;
         if (isAdm || (x.info || {}).owner === MEK) owned.push({ id: w, name: nm });
-        Object.keys(x.itsm || {}).forEach(function (c) { cards[c] = Object.assign({ ws: nm }, x.itsm[c]); });
+        Object.keys(x.itsm || {}).forEach(function (c) { cards[c] = Object.assign({ ws: nm, wsId: w }, x.itsm[c]); });
       });
       Object.keys(extra).forEach(function (c) { if (!cards[c]) cards[c] = Object.assign({ ws: UI("Conectada") }, extra[c]); });
       return Promise.all(owned.map(function (o) { return window.CMModules ? window.CMModules.has("itsm", o.id).then(function (ok) { o.lic = ok; return o; }) : Promise.resolve(Object.assign(o, { lic: isAdm })); }))
@@ -227,7 +238,7 @@
       }).join("") + "</div>" : "") +
       (ids.length ? UI('<h3 class="it-h3">Minhas centrais <span class="it-count">') + ids.length + '</span></h3><div class="it-cgrid">' + ids.map(function (c) {
         const x = cards[c];
-        return '<a class="it-ccard" href="./?id=' + encodeURIComponent(c) + '"><span class="it-cic">' + IC("itsm", 22) + '</span><b class="no-i18n">' + esc(x.title || c) + '</b><span class="muted small">' + esc(x.ws || "") + (x.home === false ? UI(" · conectada") : "") + "</span></a>";
+        return '<a class="it-ccard" href="./?id=' + encodeURIComponent(c) + '"><span class="it-cic">' + IC("itsm", 22) + '</span><b class="no-i18n">' + esc((window.CMDemoI18n ? window.CMDemoI18n.text(x.title, x.wsId) : x.title) || c) + '</b><span class="muted small no-i18n">' + esc(window.CMDemoI18n ? window.CMDemoI18n.text(x.ws, x.wsId) : (x.ws || "")) + (x.home === false ? UI(" · conectada") : "") + "</span></a>";
       }).join("") + "</div>" : '<div class="it-empty">' + IC("itsm", 28) + "<p>" + (canCreate.length ? UI("Nenhuma central ainda. Crie a primeira e comece pelo catálogo de serviços de exemplo.") : UI("Você ainda não participa de nenhuma central de serviços.")) + "</p></div>") +
       (owned.length && !canCreate.length ? UI('<div class="it-upsell"><b>O ITSM é um módulo adicional.</b><p>Ele não está incluído na licença dos seus workspaces. Solicite o acesso e a equipe da Digital Agile Technology entra em contato (há acesso de teste).</p><button class="pl-btn primary" id="itReq">Solicitar acesso</button></div>') : "") +
       (owned.length && canCreate.length < owned.length && canCreate.length ? UI('<p class="muted small">Alguns dos seus workspaces não têm o módulo ITSM na licença: ') + esc(owned.filter(function (o) { return !o.lic; }).map(function (o) { return o.name; }).join(", ")) + ".</p>" : "") +
@@ -342,7 +353,7 @@
     }, none);
   }
   function boot() {
-    document.title = info.title + " · ITSM · " + (window.CMCOLLAB_BRAND || "CM Collaborator");
+    document.title = DT(info.title) + " · ITSM · " + (window.CMCOLLAB_BRAND || "CM Collaborator");
     if (window.CMMarkSeen) window.CMMarkSeen("itsm");
     try { let r = JSON.parse(localStorage.getItem("cmcollab:recent")) || []; r = r.filter(function (x) { return x.id !== ID; }); r.unshift({ id: ID, title: info.title, t: now(), kind: "itsm" }); localStorage.setItem("cmcollab:recent", JSON.stringify(r.slice(0, 12))); } catch (e) { /* ignore */ }
     try { filter.area = localStorage.getItem("cmcollab:itsm:area:" + ID) || ""; } catch (e) { /* ignore */ }
@@ -353,6 +364,7 @@
       db.ref("itsm/" + ID + "/info").on("value", function (s) { if (s.val()) { info = s.val(); } }, function () { /* ignore */ });
       db.ref("itsm/" + ID + "/data").on("value", function (snap) {
         data = Object.assign({ settings: {}, records: {}, comments: {}, notes: {}, history: {}, catalog: {}, kb: {}, cmdb: {}, sla: {}, counters: {}, monitors: {}, monEvents: {} }, snap.val() || {});
+        demoLocalize(data);
         const sig = tabs().map(function (t) { return t[0]; }).join() + "|" + areas().length;
         if (!document.getElementById("view") || (sig !== boot._sig && !dragging && !document.querySelector(".pl-modal"))) { boot._sig = sig; shell(); } else if (dragging) pendingRender = true; else renderView();
         refreshDrawer();
@@ -361,12 +373,13 @@
       }, noAccess);
     } else {
       Promise.all(["settings", "catalog", "kb", "sla"].map(function (k) { return db.ref("itsm/" + ID + "/data/" + k).once("value").then(function (s) { data[k] = s.val() || {}; }); })).then(function () {
+        demoLocalize(data);
         shell();
         db.ref("itsm/" + ID + "/mine/" + MEK).on("value", function (s) {
           const ids = s.val() || {};
           Object.keys(ids).forEach(function (rid) {
             if (mineIds[rid]) return; mineIds[rid] = 1;
-            db.ref("itsm/" + ID + "/data/records/" + rid).on("value", function (x) { if (x.val()) mineRecs[rid] = x.val(); else delete mineRecs[rid]; renderView(); refreshDrawer(); }, function () { /* ignore */ });
+            db.ref("itsm/" + ID + "/data/records/" + rid).on("value", function (x) { if (x.val()) { const rv = x.val(); rv.title = DT(rv.title); rv.desc = DT(rv.desc); mineRecs[rid] = rv; } else delete mineRecs[rid]; renderView(); refreshDrawer(); }, function () { /* ignore */ });
             db.ref("itsm/" + ID + "/data/comments/" + rid).on("value", function (x) { mineComments[rid] = x.val() || {}; refreshDrawer(); }, function () { /* ignore */ });
           });
           renderView();
@@ -402,7 +415,7 @@
   function tabs() { return TABS.filter(function (t) { if (!isAgent()) return t[0] === "portal"; if (t[0] === "settings") return isMgr(); if (t[0] === "security") return hasSoc(); return true; }); }
   function shell() {
     const roleN = { manager: UI("Gestor"), agent: UI("Agente"), requester: UI("Solicitante") }[role];
-    app.innerHTML = UI('<header class="pl-top it-top"><a class="pl-back" href="./" aria-label="Minhas centrais">') + IC("back", 18) + '</a><span class="pl-logo">CM</span><div class="pl-title"><h1 class="no-i18n">' + esc(info.title) + '</h1><span class="pl-ws">ITSM · ' + esc(wsInfo.name || "") + " · " + roleN + "</span></div>" +
+    app.innerHTML = UI('<header class="pl-top it-top"><a class="pl-back" href="./" aria-label="Minhas centrais">') + IC("back", 18) + '</a><span class="pl-logo">CM</span><div class="pl-title"><h1 class="no-i18n">' + esc(DT(info.title)) + '</h1><span class="pl-ws">ITSM · ' + esc(DT(wsInfo.name || "")) + " · " + roleN + "</span></div>" +
       '<div class="pl-actions">' + (isAgent() && areas().length > 1 ? UI('<label class="it-areaf" title="Filtrar por área">') + IC("layers", 15) + areaSelect("af", filter.area, true) + "</label>" : "") + (isAgent() ? '<button class="pl-btn primary" id="itNew">' + IC("plus", 15) + UI('<span class="hide-s"> Novo</span></button>') : "") + UI('<button class="pl-btn icon" id="itHelp" aria-label="Ajuda">') + IC("help", 16) + '</button><div data-lang-switch></div></div></header>' +
       (tabs().length > 1 ? UI('<nav class="it-tabs" aria-label="Seções">') + tabs().map(function (t) { return '<button data-v="' + t[0] + '"' + (t[0] === view ? ' class="on" aria-current="page"' : "") + ">" + IC(t[2], 15) + "<span>" + t[1] + "</span></button>"; }).join("") + "</nav>" : "") +
       '<main id="view" class="it-main"></main>';
@@ -661,9 +674,9 @@
     if (lanesBy === "priority") lanes = ["P1", "P2", "P3", "P4"].map(function (p) { return { id: p, name: UI(I.PRIO[p].name) }; });
     const laneOf = function (r) { return lanesBy === "group" ? r.group || "" : lanesBy === "assignee" ? r.assignee || "" : lanesBy === "priority" ? r.priority || "P3" : "_all"; };
     lanes = lanes.filter(function (l) { return lanesBy === "" || items.some(function (r) { return laneOf(r) === l.id; }) || l.id === ""; });
-    el.innerHTML = UI('<div class="it-boards"><aside class="it-blist"><b class="it-bl-h">Quadros</b>') + bs.map(function (b) { return '<button data-b="' + esc(b.id) + '"' + (b.id === cur.id ? ' class="on"' : "") + ">" + IC(KN[b.kind].icon, 15) + "<span>" + esc(b.name || KN[b.kind].plural) + "</span></button>"; }).join("") +
+    el.innerHTML = UI('<div class="it-boards"><aside class="it-blist"><b class="it-bl-h">Quadros</b>') + bs.map(function (b) { return '<button data-b="' + esc(b.id) + '"' + (b.id === cur.id ? ' class="on"' : "") + ">" + IC(KN[b.kind].icon, 15) + "<span>" + esc(DT(b.name) || KN[b.kind].plural) + "</span></button>"; }).join("") +
       (isMgr() ? '<button class="it-badd" id="bAdd">' + IC("plus", 14) + UI(" Adicionar quadro</button>") : "") + "</aside>" +
-      '<section class="it-bmain"><div class="it-bar"><h2 class="it-h2">' + esc(cur.name || KN[cur.kind].plural) + UI('</h2><label class="it-inl">Raias<select id="bLane">') + opt("", UI("Nenhuma"), lanesBy) + opt("group", UI("Grupo"), lanesBy) + opt("assignee", UI("Responsável"), lanesBy) + opt("priority", UI("Prioridade"), lanesBy) + "</select></label>" +
+      '<section class="it-bmain"><div class="it-bar"><h2 class="it-h2">' + esc(DT(cur.name) || KN[cur.kind].plural) + UI('</h2><label class="it-inl">Raias<select id="bLane">') + opt("", UI("Nenhuma"), lanesBy) + opt("group", UI("Grupo"), lanesBy) + opt("assignee", UI("Responsável"), lanesBy) + opt("priority", UI("Prioridade"), lanesBy) + "</select></label>" +
       UI('<input class="it-q" type="search" placeholder="Buscar" value="') + esc(filter.q) + '">' + (isMgr() ? UI('<button class="pl-btn sm ghost" id="bMore" aria-label="Opções do quadro">') + IC("more", 16) + "</button>" : "") + "</div>" +
       '<div class="it-kb">' + lanes.map(function (l) {
         const li = items.filter(function (r) { return laneOf(r) === l.id || lanesBy === ""; });
@@ -839,6 +852,7 @@
       f.onsubmit = function (e) {
         e.preventDefault();
         const v = { title: f.title.value.trim(), body: f.body.value.trim(), category: f.category.value || null, service: f.service.value || null, problem: f.problem.value || null, status: f.status.value, updated: now(), by: me.email };
+        if (a && a.__src) { if (v.title === String(a.title || "").trim()) v.title = a.__src.title; if (v.body === String(a.body || "").trim()) v.body = a.__src.body; }
         const ref = db.ref("itsm/" + ID + "/data/kb");
         (aid ? ref.child(aid).update(v) : (function () { const nr = ref.push(); return nr.set(Object.assign({ created: now() }, v)).then(function () { if (v.problem) return db.ref("itsm/" + ID + "/data/records/" + v.problem + "/kb").set(nr.key); }); })()).then(function () { close(); toast(UI("Artigo salvo")); }, fail);
       };

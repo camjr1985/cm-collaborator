@@ -189,9 +189,11 @@
     return '<svg viewBox="0 0 160 100" aria-hidden="true"><rect width="160" height="100" fill="#0e1a33"/><g fill="#16325c"><rect x="14" y="16" width="40" height="70" rx="6"/><rect x="60" y="16" width="40" height="70" rx="6"/><rect x="106" y="16" width="40" height="70" rx="6"/></g>' +
       '<rect x="19" y="24" width="30" height="14" rx="3" fill="#e5484d"/><rect x="19" y="42" width="30" height="14" rx="3" fill="#c9d2e3"/><rect x="65" y="24" width="30" height="14" rx="3" fill="#2cc4b3"/><rect x="111" y="24" width="30" height="14" rx="3" fill="#e8c468"/><rect x="111" y="42" width="30" height="14" rx="3" fill="#2cc4b3"/></svg>';
   }
-  function itsmCard(id, x) {
+  /* Demo workspaces only: translated names (stored data is never changed). */
+  function DT(t, ws) { return window.CMDemoI18n ? window.CMDemoI18n.text(t, ws) : t; }
+  function itsmCard(id, x, ws) {
     return '<a class="board-card is-itsm" href="../itsm/?id=' + encodeURIComponent(id) + '" data-title="' + esc((x.title || "").toLowerCase()) + '"><span class="tpl-pv">' + itsmPreview() + '<span class="pv-tag">' + (window.CMIcon3D ? window.CMIcon3D("itsm", 22) : "") + "<span>ITSM</span></span></span>" +
-      '<span class="bc-t"><b class="no-i18n">' + esc(x.title || id) + '</b><span class="muted small no-i18n">' + esc(LL("Service centre", "Central de serviços")) + (x.home === false ? " · " + esc(LL("connected", "conectada")) : "") + "</span></span></a>";
+      '<span class="bc-t"><b class="no-i18n">' + esc(DT(x.title, ws) || id) + '</b><span class="muted small no-i18n">' + esc(LL("Service centre", "Central de serviços")) + (x.home === false ? " · " + esc(LL("connected", "conectada")) : "") + "</span></span></a>";
   }
   function myGamesSlot(user, wss) {
     const slot = document.getElementById("gameSlot"); if (!slot) return;
@@ -286,6 +288,30 @@
     };
   }
   function isOwner(id, w) { return !!(w && w.info && ME && w.info.owner === ME); }
+  /* Workspaces grouped by company (info.orgName / info.company); without a company, by the person who created it. */
+  function groupedSections(ids, wss, admin) {
+    const groups = {}, order = [];
+    ids.forEach(function (id) {
+      const inf = (wss[id] && wss[id].info) || {}, mem = (wss[id] && wss[id].members) || {};
+      const co = String(inf.orgName || inf.company || "").trim();
+      let key, label, kind;
+      if (co) { key = "co:" + co.toLowerCase(); label = co; kind = "co"; }
+      else {
+        const who = String(inf.ownerEmail || inf.createdBy || "").toLowerCase(), m = who ? mem[A.key(who)] : null;
+        const nm = (m && m.name) || (who ? who.split("@")[0] : LL("no owner", "sem dono"));
+        key = "pe:" + (who || "-"); label = nm; kind = "pe";
+      }
+      if (!groups[key]) { groups[key] = { label: label, kind: kind, ids: [] }; order.push(key); }
+      groups[key].ids.push(id);
+    });
+    order.sort(function (a, b) { const ga = groups[a], gb = groups[b]; return ga.kind !== gb.kind ? (ga.kind === "co" ? -1 : 1) : ga.label.localeCompare(gb.label); });
+    if (order.length < 2) return ids.map(function (id) { return wsSection(id, wss[id], admin); }).join("");
+    return order.map(function (k) {
+      const g = groups[k], tag = g.kind === "co" ? LL("Company", "Empresa") : LL("Personal", "Pessoal");
+      return '<div class="ws-group"><div class="ws-group-head"><span class="ws-group-tag">' + esc(tag) + '</span><h2 class="no-i18n">' + esc(g.label) + '</h2><span class="muted small">' + g.ids.length + " " + esc(LL(g.ids.length === 1 ? "workspace" : "workspaces", g.ids.length === 1 ? "workspace" : "workspaces")) + "</span></div>" +
+        g.ids.map(function (id) { return wsSection(id, wss[id], admin); }).join("") + "</div>";
+    }).join("");
+  }
   function wsSection(id, w, adminAll) {
     const admin = adminAll || isOwner(id, w);
     const boards = w.boards || {}, pls = w.plannings || {};
@@ -294,11 +320,11 @@
     const all = ids.map(function (b) { return { k: "b", id: b, c: boards[b].created || 0 }; }).concat(Object.keys(pls).map(function (pid) { return { k: "p", id: pid, c: pls[pid].created || 0 }; })).concat(Object.keys(gms).map(function (gid) { return { k: "g", id: gid, c: gms[gid].created || 0 }; })).concat(Object.keys(its).map(function (x) { return { k: "i", id: x, c: its[x].created || 0 }; })).sort(function (a, b) { return b.c - a.c; });
     const ng = Object.keys(gms).length;
     const np = Object.keys(pls).length;
-    const name = (w.info || {}).name || id;
-    return '<section class="hub-sec ws-sec"><div class="hub-sec-head"><h2 class="no-i18n">' + esc(name) + '</h2><span class="muted small">' + ids.length + " " + t(ids.length === 1 ? "board" : "boards") + (np ? " · " + np + " " + esc(LL(np === 1 ? "planning" : "plannings", np === 1 ? "planejamento" : "planejamentos")) : "") + (ng ? " · " + ng + " " + esc(LL(ng === 1 ? "game" : "games", ng === 1 ? "partida" : "partidas")) : "") + "</span>" +
+    const name = DT((w.info || {}).name, id) || id;
+    return '<section class="hub-sec ws-sec" id="ws-' + esc(id) + '"><div class="hub-sec-head"><h2 class="no-i18n">' + esc(name) + '</h2><span class="muted small">' + ids.length + " " + t(ids.length === 1 ? "board" : "boards") + (np ? " · " + np + " " + esc(LL(np === 1 ? "planning" : "plannings", np === 1 ? "planejamento" : "planejamentos")) : "") + (ng ? " · " + ng + " " + esc(LL(ng === 1 ? "game" : "games", ng === 1 ? "partida" : "partidas")) : "") + "</span>" +
       (admin ? '<button class="btn sm ghost" data-newin="' + id + '">+ <span>New board</span></button><button class="btn sm ghost" data-newplan="' + id + '">' + (window.CMIcon ? window.CMIcon("planning", 14) : "") + " " + esc(LL("New planning", "Novo planejamento")) + (window.CMNewBadge ? window.CMNewBadge("planning") : "") + '</button>' + (wsMods(w).indexOf("game") < 0 ? "" : '<a class="btn sm ghost" data-newgame="' + id + '" href="../game/?new=1&ws=' + encodeURIComponent(id) + '">' + (window.CMIcon ? window.CMIcon("game", 14) : "") + " " + esc(LL("New game", "Nova partida")) + (window.CMNewBadge ? window.CMNewBadge("game") : "") + '</a>') + (wsMods(w).indexOf("itsm") < 0 ? "" : '<a class="btn sm ghost" data-newitsm="' + id + '" href="../itsm/?new=' + encodeURIComponent(id) + '">' + (window.CMIcon ? window.CMIcon("itsm", 14) : "") + " " + esc(LL("New service centre", "Nova central ITSM")) + (window.CMNewBadge ? window.CMNewBadge("itsm") : "") + '</a>') + (wsMods(w).indexOf("sst") < 0 || !/^(ohs|she)$/.test((w.info || {}).area || "") && !Array.isArray((w.info || {}).modules) ? "" : '<a class="btn sm ghost" data-opensstws="' + id + '" href="../sst/?ws=' + encodeURIComponent(id) + '">' + (window.CMIcon ? window.CMIcon("sst", 14) : "") + " " + esc(LL("Health", "Saúde")) + (window.CMNewBadge ? window.CMNewBadge("sst") : "") + "</a>") + '<a class="btn sm ghost" href="../admin/#ws-' + id + '">' + (window.CMIcon ? window.CMIcon("people", 14) : "") + ' <span>Manage people</span></a>' : "") +
       (isOwner(id, w) ? '<span class="own-tag">' + t("Owner") + "</span>" : "") + ((w.info || {}).area && window.PLAN_AREAS && window.PLAN_AREAS[w.info.area] && w.info.area !== "general" ? '<span class="area-tag no-i18n">' + esc(window.PLAN_AREAS[w.info.area].name) + "</span>" : "") + "</div>" +
-      (all.length ? '<div class="board-grid">' + all.map(function (x) { return x.k === "b" ? boardCard(x.id, boards[x.id], tplName(boards[x.id].template)) : x.k === "g" ? gameCard(x.id, gms[x.id]) : x.k === "i" ? itsmCard(x.id, its[x.id]) : planCard(x.id, pls[x.id]); }).join("") + "</div>"
+      (all.length ? '<div class="board-grid">' + all.map(function (x) { return x.k === "b" ? boardCard(x.id, boards[x.id], tplName(boards[x.id].template)) : x.k === "g" ? gameCard(x.id, gms[x.id]) : x.k === "i" ? itsmCard(x.id, its[x.id], id) : planCard(x.id, pls[x.id]); }).join("") + "</div>"
         : '<div class="card empty-big"><p class="muted">' + t(admin ? "No boards in this workspace yet. Create one with “New board”." : "No boards in this workspace yet.") + "</p></div>") + "</section>";
   }
   function searchBar() {
@@ -310,6 +336,7 @@
       const q = s.value.trim().toLowerCase();
       document.querySelectorAll(".board-card").forEach(function (c) { c.hidden = q && c.dataset.title.indexOf(q) < 0; });
       document.querySelectorAll(".ws-sec").forEach(function (sec) { sec.hidden = q && !sec.querySelector(".board-card:not([hidden])"); });
+      document.querySelectorAll(".ws-group").forEach(function (g) { g.hidden = q && !g.querySelector(".ws-sec:not([hidden])"); });
     };
   }
 
@@ -500,7 +527,7 @@
           FIRST_BOARD = bs.filter(function (b) { return /comece|start|^1-/.test(b); })[0] || bs[0] || null;
         }
         el.innerHTML = '<div id="annSlot"></div>' + userBar(user, admin) + accessBanner(entries) + searchBar() + startStrip(true, (function () { const own = Object.keys(wss).some(function (w) { return admin || isOwner(w, wss[w]); }); return { plan: own || !entries.length, itsm: own, game: own, sst: own }; })()) + recentRows(allowed) + '<div id="gameSlot"></div>' +
-          (ids.length ? ids.map(function (id) { return wsSection(id, wss[id], admin); }).join("")
+          (ids.length ? groupedSections(ids, wss, admin)
             : (entries.length ? "" : '<div class="card empty-big np-welcome"><h3 class="no-i18n">' + LL("Welcome to CM Collaborator!", "Bem-vindo(a) ao CM Collaborator!") + '</h3><p class="no-i18n">' + LL("Your access to the platform is active. You are not in a workspace, company or plan yet.", "O seu acesso à plataforma está ativo. Você ainda não está em nenhum workspace, empresa ou plano.") + '</p><p class="muted no-i18n" id="npAdmin">' + LL("Contact the administrator who invited you to be added to a workspace – or pick a template above to create your own.", "Fale com o administrador que convidou você para ser incluído(a) num workspace – ou escolha um modelo acima para criar o seu.") + "</p></div>"));
         if (!ids.length && !entries.length) window.firebase.database().ref("invites/" + A.key(user.email)).once("value").then(function (x) {
           const v = x.val(), n = document.getElementById("npAdmin"); if (!v || !n) return; v.by = v.contact || "digitalagiletechnology@gmail.com";
