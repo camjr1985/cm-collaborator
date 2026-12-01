@@ -104,6 +104,12 @@ function brandSig(brand, pt) {
     '<div style="font-size:12px;color:#c9d2e3">' + (pt === false ? "A solution by " : "Uma solução ") + '<b style="color:#e8c468">' + esc(CFG.company) + '</b> · <a href="' + CFG.site + '" style="color:#2cc4b3;text-decoration:none">' + site + '</a></div></td></tr></table></div>';
 }
 
+/* RULE: every e-mail ends with the brand signature – brandSig() in the HTML and brandSigText() in the plain text. */
+function brandSigText(brand, pt) {
+  var site = CFG.site.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return "\n\n--\n" + String(brand || CFG.brand) + "\n" + (pt === false ? "A solution by " : "Uma solução ") + CFG.company + " · " + site;
+}
+
 function welcome(m, info, lang, brand) {
   brand = brand || CFG.brand;
   var w0 = brand.split(/\s+/)[0], mark = (w0.length <= 3 ? w0 : brand.split(/\s+/).map(function (w) { return w[0]; }).join("").slice(0, 2)).toUpperCase();
@@ -1315,9 +1321,10 @@ function platformInvite(req, who, brand) {
       lines.slice(0, -2).map(function (l) { return "<p>" + esc(l).replace(esc(hub), '<a href="' + hub + '">' + esc(hub.replace("https://", "")) + "</a>") + "</p>"; }).join("") +
       '<p style="margin:22px 0"><a href="' + hub + '" style="background:#1f4fa3;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:bold">' + (pt ? "Entrar no " : "Open ") + esc(brand) + "</a></p>" +
       "<p>" + esc(lines[lines.length - 2]) + "<br><b>" + esc(lines[lines.length - 1]) + '</b></p><p style="font-size:12px;color:#6b7280">' + (pt ? "Você recebeu este e-mail porque foi cadastrado(a) no " : "You received this e-mail because you were registered in ") + esc(brand) + ".</p></div>";
+    html += '<div style="max-width:584px;margin:18px 0 0 -24px">' + brandSig(brand, pt) + "</div>";
     var opt = { name: brand, htmlBody: html };
     if (CFG.replyTo) opt.replyTo = CFG.replyTo;
-    MailApp.sendEmail(v.email, subject, text, opt);
+    MailApp.sendEmail(v.email, subject, text + brandSigText(brand, pt), opt);
     sent.push(to);
   });
   return { ok: true, sent: sent, skipped: skipped, quota: MailApp.getRemainingDailyQuota() };
@@ -1450,11 +1457,12 @@ function platformBroadcast(req, who, brand) {
   var list = [].concat(req.to || []).slice(0, CFG.maxPerCall), sent = [], failed = [];
   var linkify = function (t) { return esc(t).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>'); };
   var html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1d2433;max-width:600px">' +
-    String(b.text).split(/\n\s*\n/).map(function (p) { return "<p>" + linkify(p).replace(/\n/g, "<br>") + "</p>"; }).join("") + "</div>";
+    String(b.text).split(/\n\s*\n/).map(function (p) { return "<p>" + linkify(p).replace(/\n/g, "<br>") + "</p>"; }).join("") + "</div>" +
+    '<div style="max-width:624px;margin:18px 0 0 -24px">' + brandSig(brand, true) + "</div>";
   list.forEach(function (to) {
     to = String(to).toLowerCase().trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) { failed.push(to); return; }
-    try { var opt = { name: brand, htmlBody: html }; if (CFG.replyTo) opt.replyTo = CFG.replyTo; MailApp.sendEmail(to, String(b.subject), String(b.text), opt); sent.push(to); }
+    try { var opt = { name: brand, htmlBody: html }; if (CFG.replyTo) opt.replyTo = CFG.replyTo; MailApp.sendEmail(to, String(b.subject), String(b.text) + brandSigText(brand, true), opt); sent.push(to); }
     catch (e) { failed.push(to); }
   });
   return { ok: true, sent: sent, failed: failed, quota: MailApp.getRemainingDailyQuota() };
