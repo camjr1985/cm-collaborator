@@ -1,0 +1,6081 @@
+{
+  "note": "Static UI literal locations. User values and storage identifiers are not translated.",
+  "entries": [
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Algo deu errado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "agora"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "há"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "há"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "há"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "dia"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "dias"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Confirmar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sem responsável"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Todas as áreas"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Geral"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cadeia de valor de serviço (ITIL 4)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ciclo de vida de produtos e serviços (ITIL 5)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Triagem"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "1ª resposta"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Contenção"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolução"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "violado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "cumprido"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "pausado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "violado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "violado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "cumprido"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "pausado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ir para Meus quadros"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "É preciso fazer login"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "O ITSM precisa do ambiente online."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Faça login para continuar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Abra “Meus quadros”, entre com o e-mail convidado e volte a este link."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "workspaces"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Gestão de serviços (ITSM) ·"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Conectada"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Voltar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Gestão de serviços"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "ITSM · ITIL 4 e ITIL 5 · módulo adicional"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nova central de serviços"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Módulo adicional"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Central de serviços com ITIL 4 e ITIL 5"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Portal do solicitante, incidentes, requisições, problemas, mudanças, SLAs, catálogo, base de conhecimento e CMDB, conectados aos seus workspaces e planejamentos."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Como funciona"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Criar a partir de um modelo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Minhas centrais"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "· conectada"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nenhuma central ainda. Crie a primeira e comece pelo catálogo de serviços de exemplo."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Você ainda não participa de nenhuma central de serviços."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "O ITSM é um módulo adicional."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ele não está incluído na licença dos seus workspaces. Solicite o acesso e a equipe da Digital Agile Technology entra em contato (há acesso de teste)."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solicitar acesso"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Alguns dos seus workspaces não têm o módulo ITSM na licença:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Pedido enviado ✓"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nova central de serviços"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Modelo:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "A central pertence a um workspace (licença do módulo) e pode ser conectada depois a outros workspaces e planejamentos."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Workspace (dono da licença)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Referência ITIL exibida"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "ITIL 4 e ITIL 5 (recomendado)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Só ITIL 4"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Só ITIL 5"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Áreas de atendimento (modelos – dá para mudar depois em Administração)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "ofertas ·"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "grupos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "· SLA 24×7"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Criar central"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Central de serviços –"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Incidentes"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Requisições"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Mudanças"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Problemas"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Central de serviço"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Como redefinir sua senha"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Servidor de e-mail"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Diretório de usuários (SSO)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Rede Wi-Fi do escritório"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Firewall de borda"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sem acesso"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Seu acesso a esta central de serviços pode ter terminado, ou a licença do módulo ITSM expirou."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ver minhas centrais"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sem acesso"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Seu e-mail não participa desta central de serviços, ou o acesso terminou."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ver minhas centrais"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Central de serviços da sua empresa"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "O seu domínio @"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "está liberado nesta central. Entre como solicitante para abrir e acompanhar chamados."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Entrar na central"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Central de serviços"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sem acesso"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Não foi possível ler a central. A licença do módulo ITSM pode ter expirado ou seu acesso terminou."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ver minhas centrais"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "sistema"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Fechamento automático após"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "dias"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Portal"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Fila"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Quadros"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Incidentes"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Requisições"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Problemas"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Mudanças"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Melhorias"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Catálogo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Conhecimento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Monitoramento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Painel"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Administração"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Gestor"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Agente"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solicitante"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Minhas centrais"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Filtrar por área"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Novo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ajuda"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Seções"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Criar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Artigo de conhecimento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Gerenciamento do conhecimento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Como podemos ajudar?"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Descreva o que você precisa ou o que aconteceu"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Catálogo de serviços"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Geral"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Atendimento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviço"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "produto digital"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "· exige aprovação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "O catálogo ainda está vazio."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cadastre serviços e ofertas na aba Catálogo."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Meus chamados"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Confirme a solução"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Aguardando você"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Você ainda não abriu chamados. Escolha um item do catálogo ao lado."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Talvez isto resolva:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nenhum artigo encontrado. Escolha “Relatar um problema” ou um item do catálogo."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "O que aconteceu?"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resumo do pedido"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Desde quando, o que você tentou, mensagem de erro…"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Informações que ajudam a atender"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Não apague o e-mail ou arquivo suspeito e não clique em mais nada. A equipe de segurança vai analisar."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Quanto isso afeta o trabalho?"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Só a mim"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Minha equipe ou área"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Muitas pessoas ou clientes"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Qual a urgência?"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Posso esperar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Atrapalha, mas consigo trabalhar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Estou parado(a)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviço ou produto afetado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Não sei"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Categoria"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Não sei"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Abrir chamado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Enviar pedido"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Artigos que podem resolver:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Chamado registrado:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Incidente grave"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "violado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "cumprido"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "pausado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Chave"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Título"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Tipo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Prior."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Status"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Grupo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Responsável"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Atualizado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Atribuídos a mim"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Meus grupos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sem responsável"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "SLA em risco ou violado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Aguardando minha aprovação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Incidentes graves"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Todos abertos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "incidente grave em andamento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "incidentes graves em andamento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nada nesta fila."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Abertos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Encerrados"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Todos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Buscar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nenhum registro aqui."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviço:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Categoria:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "IC:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Identificação por tendência: nenhum grupo com"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "ou mais incidentes sem problema ligado nos últimos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "dias."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Tendência de incidentes recorrentes"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "em"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "dias, sem problema ligado):"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Incidentes recorrentes –"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Identificado por tendência:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "incidentes."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Conflito de IC"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Mês anterior"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Próximo mês"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "seg"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "ter"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "qua"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "qui"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "sex"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "sáb"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "dom"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Incidentes"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sem grupo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sem responsável"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Quadros"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Adicionar quadro"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Raias"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nenhuma"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Grupo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Responsável"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Prioridade"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Buscar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Opções do quadro"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "grave"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Quadro"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Novo quadro"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Remover quadro"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Transição não permitida:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "produto digital"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "serviço"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "em desenho"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "desativado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Suporte:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Dono:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "ICs:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Consumidores:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "workspace(s) conectado(s)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "+"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "aprovação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Catálogo de serviços"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Gerenciamento de catálogo de serviço"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviço"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Produto digital"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Oferta"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviços e produtos digitais (ITIL 5) com suas ofertas: o que o solicitante pode pedir ou relatar no portal, com formulário, aprovação, tarefas de cumprimento e grupo de suporte."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ofertas gerais"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Categorias"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nova categoria"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Adicionar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Produto digital"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviço"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Descrição"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Grupo de suporte"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Dono"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Situação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Em desenho (pipeline)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Em operação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Desativado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "produto"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "serviço"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "As ofertas ligadas continuam e passam para “Ofertas gerais”."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Oferta do catálogo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Tipo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Requisição de serviço"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Incidente (relatar problema)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviço ou produto"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Geral"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Aprovadores"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sem aprovadores, aprova quem for gestor da central."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Campos do formulário"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Tarefas de cumprimento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "(uma por linha: id-do-grupo: título · grupos:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "sd: Configurar e entregar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Rascunho"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Publicado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Arquivado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Base de conhecimento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Gerenciamento do conhecimento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Buscar artigos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Artigo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "sem categoria"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "· erro conhecido"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "visualizações ·"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "resolveram"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nenhum artigo. Publique soluções de contorno e respostas frequentes para o portal sugerir ao abrir chamado."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Não resolveu"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolveu meu problema"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Fechar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Editar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Que bom! Nenhum chamado foi aberto."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Editar artigo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Novo artigo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Conteúdo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Categoria"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviço/produto"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Erro conhecido (problema)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Situação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Rascunho"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Publicado (aparece no portal)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Arquivado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Artigo salvo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviço"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Aplicação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Servidor"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Banco de dados"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Rede"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Equipamento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nuvem"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Outro"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "depende de"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "roda em"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "conecta com"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Agente (servidor ou VM)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Site / API (HTTP)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "No ar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Degradado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Fora do ar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sem sinal"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Aguardando 1º sinal"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Monitoramento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "CMDB ligado a servidores, bancos e serviços (AWS, Azure e on-premise)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Novo monitor"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Piloto gratuito:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "de"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "monitores nesta central ("
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "de"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "HTTP) · agente a cada"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "min ou mais · HTTP a cada"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "min ou mais · e-mails dentro do limite diário da central."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "· IC"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Último sinal"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ainda sem sinal"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "aberto"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ligue um item do CMDB a um monitor. Quando ele cair ou passar do limite, a central abre o incidente sozinha, liga o SLA e avisa o grupo responsável."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Eventos recentes"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Monitor removido"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nenhum evento ainda."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Guia de instalação do agente e das integrações com AWS e Azure"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cadastre primeiro o item de configuração no CMDB."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Novo monitor"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "· agente"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "· último sinal"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Item do CMDB"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Tipo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Grupo que recebe o incidente"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Central de serviço (padrão)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Limites que geram alerta (%)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Instalar / novo token"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Criar e instalar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Limite do piloto:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "monitores por central."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Limite do piloto:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "monitores HTTP por central."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Informe uma URL que comece com http:// ou https://"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Monitor salvo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir monitor"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "O monitor para de receber sinais (o agente instalado passa a ser recusado). Os incidentes já abertos continuam na fila."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Gerar novo token"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "O token atual deixa de valer: o agente ou o webhook já instalado precisa ser atualizado com o novo comando."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Gerar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Linux (Ubuntu, Debian, RHEL, Amazon Linux) – como root"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Windows Server – PowerShell como Administrador"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Endpoint HTTPS para a assinatura do SNS (o tópico do alarme do CloudWatch)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "URI do webhook no Action Group (marque “Habilitar o esquema de alerta comum”)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Monitor criado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Instalar –"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "O notificador da plataforma vai testar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "a cada"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "min (status, tempo de resposta e certificado SSL). Não precisa instalar nada."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Copie agora:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "por segurança, o token aparece só desta vez (guardamos apenas o código de verificação). Se perder, gere um novo."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Passo a passo completo, requisitos e como remover:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "guia de instalação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Concluir"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Copiado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Selecione o texto e copie com Ctrl+C"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Gerenciamento de configuração de serviço"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Relacionamento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Item de configuração"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nome"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Tipo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviço"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Dono"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Fornecedor"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Situação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Relacionamentos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Registros abertos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Em operação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Planejado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Desativado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "dependem dele)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cadastre os itens de configuração (sistemas, servidores, equipamentos) e ligue-os a incidentes, problemas e mudanças."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Novo item de configuração"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Tipo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Situação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Planejado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Em operação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Desativado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviço/produto"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Dono"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Criticidade"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Crítica (P1)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Alta (P2)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Média (P3)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Baixa (P4)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Observações"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Relacionamentos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nenhum"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Impacto"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Se este item parar, afeta:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nenhum item depende dele."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Registros ligados"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nenhum"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cadastre pelo menos dois itens de configuração."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Novo relacionamento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Item"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Relação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Item"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Escolha itens diferentes."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sem serviço"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Painel"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "dias"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Chamados no período"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "abertos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "SLA de resolução cumprido"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "SLA de 1ª resposta cumprido"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "MTTR (incidentes)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "dias"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "tempo médio de resolução"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Satisfação (experiência)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "respostas"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolvidos pela base"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "desvios do portal"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sugestões da IA aceitas"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "sugestões"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Por status"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Por prioridade"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Por serviço"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Backlog envelhecido (abertos)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Top problemas"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "incidentes"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nenhum problema com incidentes ligados."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Mudanças"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Chave"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Tipo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Título"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Status"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Prioridade"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviço"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Grupo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Responsável"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solicitante"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Aberto em"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolvido em"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "SLA resolução"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Satisfação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolver"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Código de encerramento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolvido com solução definitiva"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolvido com solução de contorno"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Atendido conforme solicitado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolvido pelo próprio solicitante"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sem reprodução / não confirmado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Duplicado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Atendido conforme solicitado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solução (o solicitante recebe este texto)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolver"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Registrar erro conhecido"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "ITIL: um erro conhecido é um problema com causa identificada e solução de contorno documentada."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Causa raiz"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solução de contorno"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Transição não permitida"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Faltam aprovações da autoridade de mudança ("
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Defina os aprovadores (CAB) ou peça a um gestor."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Defina a janela de implementação antes de agendar."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Preencha a revisão pós-implementação (PIR) na ficha."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Mudança padrão é pré-aprovada: vá direto para Agendada."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solução:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Todas as tarefas de cumprimento foram concluídas."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Atendido conforme solicitado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolver incidentes ligados?"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "incidente(s) ligado(s) a este problema ainda estão abertos. Resolver todos com a solução definitiva?"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolver"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolvido pela solução definitiva do problema"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolvido com solução definitiva"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resposta do solicitante"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Novo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Título"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Descrição"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solicitante"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Oferta do catálogo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Área"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Severidade"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Categoria"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Tipo de mudança"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Impacto"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Urgência"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviço ou produto"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Categoria"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Origem"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ideia ou sugestão"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Problema"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resultado de SLA"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Indicador do painel"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Pesquisa de satisfação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Criar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "· nota interna"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sem mensagens ainda."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Fechar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "A equipe precisa de uma informação sua. Responda abaixo para o atendimento continuar."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Seu pedido está aguardando aprovação."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolvido."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Confirmar solução"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ainda não resolveu"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Como foi o atendimento?"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sua avaliação:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Aberto em"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Item do catálogo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Responsável"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Conversa"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Escreva uma mensagem para a equipe"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Enviar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Mensagem enviada"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solicitante confirmou a solução"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Conte o que ainda não funciona e clique de novo."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Reaberto pelo solicitante"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Obrigado pela avaliação!"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Chamado encerrado. Obrigado!"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Chamado reaberto"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "(atual)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Incidente grave"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Copiar link"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Fechar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "por e-mail"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Status"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Severidade"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Impacto × urgência"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Impacto"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Urgência"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Área"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Grupo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Responsável"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sem responsável"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviço ou produto"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Categoria"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Descrição"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solicitante:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "· aberto"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solução"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "IA: sugerir categoria e prioridade"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Atividade"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Responder ao solicitante ou registrar uma nota interna"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "IA: sugerir resposta"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Enviar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Histórico"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "sistema"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sistema"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir registro"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "responsável"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "grupo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "prioridade"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "registro criado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "aprovação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "escalonamento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "vínculo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "incidente grave"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "registro criado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Gerenciamento de incidente"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Escalonar (funcional)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Escalonar (hierárquico)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Escalonado hierarquicamente"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "por"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Problema:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solução de contorno:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ligar a um problema"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Criar problema"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Comunicação do incidente grave"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Atualizações para partes interessadas (mostradas ao solicitante e enviadas por e-mail)."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nova atualização"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "IA: resumir para comunicação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cumprimento da requisição"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Tarefas"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sem tarefas. Elas são criadas a partir da oferta quando o cumprimento começa."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nova tarefa"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Adicionar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Controle de problema"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Identificado por tendência de incidentes."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Causa raiz"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solução de contorno"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Artigo:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Publicar erro conhecido na base"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Incidentes ligados ("
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ligar incidentes"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Mudanças para a solução definitiva"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Criar mudança"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Registrar melhoria"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Habilitação de mudança"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Tipo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Responda a avaliação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Avaliação de risco"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Plano de implementação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Plano de teste"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Plano de retorno (backout)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Revisão pós-implementação (PIR)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resultado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Bem-sucedida"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Parcial"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Falhou (retornada)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Lições aprendidas"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "(vencido)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "dia)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "dias)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resposta a incidente de segurança (SOC)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Categoria"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Tática (MITRE ATT&CK)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Origem da detecção"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "SIEM / alerta"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "EDR / antivírus"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Usuário"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Gateway de e-mail"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Terceiro / fornecedor"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Inteligência de ameaças"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Indicadores de comprometimento (IoCs)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "IPs, domínios, hashes, remetentes…"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ações de contenção e erradicação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Comunicar ANPD e titulares"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Complemento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Comunicação à ANPD enviada"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Titulares comunicados"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Complemento enviado à ANPD"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolução CD/ANPD nº 15/2024: 3 dias úteis a partir da ciência (6 para agente de pequeno porte); complemento em até 20 dias úteis. Feriados não são descontados."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Criar problema (causa raiz)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Registro de melhoria (melhoria contínua)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Origem"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ideia ou sugestão"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Problema"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resultado de SLA"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Indicador do painel"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Pesquisa de satisfação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Benefício esperado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Mudança padrão: pré-aprovada pelo modelo, não passa pela autoridade de mudança."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Autoridade de mudança emergencial"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Autoridade de mudança (CAB)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Aprovação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "aprovou"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "rejeitou"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "pendente"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Regra:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "todos aprovam"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "maioria aprova"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "basta uma aprovação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nenhum aprovador definido."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Definir aprovadores"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Comentário (opcional)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Aprovar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Rejeitar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "aprovou"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "rejeitou"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Rejeitado na aprovação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Planejamento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Marco no roadmap ·"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ainda não está em nenhum planejamento."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nenhum planejamento conectado. Um gestor conecta em Configurações."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Levar para o planejamento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Link copiado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Link"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "sim"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "não"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Aberto a partir de"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Erro conhecido:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sintoma"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Causa"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solução de contorno"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solução definitiva –"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Mudança para eliminar a causa do problema"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Melhoria –"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "O fim da janela não pode ser antes do início."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "O registro, a conversa e o histórico serão apagados. Prefira encerrar ou cancelar para manter o histórico."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nenhum"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "aberto disponível."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Escolher"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ligar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Escalonamento funcional"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Passa o registro para um grupo com mais conhecimento técnico."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Novo grupo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Motivo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Escalonar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Funcional:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Escalonamento funcional para"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Escalonado para"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Escalonamento hierárquico"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Avisa a gestão (líder do grupo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "e gestores da central) para decidir prioridade, recursos ou comunicação."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Motivo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Escalonar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "gestão"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Hierárquico:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Escalonamento hierárquico:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Gestão avisada"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Atualização do incidente grave"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Texto para as partes interessadas"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Mostrar também na conversa com o solicitante"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Publicar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Atualização:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Aprovadores"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "item removido ou sem acesso"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "· concluído no planejamento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sem acesso aos planejamentos conectados."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Levar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "para o planejamento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Planejamento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Tipo de item"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Iniciativa"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Épico"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Tarefa"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "História"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Marco"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Dentro de (opcional)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "O item leva o selo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "com o status do ITSM e um link de volta para este registro."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Criar item"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "planejamento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Item criado no planejamento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "A IA está desligada nesta central (Configurações)."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "IA indisponível neste momento."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Categorias:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviços:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Artigos:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Chamado:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sugestão da IA"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sugerido por IA – a decisão é sua e fica registrada."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Categoria"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Serviço"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Impacto × urgência"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Por quê"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Artigos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Descartar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Aplicar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Chamado:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Conversa:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solução de contorno conhecida:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Artigos:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "A IA não devolveu sugestão."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sugerido por IA – revise antes de enviar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Linha do tempo:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "A IA não devolveu resumo."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "SLAs do SOC – incidentes de segurança"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Por severidade, em minutos. A área SOC usa calendário 24×7 por padrão."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Severidade"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Triagem (min)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Contenção (min)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolução (min)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar SLAs do SOC"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Carregar parametrização pelo Excel"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Baixe o nosso modelo, preencha as abas que quiser e importe. Abas lidas:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Áreas"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Calendários"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Usuários"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Baixar modelo (Excel)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Modelo CSV de SLAs"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Importar planilha"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Áreas de atendimento"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cada área vem de um modelo com grupos, categorias, serviços, ofertas do portal, calendário e SLAs. Depois de criada, tudo pode ser editado no Catálogo, em Grupos e em SLAs."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Área"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Modelo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Calendário"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "E-mail para abrir chamados"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Registros"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Personalizada"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Horário comercial"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nenhuma área ainda: os registros ficam em “Geral”."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nome (opcional, ex.: TI – Filial Sul)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Adicionar área"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Domínios da empresa e Office 365"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Quem entrar com e-mail de um domínio cadastrado pode se juntar à central como solicitante, sem convite individual. Combine com o login da Microsoft para os usuários do Office 365."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Adicionar domínio"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Login com Microsoft ativo."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Os usuários do Office 365 entram com “Entrar com Microsoft” e confirmam o e-mail uma única vez."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Login com Microsoft (Office 365): aguardando configuração."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Passos: 1) registrar o aplicativo no Microsoft Entra (portal.azure.com) com a URL de retorno do Firebase; 2) ativar o provedor Microsoft no Firebase Authentication com o ID e o segredo do aplicativo; 3) ligar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "em config.js (e, se quiser só uma empresa, o tenant em"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Receber chamados por e-mail"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cada e-mail novo vira um chamado (na área SOC, incidente de segurança) e recebe uma confirmação com o número. Respostas com [INC-0001] no assunto viram comentários. No Office 365, crie uma regra que redireciona a caixa de suporte (ex.: suporte@empresa.com.br) para o endereço da área."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Geral:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Quem pode abrir chamado por e-mail"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Só pessoas da central"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Pessoas da central e dos domínios cadastrados"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Qualquer remetente (fica marcado como externo)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Última leitura da caixa:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "e-mail(s) processado(s)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "ainda não houve (o leitor de e-mails precisa ser ativado no notificador da plataforma)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "SLAs do SOC salvos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Área criada com grupos, catálogo e calendário do modelo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Calendário da área atualizado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Remover área"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "A área sai da lista e das ofertas do portal."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "registro(s) continuam guardados e passam a aparecer em “Geral”."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Grupos, serviços e categorias da área são mantidos."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Remover"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Domínio inválido"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Use o domínio da empresa, não um provedor de e-mail público."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Recebimento por e-mail salvo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Não foi possível carregar o leitor de Excel"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "dia"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Só gestores da central alteram as configurações."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "dono do workspace"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "editor do workspace"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "leitor do workspace"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "workspace conectado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "convidado na central"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Geral"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Áreas"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Usuários e acesso"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Grupos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "SLAs e calendários"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Importar Excel"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Prioridade"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Mudanças (CAB)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "E-mail de entrada"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Conexões"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Administração"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Geral"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Referência ITIL exibida"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "ITIL 4 e ITIL 5"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Só ITIL 4 (cadeia de valor de serviço)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Só ITIL 5 (ciclo de vida de produtos e serviços)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Regra de aprovação"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Todos os aprovadores"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Maioria"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Basta um"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Pessoas e papéis"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Agentes atendem e veem tudo; solicitantes só abrem e acompanham os próprios chamados. Membros dos workspaces conectados entram como solicitantes."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Pessoa"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Origem"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Papel"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Gestor"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Gestor"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Agente"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solicitante"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "nome"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Solicitante"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Agente"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Gestor"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Adicionar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Grupos de suporte"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Usados na atribuição, nas raias do quadro, no escalonamento funcional e nos OLAs (prazos internos por grupo)."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Líder"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Agentes do grupo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Novo grupo (ex.: Redes)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Adicionar grupo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Prioridade: impacto × urgência"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Impacto ↓ / Urgência →"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar matriz"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Níveis de serviço (SLA) – incidentes e requisições"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Prioridade"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "1ª resposta (min)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Resolução (min)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Calendário"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Horário comercial"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "seg"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "ter"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "qua"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "qui"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "sex"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "sáb"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "dom"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Fuso: Brasília (UTC−3). O relógio pausa em “Aguardando cliente” e “Aguardando aprovação”."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar SLAs"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Política"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "todos os serviços"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "· área"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "· contenção"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "· resolução"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nome (ex.: Ouro)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Todos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Incidente / requisição"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "SOC (segurança)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "1ª resposta / triagem"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "contenção (SOC)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "resolução"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "horas"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "dias"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Adicionar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ou carregue uma planilha simples:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Modelo CSV de SLAs"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Importar CSV"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Exportar SLAs atuais (CSV)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Autoridade de mudança"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "CAB (mudanças normais)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Autoridade emergencial (ECAB)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Salvar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Workspaces conectados"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Membros dos workspaces conectados podem abrir chamados como solicitantes, e a central aparece como atalho no workspace. Conectar exige ser dono do workspace."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Carregando…"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Planejamentos conectados"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Problemas, mudanças e melhorias podem virar itens destes planejamentos; mudanças aprovadas aparecem como marcos no roadmap."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Carregando…"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir central"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Apaga todos os registros, catálogo, base de conhecimento e CMDB desta central."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir central"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Configurações salvas"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Papel atualizado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Pessoa adicionada. Ela entra pelo link da central com este e-mail."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Grupo salvo"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Matriz salva"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "SLAs salvos (valem para os novos chamados e mudanças de prioridade)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "A 1ª resposta precisa ser menor que a resolução."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Informe o prazo de contenção da política do SOC."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Política adicionada"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Autoridade de mudança salva"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "workspace da licença"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "pessoas"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "conectado por outro dono"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Sincronizar pessoas dos workspaces conectados"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nenhum planejamento nos workspaces da central. Crie um em Meus quadros → Novo planejamento (há modelos de Service management)."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Planejamento conectado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Planejamento desconectado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Workspace conectado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Workspace desconectado"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nada para sincronizar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Pessoas sincronizadas"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir central de serviços"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Digite o nome da central para confirmar:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Cancelar"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Excluir definitivamente"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "O nome não confere"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Como funciona a central de serviços"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "O módulo segue o"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "e o"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "ITIL (Versão 5)"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": ", lançado pela PeopleCert em 2026. As 34 práticas e os princípios orientadores continuam os mesmos; o ITIL 5 troca a cadeia de valor de serviço (6 atividades) pelo ciclo de vida de produtos e serviços (8 atividades), amplia o escopo para produtos digitais e dá peso à experiência e à governança de IA. Cada registro mostra em que etapa está nos dois modelos."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "ITIL 4 · cadeia de valor"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "ITIL 5 · ciclo de vida"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Princípios orientadores"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Práticas nesta versão"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Central de serviço:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "portal do solicitante (catálogo, “Meus chamados”) e console do agente (filas, quadros)."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Incidente:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "prioridade por impacto × urgência (P1–P4), grupos, escalonamento funcional e hierárquico, incidente grave com comunicação."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Requisição de serviço:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "ofertas do catálogo com formulário, aprovação e tarefas de cumprimento."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Problema:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "abertura manual ou por tendência, controle de problema, erro conhecido e solução de contorno."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Habilitação de mudança:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "padrão, normal e emergencial; avaliação de risco, CAB, calendário e revisão pós-implementação."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Nível de serviço:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "SLAs de 1ª resposta e resolução, pausa em “Aguardando cliente”, verde/amarelo/vermelho e OLAs por grupo."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Catálogo, conhecimento e CMDB:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "serviços e produtos digitais, artigos sugeridos ao abrir chamado, itens de configuração e impacto."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Melhoria contínua:"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "registro de melhorias ligado aos planejamentos conectados."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Primeiros passos"
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Revise o catálogo e os grupos de suporte."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Ajuste matriz de prioridade, SLAs e calendário em Configurações."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Conecte workspaces (solicitantes) e planejamentos (problemas, mudanças e melhorias viram itens)."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Compartilhe o link da central: quem não é agente vê o portal."
+    },
+    {
+      "file": "assets/js/itsm.js",
+      "source": "Entendi"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Incidente"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Incidentes"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Gerenciamento de incidente"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Requisição"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Requisições"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Gerenciamento de requisição de serviço"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Tarefa"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Tarefas"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Cumprimento de requisição"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Problema"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Problemas"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Gerenciamento de problema"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Mudança"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Mudanças"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Habilitação de mudança"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Melhoria"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Melhorias"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Melhoria contínua"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Incidente de segurança"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Incidentes de segurança (SOC)"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Gerenciamento de segurança da informação"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Novo"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Em atendimento"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Aguardando cliente"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Resolvido"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Fechado"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Cancelado"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Nova"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Aguardando aprovação"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Em cumprimento"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Aguardando cliente"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Concluída"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Fechada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Rejeitada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Cancelada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "A fazer"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Em andamento"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Concluída"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Novo"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Em análise"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Erro conhecido"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Resolvido"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Fechado"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Cancelado"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Rascunho"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Em avaliação"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Aprovada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Agendada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Implementada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Falhou / retornada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Revisada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Fechada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Rejeitada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Cancelada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Novo"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Triagem"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Contenção"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Erradicação"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Recuperação"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Lições aprendidas"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Fechado"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Falso positivo"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Identificada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Avaliada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Aprovada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Em execução"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Concluída"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Descartada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Planejar"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Melhorar"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Engajar"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Desenho e transição"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Obter/construir"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Entregar e suportar"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Descobrir"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Desenhar"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Adquirir"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Construir"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Transicionar"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Operar"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Entregar"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Suportar"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Foco no valor"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Tudo o que a central faz deve gerar valor para quem usa o serviço."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Comece de onde está"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Aproveite o que já funciona antes de criar do zero."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Progrida iterativamente com feedback"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Entregue em pequenos passos e ajuste com o retorno de quem usa."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Colabore e promova visibilidade"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Trabalho visível, decisões compartilhadas."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Pense e trabalhe de forma holística"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Serviço, pessoas, processos e tecnologia juntos."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Mantenha simples e prático"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Elimine etapas que não geram valor."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Otimize e automatize"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Primeiro otimize, depois automatize o que se repete."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Alto"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Médio"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Baixo"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Alta"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Média"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Baixa"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "P1 · Crítica"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "P2 · Alta"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "P3 · Média"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "P4 · Baixa"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Crítica"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Alta"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Média"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Baixa"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Acesso indevido"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Vazamento de dados"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Negação de serviço (DDoS)"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Vulnerabilidade explorada"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Ameaça interna"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Outro"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Reconhecimento"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Desenvolvimento de recursos"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Acesso inicial"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Execução"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Persistência"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Escalonamento de privilégios"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Evasão de defesa"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Acesso a credenciais"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Descoberta"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Movimentação lateral"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Coleta"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Comando e controle"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Exfiltração"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Impacto"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "há"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Quantos usuários podem ser afetados?"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Poucos (equipe)"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Uma área"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Toda a empresa ou clientes"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Qual a criticidade do serviço afetado?"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Baixa"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Média"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Alta (serviço essencial)"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Já foi feita antes com sucesso?"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Sim, várias vezes"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Uma vez ou parecida"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Nunca"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Existe plano de retorno (backout) testado?"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Sim, testado"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Sim, não testado"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Não"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Exige indisponibilidade?"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Não"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Sim, curta e fora do horário"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Sim, no horário de uso"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Baixo"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Médio"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Alto"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Padrão (pré-aprovada)"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Normal"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Emergencial"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "0–2 dias"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "3–7 dias"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "8–30 dias"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "30+ dias"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Central de serviço (N1)"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Suporte técnico (N2)"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Infraestrutura"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Rede e internet"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Acesso e senha"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "E-mail"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "E-mail e colaboração"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Correio, agenda e reuniões on-line."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Acesso e identidade"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Contas, senhas e permissões."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Estações de trabalho"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Notebooks, monitores e softwares."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Relatar um problema de TI"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Algo parou de funcionar ou está com erro."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Redefinir senha"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Nova senha para um sistema."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "sd: Redefinir a senha e avisar o solicitante"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Novo acesso a sistema"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Permissão para usar um sistema."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Novo equipamento"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Notebook, monitor ou periférico."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "SOC – Cibersegurança"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "SOC N1 – Monitoramento e triagem"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "SOC N2 – Resposta a incidentes"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Acesso indevido"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Vazamento de dados"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Vulnerabilidade"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Monitoramento de segurança (SOC)"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Detecção e resposta a incidentes 24×7."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Gestão de vulnerabilidades"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Varreduras, correções e exceções."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Reportar e-mail suspeito (phishing)"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Recebeu um e-mail estranho? Encaminhe para análise."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Reportar incidente de segurança"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Suspeita de vírus, invasão, vazamento ou acesso indevido."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Solicitar exceção de segurança"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Liberação de site, porta ou software bloqueado."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Infraestrutura (NOC)"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "NOC – Monitoramento 24×7"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Servidores e nuvem"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Redes e telecom"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Servidores"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Rede"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Nuvem"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Banco de dados"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Datacenter e servidores"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Servidores físicos e virtuais, armazenamento."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Rede e telecom"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "LAN, Wi-Fi, links, VPN e firewall."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Backup e recuperação"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Rotinas de backup e restauração."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Nuvem"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Contas, assinaturas e recursos em nuvem."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Relatar indisponibilidade de sistema ou rede"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Servidor, link, VPN ou sistema fora do ar."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Solicitar servidor ou máquina virtual"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Novo servidor, VM ou ambiente."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Liberar regra de firewall"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Abertura de porta ou acesso entre redes."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Restaurar arquivo ou sistema do backup"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Recuperar dados de uma data anterior."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "srv: Restaurar e conferir"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Atendimento de RH"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Departamento pessoal"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Folha e benefícios"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Férias"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Admissão e desligamento"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Documentos"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Folha e benefícios"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Holerite, vale, plano de saúde."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Admissão e desligamento"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Entrada e saída de colaboradores."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Dúvida sobre folha ou benefícios"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Erro ou dúvida no holerite ou benefício."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Solicitar férias"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Agendamento de férias."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "dp: Registrar as férias"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Declaração ou documento"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Declaração de vínculo, informe de rendimentos."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "rh1: Emitir e enviar"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Admissão de colaborador"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Preparar a entrada de uma pessoa."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Manutenção predial"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Serviços gerais"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Elétrica"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Hidráulica"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Ar-condicionado"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Limpeza"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Mobiliário"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Manutenção predial"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Elétrica, hidráulica e climatização."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Serviços gerais"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Limpeza, copa e mobiliário."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Relatar problema no prédio"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Luz, vazamento, ar-condicionado."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Reservar sala ou espaço"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Sala de reunião ou auditório."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "serv: Confirmar a reserva"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Mudança de layout"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Mover estações ou mobiliário."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Financeiro"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Contas a pagar"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Contas a receber"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Pagamentos"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Reembolsos"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Notas fiscais"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Cadastro de fornecedor"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Contas a pagar"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Pagamentos e reembolsos."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Contas a receber"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Faturamento e cobrança."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Solicitar reembolso"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Despesas de viagem e outras."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Cadastrar fornecedor"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Novo fornecedor para pagamento."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "cp: Validar documentos"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Problema com pagamento"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Pagamento atrasado ou divergente."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Jurídico"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Jurídico"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Contratos"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Consultas"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Contratos"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Elaboração e revisão de contratos."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Revisão de contrato"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Contrato com cliente ou fornecedor."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "jur: Revisar o contrato"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Consulta jurídica"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Dúvida jurídica da área de negócio."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "jur: Responder a consulta"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Central do zero"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Sem áreas nem catálogo: você monta tudo na Administração ou pelo Excel/CSV."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Service desk de TI"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Portal, incidentes, requisições de acesso, senha e equipamentos."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Infraestrutura (NOC)"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Servidores, redes, backup e nuvem, atendimento 24×7."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "SOC – Cibersegurança"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Incidentes de segurança, contenção, MITRE ATT&CK e prazos LGPD."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "TI, Infraestrutura e SOC"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Central completa de tecnologia com segurança integrada."
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "Serviços compartilhados"
+    },
+    {
+      "file": "assets/js/itsm-core.js",
+      "source": "RH, Facilities, Financeiro e Jurídico no mesmo portal."
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Backlog"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "seg"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "ter"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "qua"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "qui"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "sex"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "sáb"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "dom"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "+"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Cycle time"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Total"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Total"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Status"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Status"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Status"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Story points"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Lead time"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Cycle time"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Status"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Status:"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Status"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Backlog"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "+"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Backlog"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Backlog"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "+"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "+"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "nome"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "responsável"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "prazo"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "story points"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Status"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "+"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Story points"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Status"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Go-live"
+    },
+    {
+      "file": "assets/js/planning.js",
+      "source": "Status"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "dia"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "dias"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "· até"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "workspaces"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Feedback"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "workspaces"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "workspaces"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "workspaces"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "workspaces"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Área de atuação"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Área de atuação…"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "workspace"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "workspaces"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "workspace"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "E-mail"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "UX"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "UI"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Designer"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "workspace"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "E-mail"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Status"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Feedback"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "+"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Workspace"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Template"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Workspace"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Workspace"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "+"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "+"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Acesso prorrogado"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Acesso sem prazo concedido"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Acesso encerrado"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Preferência de renovação salva"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Workspaces"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Workspace"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Workspace"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Workspaces"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Workspace"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Workspaces"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Workspace"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Workspaces"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "empresa"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "empresa"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "workspace"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "+"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "+"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Workspaces"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "+"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "+"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "workspace"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "workspaces"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Workspaces"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Workspace"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "empresa"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Workspaces"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "workspaces"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Feedback"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "workspace"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "expirado"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "vence em 7 dias"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "sim"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "nome"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "workspace"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "quadros"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "planejamentos"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Link"
+    },
+    {
+      "file": "assets/js/admin.js",
+      "source": "Área atualizada"
+    },
+    {
+      "file": "assets/js/sst.js",
+      "source": "Workspace"
+    },
+    {
+      "file": "assets/js/sst.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/sst.js",
+      "source": "sim"
+    },
+    {
+      "file": "assets/js/sst.js",
+      "source": "não"
+    },
+    {
+      "file": "assets/js/sst.js",
+      "source": "média"
+    },
+    {
+      "file": "assets/js/sst.js",
+      "source": "dias"
+    },
+    {
+      "file": "assets/js/sst.js",
+      "source": "dias"
+    },
+    {
+      "file": "assets/js/hub.js",
+      "source": "Colaboração"
+    },
+    {
+      "file": "assets/js/hub.js",
+      "source": "Planejamento"
+    },
+    {
+      "file": "assets/js/hub.js",
+      "source": "Saúde"
+    },
+    {
+      "file": "assets/js/hub.js",
+      "source": "· SLA 24×7"
+    },
+    {
+      "file": "assets/js/hub.js",
+      "source": "Indústria"
+    },
+    {
+      "file": "assets/js/hub.js",
+      "source": "Varejo"
+    },
+    {
+      "file": "assets/js/hub.js",
+      "source": "Serviços"
+    },
+    {
+      "file": "assets/js/hub.js",
+      "source": "Startup de tecnologia"
+    },
+    {
+      "file": "assets/js/hub.js",
+      "source": "Workspace"
+    },
+    {
+      "file": "assets/js/hub.js",
+      "source": "Workspace"
+    },
+    {
+      "file": "assets/js/hub.js",
+      "source": "workspace"
+    },
+    {
+      "file": "assets/js/hub.js",
+      "source": "workspaces"
+    },
+    {
+      "file": "assets/js/hub.js",
+      "source": "workspace"
+    },
+    {
+      "file": "assets/js/hub.js",
+      "source": "E-mail"
+    },
+    {
+      "file": "assets/js/hub.js",
+      "source": "workspaces"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "Timer"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "Feedback"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "Ranking"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "meta"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "Frame"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "Frame"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "Link"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "Emoji"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "Templates:"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "Post-it:"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "Frames:"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "Timer"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "+"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/board.js",
+      "source": "+"
+    },
+    {
+      "file": "assets/js/feedback.js",
+      "source": "Designer"
+    },
+    {
+      "file": "assets/js/feedback.js",
+      "source": "UX"
+    },
+    {
+      "file": "assets/js/feedback.js",
+      "source": "UI"
+    },
+    {
+      "file": "assets/js/feedback.js",
+      "source": "Templates"
+    },
+    {
+      "file": "assets/js/feedback.js",
+      "source": "Post-its"
+    },
+    {
+      "file": "assets/js/feedback.js",
+      "source": "Frames"
+    },
+    {
+      "file": "assets/js/feedback.js",
+      "source": "Timer"
+    },
+    {
+      "file": "assets/js/beta.js",
+      "source": "UX"
+    },
+    {
+      "file": "assets/js/beta.js",
+      "source": "UI"
+    },
+    {
+      "file": "assets/js/beta.js",
+      "source": "Designer"
+    },
+    {
+      "file": "assets/js/beta.js",
+      "source": "Arquiteto(a)"
+    },
+    {
+      "file": "assets/js/beta.js",
+      "source": "Gestor(a) de projeto (GP)"
+    },
+    {
+      "file": "assets/js/beta.js",
+      "source": "Analista de processos"
+    },
+    {
+      "file": "assets/js/beta.js",
+      "source": "Outro"
+    },
+    {
+      "file": "assets/js/planning-brand.js",
+      "source": "Backlog"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Backlog"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Estratégico"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Tático"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Operacional"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Infraestrutura"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Indicadores"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Infraestrutura"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Indicadores"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Infraestrutura"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Estratégico"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Tático"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Operacional"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Estratégico"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Tático"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Operacional"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Operacional"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Total"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Backlog"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Estratégico"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Tático"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Operacional"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Estratégico"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Tático"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Operacional"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Total"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Status"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "projetos"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Total"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Total"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Backlog"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Estratégico"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Tático"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Operacional"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "d"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Estratégico"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Tático"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Operacional"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Nome"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Projeto"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Grupo gerente"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Grupo"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Ilha"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Unidade"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Prioridade"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Estado"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Status"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Tipo"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Avanço"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Início planejado"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Fim planejado"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Início real"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Fim real"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Nível"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Abordagem"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Encaminhamento"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Backlog"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Nome"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Grupo gerente"
+    },
+    {
+      "file": "assets/js/planning-portfolio.js",
+      "source": "Ilha"
+    }
+  ]
+}

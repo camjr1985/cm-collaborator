@@ -3,6 +3,7 @@
  * Stored in planning/<id>/data/settings/brand = { theme, colors{bg,card,ink,ink2,line,head,doing,blocked,backlog,l1,l2,l3}, eyebrow, logos{company|project|client|vendor: {img,label}} } */
 (function () {
   "use strict";
+  const UI = function (s) { return typeof window !== "undefined" && window.CMUI ? window.CMUI.literal(s) : s; };
   const PT = window.MB_LANG === "pt";
   const L = function (en, pt) { return window.MBL ? window.MBL(en, pt) : (PT ? pt : en); };
   const IC = function (n, sz) { return window.CMIcon ? window.CMIcon(n, sz || 15) : ""; };
@@ -16,7 +17,7 @@
   };
   const SLOTS = [["company", L("Company", "Empresa")], ["project", L("Project", "Projeto")], ["client", L("Client", "Cliente")], ["vendor", L("Supplier", "Fornecedor")]];
   const KEYS = [["bg", L("Background", "Fundo")], ["card", L("Cards", "Cartões")], ["ink", L("Text", "Texto")], ["ink2", L("Secondary text", "Texto secundário")], ["line", L("Lines", "Linhas")], ["head", L("Table header", "Cabeçalho das tabelas")],
-    ["doing", L("In progress", "Processando")], ["blocked", L("Blocked", "Bloqueado")], ["backlog", "Backlog"], ["l1", L("Strategic", "Estratégico")], ["l2", L("Tactical", "Tático")], ["l3", L("Operational", "Operacional")]];
+    ["doing", L("In progress", "Processando")], ["blocked", L("Blocked", "Bloqueado")], ["backlog", UI("Backlog")], ["l1", L("Strategic", "Estratégico")], ["l2", L("Tactical", "Tático")], ["l3", L("Operational", "Operacional")]];
 
   function lum(hex) { const h = String(hex || "#000").replace("#", ""); const v = [0, 2, 4].map(function (i) { const c = parseInt(h.substr(i, 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }
   function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }

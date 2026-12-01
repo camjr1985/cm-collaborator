@@ -9,6 +9,7 @@
  * Access: database.rules.json node "sst" (licence "sst" on the workspace or individual + active member of the workspace). */
 (function () {
   "use strict";
+  const UI = function (s) { return typeof window !== "undefined" && window.CMUI ? window.CMUI.literal(s) : s; };
   const A = window.CMAuth;
   const app = document.getElementById("app");
   const Q = new URLSearchParams(location.search);
@@ -50,7 +51,7 @@
   function TS() { return window.firebase.database.ServerValue.TIMESTAMP; }
   function toast(msg) {
     let n = document.getElementById("toast");
-    if (!n) { n = document.createElement("div"); n.id = "toast"; n.className = "pl-toast"; n.setAttribute("role", "status"); document.body.appendChild(n); }
+    if (!n) { n = document.createElement("div"); n.id = "toast"; n.className = "pl-toast no-i18n"; n.setAttribute("role", "status"); document.body.appendChild(n); }
     n.textContent = msg; n.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function () { n.classList.remove("show"); }, 3000);
   }
   function fail(e) { console.warn(e); toast((e && e.message) || L("Something went wrong", "Algo deu errado")); }
@@ -73,7 +74,7 @@
   function catLate(r) { const d = catDue(r); return d && !(r.cat && r.cat.num) && Date.now() > d; }
   function dueState(r) { if (!isOpen(r) || !r.due) return ""; const left = r.due - Date.now(); return left < 0 ? "late" : left < 2 * DAY ? "soon" : "ok"; }
   function modal(html, bind) {
-    const w = document.createElement("div"); w.className = "pl-modal"; w.innerHTML = '<div class="pl-card" role="dialog" aria-modal="true">' + html + "</div>";
+    const w = document.createElement("div"); w.className = "pl-modal no-i18n"; w.innerHTML = '<div class="pl-card" role="dialog" aria-modal="true">' + html + "</div>";
     document.body.appendChild(w);
     function close() { w.remove(); }
     w.onclick = function (e) { if (e.target === w) close(); };
@@ -143,7 +144,7 @@
     if (!document.getElementById("sstView")) {
       app.innerHTML = '<header class="pl-top st-top"><a class="pl-back" href="../workspaces/" title="' + esc(L("My boards", "Meus quadros")) + '">←</a><span class="pl-logo">CM</span>' +
         '<div class="pl-title"><span class="pl-ws">' + (window.CMIcon3D ? window.CMIcon3D("sst", 16, "sst") : "") + " " + esc(L("Health · Work health & safety centre", "Saúde · Central de Saúde e Segurança do Trabalho")) + '</span><h1 id="stTitle"></h1></div>' +
-        '<nav class="pl-tabs" id="stTabs"></nav><div class="pl-actions"><button class="pl-btn" id="stJg" title="' + esc(L("Step-by-step guide to structure health and safety", "Passo a passo para estruturar a saúde e segurança")) + '">' + IC("initiative", 16) + ' <span class="st-jgl">' + esc(L("Guided journey", "Jornada guiada")) + '</span> <span class="st-jgn" id="stJgN"></span></button><select id="stWs" class="st-ws" aria-label="Workspace"></select><button class="pl-btn primary" id="stNew">' + IC("plus", 16) + " " + esc(L("Register", "Registrar")) + "</button></div></header>" +
+        '<nav class="pl-tabs" id="stTabs"></nav><div class="pl-actions"><button class="pl-btn" id="stJg" title="' + esc(L("Step-by-step guide to structure health and safety", "Passo a passo para estruturar a saúde e segurança")) + '">' + IC("initiative", 16) + ' <span class="st-jgl">' + esc(L("Guided journey", "Jornada guiada")) + UI('</span> <span class="st-jgn" id="stJgN"></span></button><select id="stWs" class="st-ws" aria-label="Workspace"></select><button class="pl-btn primary" id="stNew">') + IC("plus", 16) + " " + esc(L("Register", "Registrar")) + "</button></div></header>" +
         '<div class="st-note">' + IC("lock", 14) + " " + esc(L("Health data is sensitive (LGPD): record only what the management needs – no diagnosis, ICD code or medical records here.", "Dados de saúde são sensíveis (LGPD): registre só o necessário para a gestão – sem diagnóstico, CID ou prontuário aqui.")) + '</div><main id="sstView" class="pl-view st-view"></main>';
       document.getElementById("stNew").onclick = function () { newDialog(); };
       document.getElementById("stJg").onclick = function () { const j = journeyTick(); if (j) j.show(); };
@@ -271,7 +272,7 @@
       (function () { const dd = dues(), ex = dd.filter(function (x) { return x.kind === "exam" && x.st === "late"; }).length, tr = dd.filter(function (x) { return x.kind === "training" && x.st === "late"; }).length, sn = dd.filter(function (x) { return x.st === "soon"; }).length;
         return tile("calendar", nf(ex), L("ASO exams overdue", "exames (ASO) vencidos"), ex ? "bad" : "", sn ? nf(sn) + L(" items due in 30 days", " itens vencem em 30 dias") : "") + tile("kb", nf(tr), L("NR training overdue", "treinamentos NR vencidos"), tr ? "bad" : "", nf(people().filter(function (p) { return p.active !== false; }).length) + L(" active employees", " colaboradores ativos")); })() +
       tile("task", nf(acts.length), L("open actions", "ações abertas"), actLate.length ? "warn" : "", actLate.length ? nf(actLate.length) + L(" late", " atrasadas") : "") + "</div>" +
-      '<div class="st-grid2"><section class="st-card"><h3>' + esc(L("Last 12 months", "Últimos 12 meses")) + '</h3><div class="st-scroll">' + bars(rows, [{ k: "a", n: L("Accidents and diseases", "Acidentes e doenças"), c: "#e34948" }, { k: "q", n: L("Near misses / unsafe", "Quase-acidentes / inseguros"), c: "#eda100" }, { k: "e", n: L("Environmental", "Ambientais"), c: "#1baf7a" }]) + "</div></section>" +
+      '<div class="st-grid2"><section class="st-card"><h3>' + esc(L("Last 12 months", "Últimos 12 meses")) + '</h3><div class="st-scroll">' + bars(rows, [{ k: "a", n: L("Accidents and diseases", "Acidentes e doenças"), c: "#e34948" }, { k: "q", n: L("Near misses / unsafe", "Quase-acidentes / inseguros"), c: "#eda100" }, { k: UI("e"), n: L("Environmental", "Ambientais"), c: "#1baf7a" }]) + "</div></section>" +
       '<section class="st-card"><h3>' + esc(L("Open by type", "Abertos por tipo")) + "</h3>" + (Object.keys(byType).length ? '<div class="st-hbars">' + Object.keys(byType).sort(function (a, b) { return byType[b] - byType[a]; }).map(function (k) { const T = TY[k] || {}, mx = Math.max.apply(null, Object.keys(byType).map(function (x) { return byType[x]; })); return '<div><span>' + esc(T.n || k) + '</span><i style="width:' + Math.max(4, byType[k] / mx * 100) + "%;background:" + (T.c || "#8a94a6") + '"></i><b>' + byType[k] + "</b></div>"; }).join("") + "</div>" : '<p class="muted small">' + esc(L("Nothing open.", "Nada em aberto.")) + "</p>") +
       (catP.length || late.length ? '<h3 class="st-h3">' + esc(L("Needs attention", "Requer atenção")) + '</h3><ul class="st-att">' + catP.map(function (r) { return '<li data-open="' + r.id + '"><b>' + esc(r.key || "") + "</b> " + esc(r.title) + ' <span class="st-chip bad">' + esc(L("CAT overdue", "CAT em atraso")) + "</span></li>"; }).join("") + late.filter(function (r) { return catP.indexOf(r) < 0; }).map(function (r) { return '<li data-open="' + r.id + '"><b>' + esc(r.key || "") + "</b> " + esc(r.title) + ' <span class="st-chip warn">' + esc(L("past the deadline", "fora do prazo")) + "</span></li>"; }).join("") + "</ul>" : "") + "</section></div>" +
       kpiStrip() + "</div>";
@@ -314,7 +315,7 @@
     return '<span class="st-type" style="--c:' + (T.c || "#8a94a6") + '">' + IC(T.ic || "kb", 13) + " " + esc(T.n || r.type) + "</span>" +
       '<span class="st-chip" style="--c:' + st.c + '">' + esc(st.n) + "</span>" +
       (r.severity && T.sev ? '<span class="st-chip sev-' + r.severity + '">' + esc((SEV().find(function (x) { return x[0] === r.severity; }) || ["", ""])[1]) + "</span>" : "") +
-      (r.leave ? '<span class="st-chip bad">' + esc(L("lost time", "com afastamento")) + (r.daysLost ? " · " + r.daysLost + "d" : "") + "</span>" : "") +
+      (r.leave ? '<span class="st-chip bad">' + esc(L("lost time", "com afastamento")) + (r.daysLost ? " · " + r.daysLost + UI("d") : "") + "</span>" : "") +
       (catLate(r) ? '<span class="st-chip bad">' + esc(L("CAT overdue", "CAT em atraso")) + "</span>" : (catDue(r) && !(r.cat && r.cat.num) ? '<span class="st-chip warn">CAT ' + esc(L("until ", "até ")) + fmtD(catDue(r)) + "</span>" : "")) +
       (TYPES()[r.type] && TYPES()[r.type].cat && r.status !== "cancel" && !(r.cat && r.cat.s2210) ? '<span class="st-chip warn">' + esc(L("eSocial S-2210 pending", "eSocial S-2210 pendente")) + "</span>" : "") +
       (ds === "late" ? '<span class="st-chip bad">' + esc(L("past the deadline", "fora do prazo")) + "</span>" : ds === "soon" ? '<span class="st-chip warn">' + esc(L("due ", "prazo ")) + fmtD(r.due) + "</span>" : "");
@@ -433,7 +434,7 @@
     let d = document.getElementById("stDrawer");
     const keep = d && d.dataset.id === id && d.querySelector("form.dirty");
     if (keep) { drawActions(d, r, acts); return; }
-    if (!d) { d = document.createElement("aside"); d.id = "stDrawer"; d.className = "pl-drawer st-drawer"; document.body.appendChild(d); }
+    if (!d) { d = document.createElement("aside"); d.id = "stDrawer"; d.className = "pl-drawer st-drawer no-i18n"; document.body.appendChild(d); }
     d.dataset.id = id;
     d.innerHTML = '<header><span class="st-type" style="--c:' + (T.c || "#8a94a6") + '">' + IC(T.ic || "kb", 14) + " " + esc(T.n || r.type) + '</span><span class="tk">' + esc(r.key || "") + '</span><span class="sp"></span><button class="pl-btn icon" id="sdX" title="' + esc(L("Close", "Fechar")) + '">✕</button></header>' +
       '<div class="st-status">' + STATUSES().map(function (s) { return '<button data-st="' + s.id + '" class="' + ((r.status || "new") === s.id ? "on" : "") + '" style="--c:' + s.c + '">' + esc(s.n) + "</button>"; }).join("") + "</div>" +
@@ -596,7 +597,7 @@
     const EX = {}; EXAMS().forEach(function (x) { EX[x[0]] = x[1]; }); const RS = {}; RESULTS().forEach(function (x) { RS[x[0]] = x[1]; });
     const ds = dues().filter(function (x) { return x.p.id === pid; }), recsP = recs().filter(function (r) { return r.personId === pid; });
     let d = document.getElementById("stPerson");
-    if (!d) { d = document.createElement("aside"); d.id = "stPerson"; d.className = "pl-drawer st-drawer"; document.body.appendChild(d); }
+    if (!d) { d = document.createElement("aside"); d.id = "stPerson"; d.className = "pl-drawer st-drawer no-i18n"; document.body.appendChild(d); }
     const sec = function (title, ic, rows, form) { return '<section class="st-psec"><div class="st-head2"><b>' + IC(ic, 15) + " " + esc(title) + "</b></div>" + (rows || '<p class="muted small">' + esc(L("Nothing yet.", "Nada ainda.")) + "</p>") + form + "</section>"; };
     d.innerHTML = '<header><span class="st-av">' + esc((p.name || "?")[0].toUpperCase()) + '</span><span class="tk"><b>' + esc(p.name) + "</b><br>" + esc([p.reg ? L("Reg. ", "Matr. ") + p.reg : "", p.role, p.sector, p.admission ? L("since ", "desde ") + fmtS(p.admission) : ""].filter(Boolean).join(" · ")) + '</span><span class="sp"></span><button class="pl-btn sm" id="ppEd">' + esc(L("Edit", "Editar")) + '</button><button class="pl-btn icon" id="ppX">✕</button></header>' +
       '<div class="st-pbody">' + (ds.length ? '<div class="st-chips">' + ds.map(function (x) { return '<span class="st-chip ' + (x.st === "late" ? "bad" : x.st === "soon" ? "warn" : "good") + '">' + esc(x.what) + " · " + fmtS(x.next) + "</span>"; }).join("") + "</div>" : "") +
@@ -684,7 +685,7 @@
     const T = TYPES()[r.type] || {};
     const prompt = "Você é especialista em Saúde e Segurança do Trabalho no Brasil (NRs, PGR/NR-01, PCMSO/NR-07, eSocial). Analise a ocorrência e responda SOMENTE em JSON: " +
       '{"causa":"análise de causa raiz em 5 porquês, texto curto","fatores":["fator contribuinte"],"acoes":[{"t":"ação objetiva","prazoDias":7,"tipo":"eliminar|substituir|engenharia|administrativa|EPI"}],"nrs":["NR-xx – motivo"],"recorrencia":"baixa|média|alta","comunicacao":"mensagem curta para o DDS"}. ' +
-      "Siga a hierarquia de controles (eliminar antes de EPI). Máximo 5 ações. Não invente diagnóstico médico. Dados: tipo=" + (T.n || r.type) + "; título=" + (r.title || "") + "; gravidade=" + (r.severity || "-") + "; local=" + (r.place || "-") + "; com afastamento=" + (r.leave ? "sim" : "não") + "; descrição=" + String(r.desc || "").slice(0, 1200);
+      "Siga a hierarquia de controles (eliminar antes de EPI). Máximo 5 ações. Não invente diagnóstico médico. Dados: tipo=" + (T.n || r.type) + "; título=" + (r.title || "") + "; gravidade=" + (r.severity || "-") + "; local=" + (r.place || "-") + "; com afastamento=" + (r.leave ? UI("sim") : UI("não")) + "; descrição=" + String(r.desc || "").slice(0, 1200);
     window.CMAI.generate("sst-record", prompt).then(function (x) {
       aiBusy(b, false); if (!x || (!x.causa && !(x.acoes || []).length)) return toast(L("The AI returned nothing useful.", "A IA não devolveu sugestões."));
       aiCache[r.id] = x; aiShow(r, document.getElementById("stDrawer") || d);
@@ -694,7 +695,7 @@
   function aiShow(r, d) {
     const x = aiCache[r.id], box = d && d.querySelector("#sdAiOut"); if (!x || !box) return;
     { const acts = (x.acoes || []).slice(0, 5);
-      box.innerHTML = '<div class="st-aibox"><div class="st-head2"><b>' + IC("spark", 15) + " " + esc(L("AI suggestion", "Sugestão da IA")) + '</b><span class="st-chip ' + (x.recorrencia === "alta" ? "bad" : x.recorrencia === "média" ? "warn" : "good") + '">' + esc(L("Recurrence risk: ", "Risco de recorrência: ")) + esc(x.recorrencia || "–") + "</span></div>" +
+      box.innerHTML = '<div class="st-aibox"><div class="st-head2"><b>' + IC("spark", 15) + " " + esc(L("AI suggestion", "Sugestão da IA")) + '</b><span class="st-chip ' + (x.recorrencia === "alta" ? "bad" : x.recorrencia === UI("média") ? "warn" : "good") + '">' + esc(L("Recurrence risk: ", "Risco de recorrência: ")) + esc(x.recorrencia || "–") + "</span></div>" +
         (x.causa ? "<p><b>" + esc(L("Root cause", "Causa raiz")) + ":</b> " + esc(x.causa) + '</p><button class="pl-btn sm" id="aiUseCause">' + esc(L("Use as root cause", "Usar como causa raiz")) + "</button>" : "") +
         ((x.fatores || []).length ? '<p class="small"><b>' + esc(L("Contributing factors", "Fatores contribuintes")) + ":</b> " + esc(x.fatores.join(" · ")) + "</p>" : "") +
         (acts.length ? '<div class="st-ailist">' + acts.map(function (a, i) { return '<div class="st-li"><span><b>' + esc(a.t) + '</b> <span class="muted small">' + esc((a.tipo ? a.tipo + " · " : "") + L("in ", "em ") + (a.prazoDias || 7) + L(" days", " dias")) + '</span></span><button class="pl-btn sm primary" data-aiadd="' + i + '">' + esc(L("Add action", "Adicionar ação")) + "</button></div>"; }).join("") + '</div><button class="pl-btn sm" id="aiAddAll">' + esc(L("Add all actions", "Adicionar todas as ações")) + "</button>" : "") +
@@ -712,7 +713,7 @@
       catEmAtraso: R.filter(catLate).length, registrosAbertos: R.filter(isOpen).length, asoVencidos: dd.filter(function (x) { return x.kind === "exam" && x.st === "late"; }).length, asoVencem30d: dd.filter(function (x) { return x.kind === "exam" && x.st === "soon"; }).length,
       nrVencidos: dd.filter(function (x) { return x.kind === "training" && x.st === "late"; }).length, nrVencem30d: dd.filter(function (x) { return x.kind === "training" && x.st === "soon"; }).length, epiVencidos: dd.filter(function (x) { return x.kind === "ppe" && x.st === "late"; }).length,
       absenteismoMesPct: A0.rateMonth == null ? null : Number(A0.rateMonth.toFixed(2)), metaAbsenteismoPct: A0.target, diasPerdidos12m: A0.days12, custoEstimado12m: A0.cost, afastadosAgora: A0.away.length, retornosEm7dias: A0.back7.length, reincidentes: A0.repeat.length,
-      absPorMotivo: A0.byKind.map(function (x) { return x.n + ": " + x.v + " dias"; }), absPorSetor: A0.bySector.slice(0, 5).map(function (x) { return x.n + ": " + x.v + " dias"; }) };
+      absPorMotivo: A0.byKind.map(function (x) { return x.n + ": " + x.v + UI(" dias"); }), absPorSetor: A0.bySector.slice(0, 5).map(function (x) { return x.n + ": " + x.v + UI(" dias"); }) };
   }
   function aiPanel(b) {
     if (!aiOn()) return; aiBusy(b, true);

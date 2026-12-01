@@ -8,11 +8,12 @@
  */
 (function () {
   "use strict";
+  const UI = function (s) { return typeof window !== "undefined" && window.CMUI ? window.CMUI.literal(s) : s; };
   const t = function (s) { return (window.MBt || String)(s); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
-  const ROLES = [["designer", "Designer"], ["ux", "UX"], ["ui", "UI"], ["architect", "Architect"], ["pm", "Product / Project manager"], ["other", "Other"]];
-  const FEATURES = [["templates", "Templates"], ["sticky", "Post-its"], ["frames", "Frames"], ["shapes", "Shapes & connectors"], ["media", "Images, GIFs & icons"], ["comments", "Comments & voting"], ["timer", "Timer"], ["collab", "Real-time collaboration"]];
+  const ROLES = [["designer", UI("Designer")], ["ux", UI("UX")], ["ui", UI("UI")], ["architect", "Architect"], ["pm", "Product / Project manager"], ["other", "Other"]];
+  const FEATURES = [["templates", UI("Templates")], ["sticky", UI("Post-its")], ["frames", UI("Frames")], ["shapes", "Shapes & connectors"], ["media", "Images, GIFs & icons"], ["comments", "Comments & voting"], ["timer", UI("Timer")], ["collab", "Real-time collaboration"]];
 
   function scale(name, from, to, low, high) {
     let h = '<div class="fb-scale" role="radiogroup">';

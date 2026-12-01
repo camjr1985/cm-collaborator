@@ -1,0 +1,351 @@
+# English source|Spanish translation. Literal spaces at the edges are preserved by the generator.
+For teams that deliver projects and also run the service: the planning shows the centre's incidents, SLA, problems and changes.|Para equipos que entregan proyectos y también gestionan el servicio: la planificación muestra los incidentes, SLA, problemas y cambios de la central.
+Welcome to CM Collaborator!|¡Te damos la bienvenida a CM Collaborator!
+Your access to the platform is active. You are not in a workspace, company or plan yet.|Tu acceso a la plataforma está activo. Aún no perteneces a ningún espacio de trabajo, empresa o plan.
+Contact the administrator who invited you to be added to a workspace – or pick a template above to create your own.|Contacta con el administrador que te invitó para que te añada a un espacio, o elige una plantilla para crear el tuyo.
+Contact the administrator who invited you|Contacta con el administrador que te invitó
+to be added to a workspace, company or plan.|para que te añada a un espacio de trabajo, empresa o plan.
+Watch the presentation|Ver la presentación
+Watch the presentation of|Ver la presentación de
+Project Manager|Director de proyecto
+Product Owner|Product Owner (PO)
+Developer / team|Desarrollador / equipo
+Custom flow|Flujo personalizado
+Your own columns and WIP limits|Tus columnas y límites de WIP
+Column|Columna
+Status / type|Estado / tipo
+New column|Nueva columna
+new · |nueva · 
+Move down|Bajar
+Add column|Añadir columna
+Access & workspaces|Accesos y espacios de trabajo
+Modules & licences|Módulos y licencias
+Accounts|Cuentas
+Change|Cambio
+All |Todos los 
+ seats of the company are in use.| puestos de la empresa están en uso.
+This company only invites e-mails @|Esta empresa solo admite invitaciones a correos @
+Access granted: |Acceso concedido: 
+Role changed to |Rol cambiado a 
+access to |acceso a 
+period: |período: 
+To save: |Por guardar: 
+No changes yet|Aún no hay cambios
+Saved: |Guardado: 
+Period chosen – tick a module to grant it|Período elegido: marca un módulo para conceder acceso
+Period saved for |Período guardado para 
+module(s)|módulos
+Invited |Invitado en 
+Active people per day|Personas activas por día
+today|hoy
+Collaboration (boards)|Colaboración (tableros)
+Usage & adoption|Uso y adopción
+Who is really using the platform, which modules and in which workspaces – to act before a licence is wasted.|Quién utiliza la plataforma, qué módulos usa y en qué espacios de trabajo, para actuar antes de desaprovechar una licencia.
+signed in at least once|iniciaron sesión al menos una vez
+Active in 7 days|Activos en 7 días
+Active in 30 days|Activos en 30 días
+Inactive > 30 days|Inactivos más de 30 días
+Never signed in|Nunca iniciaron sesión
+have access|tienen acceso
+New in 30 days|Nuevos en 30 días
+Active people per day · 30 days|Personas activas por día · 30 días
+Adoption by module · 30 days|Adopción por módulo · 30 días
+% of the people active in 30 days.|% de las personas activas en 30 días.
+By workspace|Por espacio de trabajo
+Active 30 d|Activos 30 d
+Adoption|Adopción
+Last activity|Última actividad
+Inactive or never signed in|Inactivos o sin inicio de sesión
+Last access|Último acceso
+never|nunca
+Everyone with access used the platform in the last 30 days.|Todas las personas con acceso usaron la plataforma en los últimos 30 días.
+Usage is recorded from today on (one mark per person, day and module). Days before that only show the last sign-in.|El uso se registra desde hoy (una marca por persona, día y módulo). Para los días anteriores solo se muestra el último acceso.
+Every administrative change – who did it, what, for whom and when. Kept for governance and can be exported.|Cada cambio administrativo: quién lo hizo, qué cambió, para quién y cuándo. Se conserva para la gobernanza y se puede exportar.
+Search action, person, workspace…|Buscar acción, persona o espacio de trabajo…
+Last 7 days|Últimos 7 días
+Last 30 days|Últimos 30 días
+Last 90 days|Últimos 90 días
+Who|Quién
+For|Para
+field(s)|campos
+Showing 400 – export the CSV for all.|Se muestran 400; exporta el CSV para ver todos.
+Nothing matches the filters.|No hay resultados para estos filtros.
+The audit trail starts with the next administrative change.|El registro de auditoría comienza con el próximo cambio administrativo.
+Company admin|Administrador de la empresa
+Billing admin|Administrador de facturación
+Company name|Nombre de la empresa
+Change plan|Cambiar de plan
+Seats (people with access)|Puestos (personas con acceso)
+Company admins|Administradores de la empresa
+All seats are in use. To invite more people, add seats or upgrade the plan.|Todos los puestos están en uso. Para invitar a más personas, añade puestos o mejora el plan.
+Owner: everything, including other owners. Company admin: people, workspaces and settings. Billing admin: sees plan and seats.|Propietario: acceso completo, incluidos otros propietarios. Administrador de la empresa: personas, espacios de trabajo y configuración. Administrador de facturación: consulta el plan y los puestos.
+E-mail of the new admin|Correo del nuevo administrador
+Add admin|Añadir administrador
+Company workspaces|Espacios de trabajo de la empresa
+The administrative workspace and its child workspaces. People invited in any of them use the company's seats.|El espacio de trabajo principal y los asociados. Las personas invitadas a cualquiera de ellos utilizan puestos de la empresa.
+Administrative|Principal
+Child|Asociado
+New child workspace (e.g. Marketing, PMO, IT)|Nuevo espacio asociado (p. ej., Marketing, PMO, TI)
+Add my workspace to the company|Añadir mi espacio de trabajo a la empresa
+Company settings|Configuración de la empresa
+Company e-mail domain|Dominio de correo de la empresa
+Only invite people with the company domain (guests need an admin)|Invitar solo a personas del dominio de la empresa (los externos requieren un administrador)
+Who can create workspaces|Quién puede crear espacios de trabajo
+Company admins only|Solo los administradores de la empresa
+Any member|Cualquier miembro
+Save settings|Guardar configuración
+Company audit trail|Auditoría de la empresa
+The last administrative changes in this company.|Los últimos cambios administrativos de esta empresa.
+No changes recorded yet.|Aún no hay cambios registrados.
+Companies & plans|Empresas y planes
+Each company has an administrative workspace, child workspaces, its own admins and a number of seats. Company admins manage their people in Administration.|Cada empresa tiene un espacio principal, espacios asociados, administradores propios y un número de puestos. Los administradores de la empresa gestionan a sus personas en Administración.
+Admins|Administradores
+No company yet. Create the first one below.|Aún no hay empresas. Crea la primera a continuación.
+New company|Nueva empresa
+Owner's e-mail (company admin)|Correo del propietario (administrador de la empresa)
+domain (optional)|dominio (opcional)
+Administrative workspace: create a new one|Espacio principal: crear uno nuevo
+Create company|Crear empresa
+What the company admins see:|Qué ven los administradores de la empresa:
+Company plan changed to |Plan de la empresa cambiado a 
+Seats changed to |Puestos cambiados a 
+Fill in the name and a valid e-mail|Introduce el nombre y un correo válido
+Company created: |Empresa creada: 
+Company renamed|Nombre de la empresa actualizado
+Admin role changed|Rol de administrador actualizado
+Remove |Quitar a 
+ as company admin?| como administrador de la empresa?
+Company admin removed|Administrador de la empresa eliminado
+The |El plan 
+ plan includes | incluye 
+ company admin.| administrador de la empresa.
+Company admin added: |Administrador de la empresa añadido: 
+ plan allows | permite 
+Workspace created: |Espacio de trabajo creado: 
+Workspace added to the company|Espacio de trabajo añadido a la empresa
+Company settings saved|Configuración de la empresa guardada
+New person|Nueva persona
+Register the person and choose what they get. Everything below the e-mail is optional.|Registra a la persona y elige sus accesos. Todo lo que aparece debajo del correo es opcional.
+Note for the invitation (optional)|Nota para la invitación (opcional)
+e.g. Presentation of the Health module – AstraZeneca|p. ej., Presentación del módulo Salud
+optional|opcional
+— no workspace for now —|— sin espacio de trabajo por ahora —
+— keep Free —|— mantener Free —
+— no company —|— sin empresa —
+Member (uses a seat in the company workspace above)|Miembro (ocupa un puesto en el espacio de la empresa indicado arriba)
+E-mail the invitation now (from the platform account, with the link and how to sign in)|Enviar ahora la invitación por correo (desde la cuenta de la plataforma, con el enlace y las instrucciones de acceso)
+Nothing is saved until you click Save.|No se guarda nada hasta que pulses Guardar.
+workspace |espacio de trabajo 
+plan |plan 
+company |empresa 
+Person registered: |Persona registrada: 
+Saved – invitation not sent|Guardado: invitación no enviada
+Saved and invitation e-mailed to |Guardado e invitación enviada a 
+Saved, but the e-mail could not be sent: |Guardado, pero no se pudo enviar el correo: 
+Invitation e-mailed on |Invitación enviada el 
+Invitation not sent yet|Invitación aún no enviada
+Resend invitation|Reenviar invitación
+Send invitation|Enviar invitación
+— choose a workspace —|— elige un espacio de trabajo —
+Tick the modules, choose the period and click Save. Company packages are set in Modules & packages.|Marca los módulos, elige el período y pulsa Guardar. Los paquetes de empresa se configuran en Módulos y paquetes.
+Governance|Gobernanza
+Commercial|Comercial
+Find a person or workspace|Buscar persona o espacio de trabajo
+Invitation e-mailed to |Invitación enviada a 
+Invitation e-mailed: |Invitación enviada: 
+when|cuándo
+who|quién
+action|acción
+area|área
+for|para
+fields|campos
+name|nombre
+first access|primer acceso
+last access|último acceso
+active days (30 d)|días activos (30 d)
+last use: |último uso: 
+ (off)| (desactivado)
+Plan removed (back to Free)|Plan eliminado (vuelve a Free)
+Beta sign-up deleted|Inscripción en la beta eliminada
+Daily AI limit reached for your plan.|Se ha alcanzado el límite diario de IA de tu plan.
+Turn the selected notes into planning items|Convertir las notas seleccionadas en elementos de planificación
+Turn the selected notes into ITSM records|Convertir las notas seleccionadas en registros ITSM
+Collaboration → Planning is off in this workspace's connections|Colaboración → Planificación está desactivado en las conexiones de este espacio
+Collaboration → ITSM is off in this workspace's connections|Colaboración → ITSM está desactivado en las conexiones de este espacio
+ITSM record |Registro ITSM 
+removed|eliminado
+Created from the collaboration board |Creado desde el tablero de colaboración 
+Improvement|Mejora
+Problem|Problema
+Workspace connections|Conexiones del espacio de trabajo
+Decide how this workspace's collaboration boards connect to Planning and ITSM. Notes, steps of a flow or ideas of a brainstorm become planning items or service records, and the board shows their status.|Define cómo se conectan los tableros de este espacio con Planificación e ITSM. Las notas, las etapas de un flujo o las ideas se convierten en elementos de planificación o registros de servicio; el tablero muestra su estado.
+Collaboration → Planning|Colaboración → Planificación
+Default planning|Planificación predeterminada
+Default type|Tipo predeterminado
+Collaboration → ITSM|Colaboración → ITSM
+Default ITSM centre|Central ITSM predeterminada
+Default record|Registro predeterminado
+This workspace has no ITSM centre yet (ITSM module).|Este espacio aún no tiene una central ITSM (módulo ITSM).
+Planning ↔ ITSM is set in each planning: ⋯ → Planning settings → Projects + Service.|Planificación ↔ ITSM se configura en cada planificación: ⋯ → Configuración de la planificación → Proyectos + Servicio.
+Connections saved|Conexiones guardadas
+Select notes or shapes with text (not yet linked)|Selecciona notas o formas con texto que aún no estén vinculadas
+No ITSM centre in this workspace|No hay central ITSM en este espacio
+No planning in this workspace yet|Aún no hay planificación en este espacio
+Send to ITSM|Enviar a ITSM
+Send to planning|Enviar a planificación
+ITSM centre|Central ITSM
+Create as|Crear como
+Create and link|Crear y vincular
+created and linked|creados y vinculados
+Create an ITSM record from this step|Crear un registro ITSM desde este paso
+Create record and link|Crear registro y vincular
+ in ITSM| en ITSM
+No access to this ITSM centre|Sin acceso a esta central ITSM
+Watch the presentation of |Ver la presentación de 
+Templates & dynamics|Plantillas y actividades
+suggest dynamics|sugerir actividades
+Plannings|Planificaciones
+Area of work|Área de actividad
+Area of work…|Área de actividad…
+Add at least one column.|Añade al menos una columna.
+Columns and WIP|Columnas y WIP
+Flow · lead time and cycle time (without impediments)|Flujo · tiempo de entrega y de ciclo (sin impedimentos)
+started → done (downstream)|iniciado → completado (entrega)
+% done (items)|Elementos completados (%)
+Cycle time (avg)|Tiempo de ciclo medio
+Throughput · 30 days|Entregas · 30 días
+Work in progress|Trabajo en curso (WIP)
+Blocked now|Bloqueados ahora
+Done / planned until today|Completado / planificado hasta hoy
+Budget used|Presupuesto utilizado
+Big numbers of the report|Indicadores principales del informe
+Untick what your team does not use. It applies to everyone in this planning.|Desmarca lo que tu equipo no utilice. Se aplica a todos en esta planificación.
+Sprint report|Informe del sprint
+Goal: |Objetivo: 
+Not finished|Sin terminar
+in the sprint|en el sprint
+Carried over / still open|Pendiente / pasa al siguiente sprint
+Scope|Alcance
+cumulative flow|flujo acumulado
+No items in the filter.|No hay elementos para este filtro.
+Parallel bands = stable flow; a widening blue band = work piling up in progress.|Bandas paralelas: flujo estable. Una banda azul que se ensancha indica acumulación de trabajo en curso.
+Created|Creados
+Cycle time|Tiempo de ciclo
+Delivered / month|Entregas / mes
+Sprints closed|Sprints completados
+Velocity (SP/sprint)|Velocidad (SP/sprint)
+Create sprints in the Backlog to see the sprint reports.|Crea sprints en el backlog para ver sus informes.
+Dates|Fechas
+Working days|Días laborables
+SP not set (items)|Sin SP (elementos)
+Items per sprint|Elementos por sprint
+done · planned until today |completado · planificado hasta hoy 
+items overdue|elementos vencidos
+blocked now|bloqueados ahora
+Drill-down|Desglose
+No sub-levels here – see the items in Detail.|No hay subniveles aquí; consulta los elementos en Detalle.
+No epics with items yet.|Aún no hay épicas con elementos.
+late|atrasado
+No open milestones.|No hay hitos pendientes.
+blocked|bloqueado
+No blocked or overdue items.|No hay elementos bloqueados ni vencidos.
+Phases|Fases
+Epics / features|Épicas / funcionalidades
+delivered and remaining|entregado y restante
+Initiatives|Iniciativas
+No initiatives yet – create them above the epics (OKR → initiative → epic).|Aún no hay iniciativas; créalas por encima de las épicas (OKR → iniciativa → épica).
+Days in progress|Días en curso
+Nothing in progress.|No hay nada en curso.
+By initiative / epic / phase|Por iniciativa / épica / fase
+Epic / phase|Épica / fase
+Showing 500 – export the CSV for all.|Se muestran 500; exporta el CSV para ver todos.
+Initiative / epic|Iniciativa / épica
+Executive view · health, initiatives, epics and risks|Vista ejecutiva · estado, iniciativas, épicas y riesgos
+What was delivered, by epic, initiative and year|Entregas por épica, iniciativa y año
+Sprint history, velocity, burndown and burnup|Historial de sprints, velocidad, burndown y burnup
+CFD, throughput, lead time and cycle time|CFD, entregas, tiempo de entrega y de ciclo
+Items with the columns you choose|Elementos con las columnas que elijas
+story points|puntos de historia
+measured in items|medido en elementos
+click a slice, bar or row to filter|haz clic en un sector, barra o fila para filtrar
+Report|Informe
+Page|Página
+Filters|Filtros
+Generated|Generado el
+Indicator|Indicador
+Off track|Fuera del plan
+On track|Según lo previsto
+Nothing to report.|No hay datos para el informe.
+Print / save PDF|Imprimir / guardar PDF
+Risks and impediments|Riesgos e impedimentos
+blocked: |bloqueado: 
+overdue since |vencido desde 
+Next steps (14 days)|Próximos pasos (14 días)
+generated from the planning|generado desde la planificación
+Allow pop-ups to open the one page.|Permite ventanas emergentes para abrir el resumen de una página.
+Automatic|Automático
+on|activado
+off|desactivado
+On|Activado
+Planning settings|Configuración de la planificación
+the reports follow these choices.|los informes utilizan estas opciones.
+Story points (Scrum estimation)|Puntos de historia (estimación Scrum)
+Roadmap and Waterfall measure in items, % done and lead/cycle time. Turn on for a Roadmap + Scrum (hybrid) planning.|Roadmap y cascada miden elementos, porcentaje completado y tiempo de entrega/ciclo. Actívalo para una planificación híbrida Roadmap + Scrum.
+Off hides the Budget tab and the costs in the reports.|Al desactivarlo se ocultan la pestaña Presupuesto y los costes de los informes.
+Link an ITSM centre of this workspace: the Service tab shows incidents, SLA, problems and changes, and brings them into the planning.|Vincula una central ITSM de este espacio: la pestaña Servicio muestra incidentes, SLA, problemas y cambios y los conecta con la planificación.
+This workspace has no ITSM centre yet – create one in Modules → ITSM (ITSM licence).|Este espacio aún no tiene central ITSM; créala en Módulos → ITSM (licencia ITSM).
+Project Manager, Scrum Master and PO start and edit sprints and choose the sprint length; developers work on the items but do not change sprints.|El director de proyecto, el Scrum Master y el PO inician y editan sprints y eligen su duración; los desarrolladores trabajan en los elementos sin modificar los sprints.
+Projects + Service: the team delivers this planning and also runs the service. Problems, changes and improvements can become planning items.|Proyectos + Servicio: el equipo ejecuta esta planificación y gestiona el servicio. Los problemas, los cambios y las mejoras pueden convertirse en elementos de planificación.
+You don't have access to this ITSM centre (ITSM licence and centre membership are needed).|No tienes acceso a esta central ITSM (necesitas licencia ITSM y ser miembro de la central).
+d|d
+Only the owner, Project Manager, Scrum Master or PO start and edit sprints|Solo el propietario, el director de proyecto, el Scrum Master o el PO pueden iniciar y editar sprints
+set the end date|define la fecha de finalización
+The end must be after the start|La finalización debe ser posterior al inicio
+Only the owner, Project Manager, Scrum Master or PO complete sprints|Solo el propietario, el director de proyecto, el Scrum Master o el PO pueden completar sprints
+Planning settings (story points, budget, indicators)|Configuración de la planificación (puntos de historia, presupuesto e indicadores)
+Initiative → epic → story → task, linked by the Parent column; the OKR column links to a key result.|Iniciativa → épica → historia → tarea, vinculadas mediante la columna Superior; la columna OKR vincula un resultado clave.
+Columns found: |Columnas encontradas: 
+more|más
+Parent (ID or title)|Superior (ID o título)
+Assignee (e-mail)|Responsable (correo)
+Grow digital sales|Aumentar las ventas digitales
+Online checkout|Pago en línea
+As a customer I want to pay by card|Como cliente quiero pagar con tarjeta
+Acceptance criteria: …|Criterios de aceptación: …
+Configure the payment gateway|Configurar la pasarela de pago
+planning-template|plantilla-planificacion
+List the places/sectors of the company and the man-hours worked per month. They feed the forms and the FR/SR rates.|Enumera los lugares/sectores y las horas-persona trabajadas por mes. Alimentan los formularios y los índices de frecuencia y gravedad.
+Click here – this is where the module is prepared.|Haz clic aquí para preparar el módulo.
+Places / sectors|Lugares / sectores
+Type one per line: e.g. Production line 2, Maintenance, Warehouse.|Introduce uno por línea: p. ej., Producción 2, Mantenimiento, Almacén.
+Man-hours per month|Horas-persona por mes
+Fill in the hours worked each month (from HR/payroll). The panel calculates FR and SR with them.|Introduce las horas trabajadas cada mes (de RR. HH./nóminas). El panel calcula con ellas los índices de frecuencia y gravedad.
+Click Save. Step 1 is done.|Pulsa Guardar para completar el paso 1.
+Paste the employee list from Excel (name; registration; job; sector; admission) or register one by one.|Pega la lista desde Excel (nombre; matrícula; puesto; sector; fecha de incorporación) o registra a cada persona.
+Paste the list|Pegar la lista
+Copy the columns from Excel and paste here – the system updates by registration number.|Copia las columnas de Excel y pégalas aquí; el sistema actualiza los datos por matrícula.
+Open each employee's file and record the last ASO, the NR courses and the PPE delivered. The due dates are calculated automatically.|Abre la ficha de cada persona y registra el último ASO, los cursos NR y los EPI entregados. Los vencimientos se calculan automáticamente.
+Open an employee|Abrir una ficha
+Click on the name to open the file.|Haz clic en el nombre para abrir la ficha.
+Occupational exam (ASO)|Examen de salud laboral (ASO)
+Choose the type, date and result. Tick S-2220 when sent to eSocial.|Elige el tipo, la fecha y el resultado. Marca S-2220 cuando se envíe a eSocial.
+NR training|Formación NR
+Pick the NR – the refresher period is filled in (e.g. NR-35 every 24 months).|Elige la NR; el período de renovación se completa automáticamente (p. ej., NR-35 cada 24 meses).
+Record the PPE with its CA and the replacement period.|Registra el EPI con su CA y el plazo de sustitución.
+Start with a template – PCMSO, Prevention and CIPA, Emergency and fire brigade, or SHE. It creates phases, tasks and indicators.|Empieza con una plantilla: PCMSO, Prevención y CIPA, Emergencia y brigada o SHE. Crea fases, tareas e indicadores.
+Choose a template|Elegir una plantilla
+Recommended start: Occupational health programme (PCMSO) or Prevention and CIPA. Click to create.|Empieza con el programa de salud laboral (PCMSO) o Prevención y CIPA. Haz clic para crear.
+Accidents, near misses, unsafe acts, exams, PPE requests and inspections – everything goes through Register.|Accidentes, cuasiaccidentes, actos inseguros, exámenes, solicitudes de EPI e inspecciones: todo se introduce mediante Registrar.
+Click here and choose what happened. For an accident, fill in the CAT – the legal deadline is the next working day.|Haz clic y elige qué ocurrió. Para un accidente, completa la CAT; el plazo legal indicado es el siguiente día laborable.
+In each occurrence, record the root cause and an action plan. Follow it on the Board.|En cada incidencia registra la causa raíz y un plan de acción. Sigue su evolución en el Tablero.
+Open an occurrence|Abrir una incidencia
+Fill in the root cause and add actions with owner and deadline. 'Take to a planning' sends the action to the annual plan.|Introduce la causa raíz y añade acciones con responsable y plazo. «Llevar a una planificación» envía la acción al plan anual.
+Drag the cards between the stages: Registered → Investigation → Action plan → Execution → Done.|Arrastra las tarjetas entre etapas: Registrada → Investigación → Plan de acción → Ejecución → Completada.
+Every month, check the overdue and next-30-day exams, NR and PPE and export the call list.|Revisa cada mes los exámenes, NR y EPI vencidos o que vencen en 30 días y exporta la lista de convocatoria.
+Filter|Filtrar
+Choose exams, training or PPE.|Elige exámenes, formación o EPI.
+Call list|Lista de convocatoria
+Export the CSV and send it to the leaders/clinic.|Exporta el CSV y envíalo a los responsables o a la clínica.
+Days without accidents, FR/SR, CAT, overdue items and the KPIs of the plannings – the monthly SST meeting starts here.|Días sin accidentes, índices de frecuencia y gravedad, CAT, vencimientos e indicadores de planificación: empieza aquí la reunión mensual de SST.
+The red tiles need attention today.|Los bloques rojos requieren atención hoy.
+Click here to see the KPIs created in the plannings.|Haz clic para ver los indicadores creados en las planificaciones.
