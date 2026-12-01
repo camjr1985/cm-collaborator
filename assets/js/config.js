@@ -1,3 +1,5 @@
+/* Old address (GitHub Pages) → https://cmcollaborator.com, keeping path, query and hash. Keep for at least 6 months (until 06/2027). */
+if(location.hostname==="camjr1985.github.io")location.replace("https://cmcollaborator.com"+(location.pathname.replace(/^\/cm-collaborator(?=\/|$)/,"")||"/")+location.search+location.hash);
 /*
  * CM Collaborator configuration
  * -------------------------------------------------------------
