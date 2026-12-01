@@ -2,6 +2,7 @@
  * BASE=http://localhost:8766 PW=playwright node tests/languages.ui.mjs */
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {untranslatedSourceLabels} from './mixed-language.mjs';
 const PW=process.env.PW||'playwright';
 const {chromium,devices}=await import(PW.endsWith('.mjs')?PW:PW+'/index.mjs');
 const BASE=process.env.BASE||'http://localhost:8766';
@@ -12,7 +13,8 @@ const unchangedTokens=new Set(['Salvar','Nova mudança','SLA Incidentes','SLA SO
 async function assertNoKnownMixedText(page,lang){
  if(!['en','es'].includes(lang))return;
  const words=await page.locator('body').evaluate(el=>{const out=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(!n.parentElement.closest('script,style,pre,code,[data-lang-switch]')&&n.parentElement.getClientRects().length)out.push(n.nodeValue.trim());return out;});
- const bad=[...new Set(words.filter(s=>!unchangedTokens.has(s)&&catalogue[s]&&catalogue[s][lang==='en'?0:1]!==s))];
+ const attributes=await page.locator('[aria-label],[placeholder],[title]').evaluateAll(es=>es.filter(e=>e.getClientRects().length&&!e.closest('code,pre,[data-lang-switch]')).flatMap(e=>['aria-label','placeholder','title'].map(a=>e.getAttribute(a)).filter(Boolean)));
+ const bad=untranslatedSourceLabels(words.concat(attributes),catalogue,lang,unchangedTokens);
  assert.deepEqual(bad,[],lang+' untranslated source literals in '+page.url());
 }
 const SDK=MOCK+`const fb=window.firebase;fb.SDK_VERSION='13.4.0';fb.apps.length=0;fb.apps.push({name:'[DEFAULT]',auth:()=>fb.auth()});

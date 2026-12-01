@@ -1013,7 +1013,7 @@
       e.preventDefault(); const u = {}; u["orgs/" + oid + "/info/domain"] = sf.domain.value.trim().toLowerCase().replace(/^@/, ""); u["orgs/" + oid + "/settings"] = { domainOnly: sf.domainOnly.checked, createWs: sf.createWs.value };
       update(u, LL("Company settings saved", "Configurações da empresa salvas"));
     };
-    el.querySelectorAll("[data-orgws]").forEach(function (b) { b.onclick = function () { const id = b.dataset.orgws; UF.open = id; saveUF(); render(); const g = el.querySelector('[data-sec="ws"]'); if (g) g.click(); const d = document.getElementById("det-" + id); if (d) { d.open = true; d.scrollIntoView({ block: "start" }); } }; });
+    el.querySelectorAll("[data-orgws]").forEach(function (b) { b.onclick = function () { const id = b.dataset.orgws; UF.open = id; saveUF(); render(); const g = el.querySelector('[data-sec="ws"]'); if (g) g.click(); const d = document.getElementById("wsd-" + id); if (d) { d.open = true; d.scrollIntoView({ block: "start" }); } }; });
   }
   /* ---- New person: register, optionally give workspace / modules / plan / company, and e-mail the invitation ---- */
   function newPersonHtml(ids) {
@@ -1139,16 +1139,25 @@
     return h + "</section>";
   }
   function render() {
+    // Resolve only against workspaces and companies already loaded for this account.
+    const workspaceHash = (location.hash || "").slice(1);
+    const requestedWs = workspaceHash.indexOf("ws-") === 0 ? workspaceHash.slice(3) : "";
+    if (requestedWs) {
+      if (ws[requestedWs]) UF.open = requestedWs;
+      CUR_ORG = ws[requestedWs] ? Object.keys(orgs).find(function (oid) { return !!(orgs[oid].workspaces || {})[requestedWs]; }) || null : null;
+    }
     const ids = sortByCreated(Object.keys(ws).reduce(function (o, k) { o[k] = (ws[k] || {}).info || {}; return o; }, {}));
     const map = buildUsers(), users = Object.keys(map).map(function (k) { return map[k]; });
     const OL = OWNER && CUR_ORG && orgs[CUR_ORG] ? orgLimits(orgs[CUR_ORG]) : null;
     let h = OWNER ? '<div class="userbar"><span class="muted"><span>Signed in as</span> <b class="no-i18n">' + esc(me.email) + '</b></span><span class="plan-badge">' + esc(t("Plan")) + ": <b>" + esc(OL ? OL.name : PLAN.name) + "</b> · " + (OL ? OL.seats : PLAN.seats) + " " + esc(t("seats")) + (OL ? ' · <span class="no-i18n">' + esc((orgs[CUR_ORG].info || {}).name || "") + "</span>" : "") + '</span><a class="btn sm primary" href="../pricing/">' + esc(t("Upgrade")) + '</a><a class="btn" href="../workspaces/">My boards</a><button class="btn" id="soBtn">Sign out</button></div>'
       : '<div class="userbar"><span class="muted"><span>Administrator</span>: <b class="no-i18n">' + esc(me.email) + '</b></span><a class="btn" href="../workspaces/">My boards</a><button class="btn" id="soBtn">Sign out</button></div>';
+    if (OWNER && Object.keys(orgs).length) h += '<label class="card">' + esc(LL("Company", "Empresa")) + ' <select id="admCompany"><option value="">' + esc(LL("Choose a company to review its plan.", "Escolha uma empresa para consultar o plano.")) + '</option>' + Object.keys(orgs).map(function (oid) { return '<option value="' + esc(oid) + '"' + (oid === CUR_ORG ? ' selected' : '') + '>' + esc((orgs[oid].info || {}).name || oid) + '</option>'; }).join('') + '</select></label>';
+    if (requestedWs) h += '<p class="card" role="status"><b>' + esc(LL("Workspace context", "Contexto do workspace")) + '</b>: <span class="no-i18n">' + esc(ws[requestedWs] ? (ws[requestedWs].info || {}).name || requestedWs : LL("This workspace is not available in your administration access.", "Este workspace não está disponível no seu acesso de administração.")) + '</span></p>';
     const G1 = LL("Operation", "Operação"), G2 = LL("Governance", "Governança"), G3 = LL("Commercial", "Comercial");
     const SECS = (OWNER && CUR_ORG && orgs[CUR_ORG] ? [["org", LL("Company", "Empresa"), UI("empresa"), "", "layers", G1]] : []).concat([["overview", LL("Overview", "Visão geral"), "visao-geral", "", "dashboard", G1], ["users", LL("Users & licences", "Usuários e licenças"), "usuarios", users.filter(function (u) { return u.st === "soon"; }).length || users.length, "people", G1], ["ws", UI("Workspaces"), UI("workspaces"), ids.length, "layers", G1]])
       .concat(OWNER ? [] : [["orgs", LL("Companies & plans", "Empresas e planos"), "empresas", Object.keys(orgs).length || "", "server", G1], ["modules", LL("Modules & packages", "Módulos e pacotes"), "modulos", Object.keys(modReq || {}).length || "", "catalog", G1], ["usage", LL("Usage & adoption", "Uso e adoção"), "uso", "", "trend", G2], ["audit", LL("Audit trail", "Auditoria"), "auditoria", Object.keys(auditLog).length || "", "lock", G2], ["signups", LL("Beta sign-ups", "Inscrições no beta"), "inscricoes", Object.keys(signups).length, "mail", G3], ["plans", LL("Plans", "Planos"), "planos", Object.keys(plans).length, "kr", G3], ["comms", LL("Announcement", "Comunicação"), "comunicacao", "", "bell", G3], ["feedback", UI("Feedback"), "feedback", Object.keys(feedback).length, "pulse", G3]]);
     const hash = (location.hash || "").slice(1);
-    let sec = (SECS.find(function (s) { return s[2] === hash || s[0] === hash; }) || [])[0];
+    let sec = requestedWs ? "ws" : (SECS.find(function (s) { return s[2] === hash || s[0] === hash; }) || [])[0];
     if (!sec) { try { sec = localStorage.getItem("cmcollab:admsec"); } catch (e) { /* ignore */ } }
     if (!SECS.some(function (s) { return s[0] === sec; })) sec = SECS[0][0];
     const soon = users.filter(function (u) { return u.st === "soon"; }).length;
@@ -1167,6 +1176,8 @@
     h += '<div class="modal-lite" id="inviteDlg" hidden><div class="card"><h2></h2><p class="muted small">' + t("The sign-in link was e-mailed automatically. If you like, also send this personal message (e.g. by WhatsApp).") + '</p>' +
       '<textarea rows="10" readonly></textarea><div class="row-end"><button class="btn" id="dlgClose">Close</button><button class="btn" id="copyInv">Copy message</button><a class="btn primary" id="mailBtn" href="#">Open in e-mail</a></div></div></div>';
     el.innerHTML = h;
+    const company = document.getElementById("admCompany");
+    if (company) company.onchange = function () { CUR_ORG = company.value || null; history.replaceState(null, "", "#empresa"); render(); };
     const SLUG = {}; SECS.forEach(function (x) { SLUG[x[0]] = x[2]; });
     function go(k, st) {
       if (st) { UF.st = st; saveUF(); return render(), go(k); }
@@ -1221,7 +1232,7 @@
     }; });
     const admQ = document.getElementById("admQ"); if (admQ) admQ.onchange = admQ.onkeydown = function (e) {
       if (e.type === "keydown" && e.key !== "Enter") return; const v = admQ.value.trim(); if (!v) return;
-      if (v.indexOf("ws: ") === 0) { const nm = v.slice(4), id = ids.find(function (i) { return ((ws[i].info || {}).name || i) === nm; }); if (id) { UF.open = id; saveUF(); render(); go("ws"); const d = document.getElementById("det-" + id); if (d) { d.open = true; d.scrollIntoView({ block: "start" }); } } return; }
+      if (v.indexOf("ws: ") === 0) { const nm = v.slice(4), id = ids.find(function (i) { return ((ws[i].info || {}).name || i) === nm; }); if (id) { UF.open = id; saveUF(); render(); go("ws"); const d = document.getElementById("wsd-" + id); if (d) { d.open = true; d.scrollIntoView({ block: "start" }); } } return; }
       const u = users.find(function (x) { return x.email === v.toLowerCase(); }) || users.find(function (x) { return (x.name || "").toLowerCase().indexOf(v.toLowerCase()) >= 0 || x.email.indexOf(v.toLowerCase()) >= 0; });
       if (u) { drawerK = u.k; render(); go("users"); } else { UF.q = v; saveUF(); render(); go("users"); }
     };
@@ -1318,5 +1329,6 @@
       });
     }).catch(function (e) { screen("Error", esc(e.message)); });
   }
+  window.addEventListener("hashchange", function () { if (me && db) render(); });
   start();
 })();

@@ -42,3 +42,8 @@ Escolha exames, treinamentos ou EPI.|Escolha exames, formação ou EPI.
 Comece por um template – PCMSO, Prevenção e CIPA, Emergência e brigada, ou SHE. Ele cria fases, tarefas e indicadores.|Comece por um modelo — PCMSO, Prevenção e CIPA, Emergência e brigada ou SHE. São criadas fases, tarefas e indicadores.
 Todo mês, veja os exames, NRs e EPIs vencidos e dos próximos 30 dias e exporte a lista de convocação.|Todos os meses, consulte os exames, NR e EPI vencidos ou a vencer nos próximos 30 dias e exporte a lista de convocação.
 Em cada ocorrência, registre a causa raiz e o plano de ação. Acompanhe pelo Quadro.|Em cada ocorrência, registe a causa raiz e o plano de ação. Acompanhe-o no Quadro.
+(você)|(utilizador atual)
+Exporte a lista de convocação|Exporte a lista de convocatória
+Escolha uma empresa para consultar o plano.|Selecione uma empresa para consultar o plano.
+Contexto do workspace|Contexto do workspace
+Este workspace não está disponível no seu acesso de administração.|Este workspace não está disponível no seu acesso de administração.

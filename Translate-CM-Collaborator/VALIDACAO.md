@@ -2,6 +2,8 @@
 
 Data: **01/12/2026**. Base de implementação: arquitetura documentada em `dafc730`.
 
+Nova revisão após `8775da0`: ver [REVISAO-UX-IDIOMAS.md](REVISAO-UX-IDIOMAS.md). A suíte unitária passa a nove testes e a regressão adicional cobre quatro idiomas × duas larguras, dez secções administrativas ITSM, feedback acessível, contexto de duas empresas e progresso SST. Estes ensaios são controlados com mocks, sem operações em dados de clientes.
+
 Verificação pós-publicação do PR #1: acrescentada a tradução do placeholder da pesquisa e tradução do rótulo de estado no momento da apresentação, sem alterar o identificador do estado ou o conteúdo do chamado. A regeneração dos catálogos também normaliza CRLF/LF para funcionar após checkout no Windows.
 
 ## Verificações locais realizadas

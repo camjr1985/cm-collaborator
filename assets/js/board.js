@@ -1803,7 +1803,7 @@
   }
   function renderPeople() {
     const list = Object.keys(peers).filter(function (k) { return k !== me.id && peers[k] && peers[k].name && Date.now() - (peers[k].t || 0) < 60000; }).map(function (k) { return Object.assign({ id: k }, peers[k]); });
-    const all = [{ id: me.id, name: (me.name || "You") + " (you)", ini: initials(me.name || "You"), color: me.color }].concat(list);
+    const all = [{ id: me.id, name: (me.name || LL("You", "Você")) + " " + LL("(you)", "(você)"), ini: initials(me.name || "You"), color: me.color }].concat(list);
     els.people.innerHTML = all.slice(0, 6).map(function (p) {
       return '<span class="av no-i18n" style="background:' + p.color + '" title="' + esc(p.name) + '">' + esc(p.ini || initials(p.name)) + "</span>";
     }).join("") + (all.length > 6 ? UI('<span class="av more">+') + (all.length - 6) + "</span>" : "");

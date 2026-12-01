@@ -206,8 +206,8 @@
         steps: [{ el: tab("list"), t: L("Open Occurrences", "Abra Ocorrências"), d: L("Click here.", "Clique aqui."), click: true },
           { before: go("list"), el: "[data-open]", t: L("Open an occurrence", "Abra uma ocorrência"), d: L("Fill in the root cause and add actions with owner and deadline. 'Take to a planning' sends the action to the annual plan.", "Preencha a causa raiz e adicione ações com responsável e prazo. 'Levar para um planejamento' manda a ação para o plano anual.") },
           { el: tab("board"), t: L("Board", "Quadro"), d: L("Drag the cards between the stages: Registered → Investigation → Action plan → Execution → Done.", "Arraste os cards entre as etapas: Registrada → Em investigação → Plano de ação → Em execução → Concluída.") }] },
-      { id: "due", t: L("Call in what is due", "Convoque os vencimentos"), d: L("Every month, check the overdue and next-30-day exams, NR and PPE and export the call list.", "Todo mês, veja os exames, NRs e EPIs vencidos e dos próximos 30 dias e exporte a lista de convocação."),
-        done: seen("due"),
+      { id: "due", t: L("Export the call list", "Exporte a lista de convocação"), d: L("Every month, check the overdue and next-30-day exams, NR and PPE and export the call list.", "Todo mês, veja os exames, NRs e EPIs vencidos e dos próximos 30 dias e exporte a lista de convocação."),
+        done: seen("due-export-v1"),
         steps: [{ el: tab("due"), t: L("Open Due dates", "Abra Vencimentos"), d: L("Click here.", "Clique aqui."), click: true },
           { before: go("due"), el: "#dK", t: L("Filter", "Filtre"), d: L("Choose exams, training or PPE.", "Escolha exames, treinamentos ou EPI.") },
           { before: go("due"), el: "#dCsv", t: L("Call list", "Lista de convocação"), d: L("Export the CSV and send it to the leaders/clinic.", "Exporte o CSV e envie para as lideranças/clínica.") }] },
@@ -224,7 +224,7 @@
       if (jg) jg.hide();
       jgWs = WS;
       const fresh = !people().length && !recs().length;
-      jg = window.CMTour.journey({ key: "sst:" + WS + ":" + (MEK || ""), title: L("Guided journey · Health", "Jornada guiada · Saúde"), intro: L("Follow the steps to structure health and safety in the platform. Click a step and then 'Show me where'.", "Siga os passos para estruturar a saúde e segurança na plataforma. Clique num passo e depois em 'Mostrar onde'."), items: items, autoOpen: fresh || n < items.length, refresh: journeyItems });
+      jg = window.CMTour.journey({ key: "sst:" + WS + ":" + (MEK || ""), trigger: "#stJg", title: L("Guided journey · Health", "Jornada guiada · Saúde"), intro: L("Follow the steps to structure health and safety in the platform. Click a step and then 'Show me where'.", "Siga os passos para estruturar a saúde e segurança na plataforma. Clique num passo e depois em 'Mostrar onde'."), items: items, autoOpen: fresh || n < items.length, refresh: journeyItems });
     } else jg.update(items);
     const b = document.getElementById("stJgN"); if (b) b.textContent = n + "/" + items.length;
     return jg;
@@ -637,6 +637,8 @@
       const q = function (s) { s = String(s == null ? "" : s); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
       const lines = [[L("Employee", "Colaborador"), L("Registration", "Matrícula"), L("Job", "Função"), L("Sector", "Setor"), L("Type", "Tipo"), L("Item", "Item"), L("Last", "Último"), L("Due", "Vencimento"), L("Status", "Situação")]].concat(rows.map(function (x) { return [x.p.name, x.p.reg, x.p.role, x.p.sector, K[x.kind], x.what, fmtS(x.last), fmtS(x.next), x.st === "late" ? L("Overdue", "Vencido") : x.st === "soon" ? L("Due soon", "A vencer") : L("OK", "Em dia")]; }));
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lines.map(function (r) { return r.map(q).join(";"); }).join("\n")], { type: "text/csv" })); a.download = "convocacao-" + todayS() + ".csv"; a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      if (rows.length) { seenView("due-export-v1"); journeyTick(); }
     };
   }
 

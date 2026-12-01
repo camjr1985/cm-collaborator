@@ -2,6 +2,8 @@
 
 Regras de tradução da interface, implementadas em **01/12/2026**. Esta pasta fica no GitHub e é excluída do site público por `scripts/build-dist.sh`.
 
+Revisão após a nova varredura: [REVISAO-UX-IDIOMAS.md](REVISAO-UX-IDIOMAS.md). Inclui correções de rótulos ITSM, catálogo de modelos, inglês comercial, acessibilidade do feedback, jornada SST e contexto de Administração. O cache desta revisão é `cmcollab-v63-ux-language`; as referências v61 abaixo descrevem a primeira entrega.
+
 ## Idiomas e responsabilidade
 
 | Interface | Código interno | Formatação |
@@ -106,6 +108,7 @@ bash scripts/build-dist.sh dist
 # Servir dist/ na raiz, em localhost:8766, num terminal separado.
 BASE=http://localhost:8766 node tests/site-root.ui.mjs
 BASE=http://localhost:8766 node tests/languages.ui.mjs
+BASE=http://localhost:8766 node tests/language-followup.ui.mjs
 node --test tests/i18n.test.js
 node --test tests/game-engine.test.js
 node --test tests/game-project-engine.test.js

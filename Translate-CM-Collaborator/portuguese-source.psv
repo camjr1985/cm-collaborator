@@ -205,7 +205,6 @@ Ofertas gerais|General offerings|Ofertas generales|Ofertas gerais
 Categorias|Categories|Categorías|Categorias
 Em desenho (pipeline)|In design (pipeline)|En diseño (pipeline)|Em desenho (pipeline)
 Desativado|Disabled|Desactivado|Desativado
-Incidente (relatar problema)|Incident (report a problem)|Incidente (informar de un problema)|Incidente (comunicar problema)
 Aprovadores|Approvers|Aprobadores|Aprovadores
 Tarefas de cumprimento|Fulfilment tasks|Tareas de cumplimiento|Tarefas de execução
 sd: Configurar e entregar|sd: Configure and deliver|sd: Configurar y entregar|sd: Configurar e entregar
@@ -967,7 +966,6 @@ Nova atualização|New update|Nueva actualización|Nova atualização
 IA: resumir para comunicação|AI: summarise for communication|IA: resumir para comunicación|IA: resumir para comunicação
 Cumprimento da requisição|Request fulfilment|Cumplimiento de la solicitud|Execução do pedido
 Sem tarefas. Elas são criadas a partir da oferta quando o cumprimento começa.|No tasks. They are created from the offering when fulfilment starts.|No hay tareas. Se crean desde la oferta al comenzar su cumplimiento.|Sem tarefas. São criadas a partir da oferta quando começa a execução.
-Nova tarefa|New task|Nueva tarea|Nova tarefa
 Identificado por tendência de incidentes.|Identified from incident trends.|Identificado por una tendencia de incidentes.|Identificado por uma tendência de incidentes.
 Mudanças para a solução definitiva|Changes for the permanent fix|Cambios para la solución definitiva|Alterações para a solução definitiva
 Criar mudança|Create change|Crear cambio|Criar alteração
@@ -1170,3 +1168,4 @@ Revise o catálogo e os grupos de suporte.|Review the catalogue and support grou
 Ajuste matriz de prioridade, SLAs e calendário em Configurações.|Adjust the priority matrix, SLAs and calendar in Settings.|Ajusta la matriz de prioridad, los SLA y el calendario en Configuración.|Ajuste a matriz de prioridade, os SLAs e o calendário nas Definições.
 Conecte workspaces (solicitantes) e planejamentos (problemas, mudanças e melhorias viram itens).|Connect workspaces (requesters) and plans (problems, changes and improvements become items).|Conecta espacios de trabajo (solicitantes) y planificaciones (problemas, cambios y mejoras se convierten en elementos).|Ligue espaços de trabalho (requerentes) e planeamentos (problemas, alterações e melhorias tornam-se itens).
 Compartilhe o link da central: quem não é agente vê o portal.|Share the centre link: non-agents see the portal.|Comparte el enlace de la central: quienes no son agentes ven el portal.|Partilhe a ligação da central: quem não é agente vê o portal.
+. Antes de gravar, mostramos o que vai mudar. Para carregar só os SLAs, use o modelo CSV.|. Before saving, we show you what will change. To load only the SLAs, use the CSV template.|. Antes de guardar, te mostramos qué cambiará. Para cargar solo los SLA, utiliza la plantilla CSV.|. Antes de guardar, mostramos o que vai mudar. Para carregar apenas os SLA, utilize o modelo CSV.

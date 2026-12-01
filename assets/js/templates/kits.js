@@ -519,7 +519,7 @@
     return objs;
   }
   window.MBKitBrand = function (objs, meta) { return fitOuter(brandize(objs, meta)); };
-  Object.keys(KITS).forEach(function (k) { const b = KITS[k].build; KITS[k].build = function () { return window.MBKitBrand(b(), { name: PT ? (KITS[k].namePT || KITS[k].name) : KITS[k].name, desc: KITS[k].desc }); }; });
+  Object.keys(KITS).forEach(function (k) { const b = KITS[k].build; KITS[k].build = function () { return window.MBKitBrand(b(), { name: L(KITS[k].name, KITS[k].namePT || KITS[k].name), desc: KITS[k].desc }); }; });
   window.MBKit = kit; window.MB_KC = C; window.MB_KBG = BG;
 
   /* ---------- icons (24×24 stroke) ---------- */
@@ -624,7 +624,7 @@
       { id: "persona", name: L("Persona Map + Priority Map", "Mapa da Persona + Mapa de Prioridades"), desc: L("Mentee profile study and MoSCoW prioritisation.", "Estudo de perfil do mentorado e priorização MoSCoW."), cat: "mentoring", kind: "static" },
       { id: "moscow", name: L("MoSCoW priority map", "Mapa de prioridades MoSCoW"), desc: L("Must, should, could and won't have.", "Must, should, could e won't have."), cat: "mentoring", kind: "static" }
     ];
-    window.MB_KIT_ORDER.forEach(function (id) { const k = KITS[id]; list.push({ id: id, name: PT ? (k.namePT || k.name) : k.name, desc: k.desc, cat: k.cat, kind: "kit" }); });
+    window.MB_KIT_ORDER.forEach(function (id) { const k = KITS[id]; list.push({ id: id, name: L(k.name, k.namePT || k.name), desc: k.desc, cat: k.cat, kind: "kit" }); });
     return list;
   };
   // Portuguese names
