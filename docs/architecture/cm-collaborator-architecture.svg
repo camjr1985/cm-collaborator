@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1270" viewBox="0 0 1800 1270" role="img" aria-labelledby="title desc">
+  <title id="title">CM Collaborator — arquitetura de infraestrutura e segurança</title>
+  <desc id="desc">Arquitetura de 1 de dezembro de 2026: GitHub entrega arquivos públicos ao Cloudflare Pages; o navegador acessa a produção na raiz de cmcollaborator.com e usa Firebase Auth e Realtime Database. O notificador Apps Script envia e-mails e valida a autorização. GitHub Pages mantém o redirecionamento legado até pelo menos junho de 2027. DNS, SSL e e-mail são preservados.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3d5973"/></marker>
+    <marker id="legacyArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9c6710"/></marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #18324c; }
+      .title { font-size: 34px; font-weight: 700; fill: #fff; }
+      .subtitle { font-size: 20px; fill: #c7d9e8; }
+      .section { font-size: 17px; font-weight: 700; letter-spacing: 1.4px; fill: #57718a; }
+      .card { fill: #fff; stroke: #c6d5e2; stroke-width: 2; }
+      .head { font-size: 25px; font-weight: 700; }
+      .body { font-size: 20px; }
+      .small { font-size: 18px; }
+      .tiny { font-size: 16px; }
+      .muted { fill: #57718a; }
+      .blue { fill: #1263a2; }
+      .green { fill: #127557; }
+      .orange { fill: #9c6710; }
+      .mono { font-family: Consolas, monospace; font-size: 18px; }
+      .connector { fill: none; stroke: #3d5973; stroke-width: 3; marker-end: url(#arrow); }
+      .legacy { fill: none; stroke: #9c6710; stroke-width: 3; marker-end: url(#legacyArrow); }
+      .label { font-size: 17px; fill: #3d5973; }
+    </style>
+  </defs>
+  <rect width="1800" height="1270" fill="#f2f6fa"/>
+  <rect width="1800" height="112" fill="#122c44"/>
+  <text class="title" x="50" y="49">CM Collaborator · Arquitetura de infraestrutura e segurança</text>
+  <text class="subtitle" x="50" y="84">Vigente desde 01/12/2026 · Produção na raiz do domínio · Entrega contínua via GitHub</text>
+
+  <text class="section" x="50" y="146">01 · ENTREGA CONTÍNUA</text>
+  <rect class="card" x="50" y="164" width="370" height="258" rx="16"/>
+  <rect x="50" y="164" width="8" height="258" rx="4" fill="#466682"/>
+  <text class="head" x="76" y="205">GitHub</text>
+  <text class="mono" x="76" y="242">camjr1985/</text>
+  <text class="mono" x="76" y="268">cm-collaborator</text>
+  <text class="body" x="76" y="312">main → produção</text>
+  <text class="body" x="76" y="344">outras branches → preview</text>
+  <text class="small muted" x="76" y="390">Sem Bitbucket</text>
+
+  <path class="connector" d="M420 292 H470"/>
+  <rect class="card" x="470" y="164" width="480" height="258" rx="16"/>
+  <text class="head" x="496" y="205">Build de arquivos públicos</text>
+  <text class="mono" x="496" y="245">bash scripts/build-dist.sh dist</text>
+  <text class="body" x="496" y="279">Saída: dist</text>
+  <text class="small muted" x="496" y="318">Exclui notifier/, tests/, docs/,</text>
+  <text class="small muted" x="496" y="344">scripts/, deploy/, database.rules.json</text>
+  <text class="small muted" x="496" y="370">e arquivos *.md</text>
+  <text class="tiny muted" x="496" y="399">Documentação e desenho ficam no repositório.</text>
+
+  <path class="connector" d="M950 292 H1000"/>
+  <rect class="card" x="1000" y="164" width="750" height="258" rx="16"/>
+  <rect x="1000" y="164" width="8" height="258" rx="4" fill="#e68b24"/>
+  <text class="head" x="1026" y="205">Cloudflare Pages · plano gratuito</text>
+  <text class="body" x="1026" y="242">Projeto: cm-collaborator · conectado diretamente ao GitHub</text>
+  <rect x="1026" y="263" width="698" height="62" rx="8" fill="#e8f4ee"/>
+  <text class="body green" x="1042" y="289">main → deploy automático de produção</text>
+  <text class="body green" x="1042" y="313">https://cmcollaborator.com · raiz, sem prefixo</text>
+  <text class="small" x="1026" y="357">Outras branches → preview automático</text>
+  <text class="mono blue" x="1026" y="388">&lt;branch&gt;.cm-collaborator.pages.dev</text>
+
+  <path class="connector" d="M1210 422 V464 H755 V514"/>
+  <rect x="1020" y="446" width="100" height="28" rx="6" fill="#f2f6fa"/>
+  <text class="label" x="1030" y="466">HTTPS</text>
+
+  <text class="section" x="50" y="496">02 · ACESSO, AUTENTICAÇÃO E DADOS</text>
+  <rect x="50" y="514" width="390" height="300" rx="16" fill="#fff9eb" stroke="#d8b46b" stroke-width="2"/>
+  <text class="head orange" x="76" y="556">GitHub Pages · legado</text>
+  <text class="small" x="76" y="590">Continua publicando a main.</text>
+  <text class="small" x="76" y="623">camjr1985.github.io/</text>
+  <text class="small" x="76" y="648">cm-collaborator/</text>
+  <text class="small" x="76" y="685">config.js + script no head:</text>
+  <text class="tiny" x="76" y="710">index.html, itsm/agente.html, mentoring/**</text>
+  <text class="small orange" x="76" y="752">Preserva caminho + query + hash.</text>
+  <text class="small orange" x="76" y="784">Manter até pelo menos junho/2027.</text>
+  <path class="legacy" d="M440 664 H500"/>
+
+  <rect class="card" x="500" y="514" width="510" height="300" rx="16"/>
+  <rect x="500" y="514" width="8" height="300" rx="4" fill="#1263a2"/>
+  <text class="head" x="526" y="556">Navegador · aplicação PWA</text>
+  <text class="body" x="526" y="597">config.js centraliza:</text>
+  <text class="mono blue" x="526" y="629">window.CMCOLLAB_SITE</text>
+  <text class="mono blue" x="526" y="657">window.CMCOLLAB_BRAND</text>
+  <text class="small" x="526" y="696">Links internos e service worker relativos.</text>
+  <text class="small" x="526" y="727">Toda página HTML nova carrega config.js.</text>
+  <text class="small" x="526" y="758">_headers: no-cache para sw.js e HTML.</text>
+  <text class="tiny muted" x="526" y="788">A aplicação usa Firebase para autenticação e dados.</text>
+
+  <path class="connector" d="M1010 664 H1070"/>
+  <rect class="card" x="1070" y="514" width="680" height="300" rx="16"/>
+  <rect x="1070" y="514" width="8" height="300" rx="4" fill="#d68b0c"/>
+  <text class="head" x="1096" y="556">Firebase · projeto cm-collaborator</text>
+  <text class="body" x="1096" y="595">Auth + Realtime Database</text>
+  <text class="small green" x="1096" y="629">Dados e regras existentes permanecem sem mudança.</text>
+  <text class="small" x="1096" y="667">Domínios autorizados no Auth:</text>
+  <text class="small" x="1096" y="698">cmcollaborator.com · www.cmcollaborator.com</text>
+  <text class="small" x="1096" y="728">cm-collaborator.pages.dev · camjr1985.github.io</text>
+  <text class="small muted" x="1096" y="772">Leitura, escrita e sincronização sujeitas às regras do RTDB.</text>
+
+  <path class="connector" d="M775 814 V914"/>
+  <rect x="789" y="837" width="215" height="50" rx="6" fill="#f2f6fa"/>
+  <text class="label" x="799" y="857">Pedido com Firebase</text>
+  <text class="label" x="799" y="880">ID token</text>
+  <path class="connector" d="M1150 914 V862 H1370 V814"/>
+  <rect x="1190" y="843" width="367" height="27" rx="6" fill="#f2f6fa"/>
+  <text class="label" x="1202" y="863">Valida token + autorização no Firebase</text>
+
+  <text class="section" x="50" y="896">03 · CONTROLES DE DOMÍNIO E NOTIFICAÇÕES</text>
+  <rect class="card" x="50" y="914" width="480" height="260" rx="16"/>
+  <text class="head" x="76" y="955">Cloudflare · conta do Carlos</text>
+  <text class="small" x="76" y="990">Domínio/DNS: cmcollaborator.com e www</text>
+  <text class="small" x="76" y="1019">SSL Full (strict) · Always Use HTTPS</text>
+  <text class="small" x="76" y="1048">www → raiz: 301, mantém caminho e query</text>
+  <rect x="70" y="1066" width="440" height="86" rx="8" fill="#f0f3f7"/>
+  <text class="small" x="86" y="1092">Configuração preservada: não alterar</text>
+  <text class="small" x="86" y="1117">DNS, SSL, redirecionamentos, registro</text>
+  <text class="small" x="86" y="1142">do domínio nem e-mail (MX/SPF/DMARC).</text>
+
+  <rect class="card" x="600" y="914" width="650" height="260" rx="16"/>
+  <rect x="600" y="914" width="8" height="260" rx="4" fill="#127557"/>
+  <text class="head" x="626" y="955">Notificador · Google Apps Script</text>
+  <text class="small" x="626" y="990">Fonte: notifier/Code.gs</text>
+  <text class="mono blue" x="626" y="1023">CFG.site = "https://cmcollaborator.com/"</text>
+  <text class="body green" x="626" y="1060">Versão 20 · mesmo deployment</text>
+  <text class="small" x="626" y="1098">Cada mudança no Code.gs exige publicar nova versão</text>
+  <text class="small" x="626" y="1125">nesse mesmo deployment.</text>
+  <text class="tiny muted" x="626" y="1154">Estado publicado informado pelo responsável em 01/12/2026.</text>
+
+  <path class="connector" d="M1250 1044 H1320"/>
+  <rect class="card" x="1320" y="914" width="430" height="260" rx="16"/>
+  <text class="head" x="1346" y="955">E-mails aos destinatários</text>
+  <text class="small" x="1346" y="999">Links externos partem de CFG.site.</text>
+  <text class="small" x="1346" y="1034">Nome do produto recebido do site:</text>
+  <text class="mono blue" x="1346" y="1066">window.CMCOLLAB_BRAND</text>
+  <text class="small muted" x="1346" y="1110">O notificador confere autorização</text>
+  <text class="small muted" x="1346" y="1138">e destinatários no Firebase.</text>
+
+  <line x1="50" y1="1205" x2="1750" y2="1205" stroke="#c6d5e2"/>
+  <text class="small muted" x="50" y="1237">Fonte editável: cm-collaborator-architecture.mmd · Documento técnico: docs/arquitetura.md</text>
+  <text class="small muted" x="50" y="1262">Setas contínuas: entrega ou comunicação · Acesso legado redirecionado no navegador · Desenho interno excluído de dist/</text>
+</svg>

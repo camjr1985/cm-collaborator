@@ -3,7 +3,18 @@
 Automatic welcome e-mails sent **by the platform** (the sender name is the product name in `window.CMCOLLAB_BRAND`, so a rename needs no change here), not from a personal mailbox.
 It is a Google Apps Script web app that runs under a dedicated Google account of the platform. Free quota: about 100 e-mails per day.
 
-## Setup (once, about 5 minutes)
+## Operação vigente — 01/12/2026
+
+- Site de produção na raiz: `CFG.site = "https://cmcollaborator.com/"` em `Code.gs`.
+- Versão **20** publicada no deployment existente. Toda alteração em `Code.gs` exige **Deploy → Manage deployments → editar o mesmo deployment → New version → Deploy**. Não criar outro deployment nem trocar a URL `/exec` configurada no site.
+- Links enviados por e-mail devem usar `CFG.site`; a marca recebida do frontend vem de `window.CMCOLLAB_BRAND`.
+- A migração de hospedagem não altera dados ou regras do Firebase. Não alterar DNS, SSL, redirecionamentos, registro de domínio ou e-mail (MX/SPF/DMARC).
+- Arquitetura: [documento técnico](../docs/arquitetura.md) e [desenho](../docs/architecture/).
+
+## Setup histórico (somente implantação inicial em outro ambiente)
+
+O ambiente de produção já está implantado. As etapas abaixo não devem ser repetidas para atualizar a produção; usar o mesmo deployment conforme a seção anterior.
+
 1. Use the company's dedicated Google account (Digital Agile Technology), not a personal one.
 2. Signed in with that account, open https://script.google.com → **New project** → name it `CM Collaborator notifier`.
 3. Replace the contents of `Code.gs` with this folder's `Code.gs` → **Save**.

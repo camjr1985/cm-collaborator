@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copies only the public files of the site to dist/ (served at the root of https://cmcollaborator.com).
-# Used by bitbucket-pipelines.yml and by the local tests. Usage: bash scripts/build-dist.sh [output-dir]
+# Used by the GitHub-connected Cloudflare Pages project and local tests. Usage: bash scripts/build-dist.sh [output-dir]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT="${1:-dist}"

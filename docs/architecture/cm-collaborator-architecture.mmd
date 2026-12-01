@@ -1,0 +1,34 @@
+flowchart TB
+  subgraph delivery[Entrega contínua — GitHub e Cloudflare Pages]
+    GH["GitHub camjr1985/cm-collaborator<br/>main: produção · outras branches: preview<br/>Sem Bitbucket"]
+    BUILD["Build: bash scripts/build-dist.sh dist<br/>Saída: dist · somente arquivos públicos<br/>Exclui notifier/, tests/, docs/, scripts/, deploy/,<br/>database.rules.json e *.md"]
+    PAGES["Cloudflare Pages · plano gratuito<br/>Projeto: cm-collaborator"]
+    PROD["main → https://cmcollaborator.com<br/>Produção na raiz, sem prefixo"]
+    PREVIEW["Outras branches → preview automático<br/>&lt;branch&gt;.cm-collaborator.pages.dev"]
+    GH --> BUILD --> PAGES
+    PAGES --> PROD
+    PAGES --> PREVIEW
+  end
+
+  DNS["Cloudflare · conta do Carlos<br/>Domínio/DNS: cmcollaborator.com e www<br/>SSL Full (strict) · Always Use HTTPS<br/>www → raiz: 301, preserva caminho e query<br/>Não alterar DNS, SSL, redirecionamentos,<br/>registro do domínio ou MX/SPF/DMARC"]
+  BROWSER["Navegador · PWA<br/>config.js: CMCOLLAB_SITE e CMCOLLAB_BRAND<br/>Links internos e service worker relativos<br/>_headers: no-cache para sw.js e HTML"]
+  LEGACY["GitHub Pages legado continua na main<br/>camjr1985.github.io/cm-collaborator/<br/>config.js + script no head de index.html,<br/>itsm/agente.html e mentoring/**<br/>Preserva caminho, query e hash<br/>Manter até pelo menos junho de 2027"]
+
+  PROD -->|HTTPS| BROWSER
+  DNS -. configura acesso .-> PROD
+  GH -->|main também publica legado| LEGACY
+  LEGACY -->|redirecionamento no navegador para a raiz| BROWSER
+
+  subgraph firebase[Firebase — projeto cm-collaborator]
+    AUTH["Firebase Auth<br/>Domínios autorizados: cmcollaborator.com,<br/>www.cmcollaborator.com, cm-collaborator.pages.dev<br/>e camjr1985.github.io"]
+    RTDB["Realtime Database<br/>Dados e regras sem mudança<br/>Autorização aplicada pelas regras existentes"]
+  end
+  BROWSER <-->|autenticação| AUTH
+  BROWSER <-->|leitura, escrita e sincronização| RTDB
+
+  NOTIFIER["Notificador Google Apps Script · notifier/Code.gs<br/>CFG.site = https://cmcollaborator.com/<br/>Versão 20 no mesmo deployment<br/>Alterar Code.gs exige publicar nova versão<br/>nesse mesmo deployment"]
+  MAIL["E-mails aos destinatários<br/>Links externos usam CFG.site<br/>Nome do produto recebido de CMCOLLAB_BRAND"]
+  BROWSER -->|pedido com Firebase ID token| NOTIFIER
+  NOTIFIER -->|valida token| AUTH
+  NOTIFIER -->|confere autorização e destinatários| RTDB
+  NOTIFIER --> MAIL

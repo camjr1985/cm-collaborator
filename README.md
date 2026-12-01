@@ -1,8 +1,51 @@
 # CM Collaborator
 
-Collaborative whiteboard for mentoring (Miro-style), bilingual **EN / PT**, hosted on GitHub Pages,
-with content saved online in **Firebase** (project `cm-collaborator`) and **private workspaces**:
-only people the administrator invites can open them.
+Plataforma colaborativa com quadros, planejamento e módulos adicionais, com autenticação e
+dados no **Firebase** (projeto `cm-collaborator`) e acesso por workspace.
+Desde **01/12/2026**, a produção é **https://cmcollaborator.com**, na raiz do domínio,
+hospedada no **Cloudflare Pages, plano gratuito**. O prefixo `/cm-collaborator/` pertence somente ao endereço antigo.
+
+## Arquitetura e operação vigentes — 01/12/2026
+
+- **Código e deploy:** GitHub [`camjr1985/cm-collaborator`](https://github.com/camjr1985/cm-collaborator), ligado diretamente ao projeto Cloudflare Pages `cm-collaborator`. Push na `main` publica produção; outras branches geram preview em `<branch>.cm-collaborator.pages.dev`. **Não usamos Bitbucket**; o arquivo legado `bitbucket-pipelines.yml` não define o deploy vigente.
+- **Build:** `bash scripts/build-dist.sh dist`, saída `dist`. Só arquivos públicos entram no pacote; `notifier/`, `tests/`, `docs/`, `scripts/`, `deploy/`, `database.rules.json` e `*.md` ficam fora. `_headers` aplica `Cache-Control: no-cache` a `sw.js` e às páginas HTML.
+- **Domínio:** DNS e domínio na Cloudflare, conta do Carlos; SSL **Full (strict)**, **Always Use HTTPS** e `www` → raiz com **301**, preservando caminho e query. Não alterar DNS, SSL, redirecionamentos, registro do domínio ou e-mail (**MX/SPF/DMARC**).
+- **Firebase:** Auth e Realtime Database sem mudança de dados ou regras. Domínios autorizados: `cmcollaborator.com`, `www.cmcollaborator.com`, `cm-collaborator.pages.dev` e `camjr1985.github.io`.
+- **Notificador:** `notifier/Code.gs`, `CFG.site = "https://cmcollaborator.com/"`; versão **20** publicada no mesmo deployment. Qualquer alteração no `Code.gs` exige publicar uma nova versão **nesse mesmo deployment**.
+- **Compatibilidade:** GitHub Pages continua publicando a `main` para redirecionar links antigos. O redirecionamento em `assets/js/config.js` e no `<head>` de `index.html`, `itsm/agente.html` e `mentoring/**` preserva caminho, query e hash. **Manter até pelo menos junho de 2027; não remover.**
+
+Documento técnico: [docs/arquitetura.md](docs/arquitetura.md).
+Desenho e fonte editável: [docs/architecture/](docs/architecture/).
+Regras para colaboradores e agentes: [AGENTS.md](AGENTS.md).
+
+![Arquitetura de infraestrutura e segurança](docs/architecture/cm-collaborator-architecture.svg)
+
+## Regras para desenvolvimento e release
+
+1. Dentro do site, usar caminhos relativos, por exemplo `../planning/?id=…`. Para links que saem do navegador (e-mails, instaladores e compartilhamento), usar `window.CMCOLLAB_SITE`, definido em `assets/js/config.js`, ou `CFG.site` no notificador. Não introduzir URLs absolutas do site no código. Preservar os redirecionamentos legados existentes.
+2. O nome do produto vem de `window.CMCOLLAB_BRAND`; não fixar o nome no código novo.
+3. A cada release da aplicação, incrementar `CACHE` em `sw.js`. Referência da migração: `cmcollab-v60-redirect-old`; próxima release: v61 ou superior, conforme a versão mais recente da `main`. Ao alterar `admin.js`, `i18n.js`, `config.js`, `hub.js`, `modules.js` ou `type.css`, incrementar o `?v=` nas tags `<script>`/`<link>` das páginas que os carregam.
+4. Toda página HTML nova deve carregar `assets/js/config.js` pelo caminho relativo correto e registrar o service worker com caminho relativo.
+5. Arquivos internos não podem entrar em `dist/`. Toda pasta interna nova deve ser excluída em `scripts/build-dist.sh`.
+6. Antes de concluir, executar o build e os testes abaixo. O teste de UI cobre desktop 1366 e iPhone 13: zero erro, sem rolagem horizontal e sem pedidos a `/cm-collaborator/`. Para mudanças grandes na aplicação, abrir branch e conferir o preview antes do merge na `main`.
+7. Autor dos commits: `Carlos Alexandre Marques Junior <camjr1985@users.noreply.github.com>`. Rodar `git pull --rebase` antes de **cada** push, pois outras sessões também publicam.
+
+Em um terminal, construir e servir:
+
+```bash
+bash scripts/build-dist.sh dist && python3 -m http.server 8766 -d dist
+```
+
+Em outro terminal:
+
+```bash
+BASE=http://localhost:8766 node tests/site-root.ui.mjs
+node --test tests/game-engine.test.js
+node --test tests/game-project-engine.test.js
+node tests/itsm-core.test.js
+```
+
+O teste de UI requer Playwright e Chromium disponíveis no ambiente. Documentação e desenhos ficam fora de `dist/`; uma atualização exclusivamente documental não é uma release da aplicação.
 
 ```
 index.html                 Landing page

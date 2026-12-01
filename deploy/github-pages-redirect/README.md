@@ -1,9 +1,12 @@
 # GitHub Pages → cmcollaborator.com (redirect only)
 
-Publish these files **only after** https://cmcollaborator.com is live (Cloudflare Pages + DNS + Firebase authorized domains).
+Estado vigente desde **01/12/2026**: produção em https://cmcollaborator.com, hospedada no Cloudflare Pages, projeto `cm-collaborator`, integrado diretamente à `main` de `camjr1985/cm-collaborator`.
 
-Cut-over on the GitHub repo (camjr1985/cm-collaborator), branch `main`:
-1. Replace the published content with the files of this folder: `index.html`, `404.html` and `sw.js` at the root (`.nojekyll` optional).
-2. Every old link keeps working: `/cm-collaborator/<path>?<query>#<hash>` → `https://cmcollaborator.com/<path>?<query>#<hash>`.
-3. `sw.js` retires the old service worker (clears the `cmcollab-*` caches and unregisters) on browsers that had the site installed.
-4. Keep this redirect for at least 6 months (e-mails and LinkedIn messages already sent use the old address); only then turn GitHub Pages off.
+O GitHub Pages continua publicando a `main` para redirecionar os acessos antigos:
+`/cm-collaborator/<path>?<query>#<hash>` → `https://cmcollaborator.com/<path>?<query>#<hash>`.
+
+O fluxo ativo está no início de `assets/js/config.js` e nos scripts do `<head>` de `index.html`, `itsm/agente.html` e `mentoring/**`. Preservar caminho, query e hash. **Não remover; manter até pelo menos junho de 2027.**
+
+Esta pasta contém artefatos auxiliares de redirecionamento (`index.html`, `404.html`, `sw.js`). Seu `sw.js` limpa caches `cmcollab-*` e cancela o registro do service worker antigo quando esses artefatos são utilizados. Eles não substituem o frontend da `main`: o Cloudflare Pages também publica essa branch. A pasta é excluída de `dist/`.
+
+Não alterar as regras de redirecionamento da Cloudflare, DNS, SSL, domínio ou e-mail. Ver [arquitetura vigente](../../docs/arquitetura.md).
