@@ -4,96 +4,97 @@
  * value-chain activity (ITIL 4) and product & service lifecycle activity (ITIL 5) per record. */
 (function (root) {
   "use strict";
+  const UI = function (s) { return typeof window !== "undefined" && window.CMUI ? window.CMUI.literal(s) : s; };
   const MIN = 60000;
 
   /* ---------- record kinds (ITIL practices) ---------- */
   const KINDS = {
-    incident: { prefix: "INC", name: "Incidente", plural: "Incidentes", icon: "incident", color: "#e5484d", practice: "Gerenciamento de incidente" },
-    request: { prefix: "REQ", name: "Requisição", plural: "Requisições", icon: "request", color: "#2f80ed", practice: "Gerenciamento de requisição de serviço" },
-    task: { prefix: "TSK", name: "Tarefa", plural: "Tarefas", icon: "task", color: "#626a80", practice: "Cumprimento de requisição" },
-    problem: { prefix: "PRB", name: "Problema", plural: "Problemas", icon: "problem", color: "#c2410c", practice: "Gerenciamento de problema" },
-    change: { prefix: "CHG", name: "Mudança", plural: "Mudanças", icon: "change", color: "#7c5cff", practice: "Habilitação de mudança" },
-    improvement: { prefix: "IMP", name: "Melhoria", plural: "Melhorias", icon: "improvement", color: "#1f9d8f", practice: "Melhoria contínua" },
-    security: { prefix: "SEC", name: "Incidente de segurança", plural: "Incidentes de segurança (SOC)", icon: "shield", color: "#b42318", practice: "Gerenciamento de segurança da informação" }
+    incident: { prefix: "INC", name: UI("Incidente"), plural: UI("Incidentes"), icon: "incident", color: "#e5484d", practice: UI("Gerenciamento de incidente") },
+    request: { prefix: "REQ", name: UI("Requisição"), plural: UI("Requisições"), icon: "request", color: "#2f80ed", practice: UI("Gerenciamento de requisição de serviço") },
+    task: { prefix: "TSK", name: UI("Tarefa"), plural: UI("Tarefas"), icon: "task", color: "#626a80", practice: UI("Cumprimento de requisição") },
+    problem: { prefix: "PRB", name: UI("Problema"), plural: UI("Problemas"), icon: "problem", color: "#c2410c", practice: UI("Gerenciamento de problema") },
+    change: { prefix: "CHG", name: UI("Mudança"), plural: UI("Mudanças"), icon: "change", color: "#7c5cff", practice: UI("Habilitação de mudança") },
+    improvement: { prefix: "IMP", name: UI("Melhoria"), plural: UI("Melhorias"), icon: "improvement", color: "#1f9d8f", practice: UI("Melhoria contínua") },
+    security: { prefix: "SEC", name: UI("Incidente de segurança"), plural: UI("Incidentes de segurança (SOC)"), icon: "shield", color: "#b42318", practice: UI("Gerenciamento de segurança da informação") }
   };
 
   /* ---------- workflows: cat = todo | doing | wait | done ; vc4 = ITIL 4 value chain ; vc5 = ITIL 5 lifecycle ; next = allowed moves ---------- */
   function st(id, name, cat, vc4, vc5, next) { return { id: id, name: name, cat: cat, vc4: vc4, vc5: vc5, next: next }; }
   const FLOWS = {
     incident: [
-      st("new", "Novo", "todo", "engage", "support", ["doing", "waiting", "resolved", "cancelled"]),
-      st("doing", "Em atendimento", "doing", "deliver", "support", ["waiting", "resolved", "cancelled"]),
-      st("waiting", "Aguardando cliente", "wait", "engage", "support", ["doing", "resolved", "cancelled"]),
-      st("resolved", "Resolvido", "done", "deliver", "support", ["closed", "doing"]),
-      st("closed", "Fechado", "done", "deliver", "support", []),
-      st("cancelled", "Cancelado", "done", "engage", "support", [])
+      st("new", UI("Novo"), "todo", "engage", "support", ["doing", "waiting", "resolved", "cancelled"]),
+      st("doing", UI("Em atendimento"), "doing", "deliver", "support", ["waiting", "resolved", "cancelled"]),
+      st("waiting", UI("Aguardando cliente"), "wait", "engage", "support", ["doing", "resolved", "cancelled"]),
+      st("resolved", UI("Resolvido"), "done", "deliver", "support", ["closed", "doing"]),
+      st("closed", UI("Fechado"), "done", "deliver", "support", []),
+      st("cancelled", UI("Cancelado"), "done", "engage", "support", [])
     ],
     request: [
-      st("new", "Nova", "todo", "engage", "deliver", ["approval", "doing", "rejected", "cancelled"]),
-      st("approval", "Aguardando aprovação", "wait", "engage", "deliver", ["doing", "rejected", "cancelled"]),
-      st("doing", "Em cumprimento", "doing", "deliver", "deliver", ["waiting", "resolved", "cancelled"]),
-      st("waiting", "Aguardando cliente", "wait", "engage", "deliver", ["doing", "resolved", "cancelled"]),
-      st("resolved", "Concluída", "done", "deliver", "deliver", ["closed", "doing"]),
-      st("closed", "Fechada", "done", "deliver", "deliver", []),
-      st("rejected", "Rejeitada", "done", "engage", "deliver", []),
-      st("cancelled", "Cancelada", "done", "engage", "deliver", [])
+      st("new", UI("Nova"), "todo", "engage", "deliver", ["approval", "doing", "rejected", "cancelled"]),
+      st("approval", UI("Aguardando aprovação"), "wait", "engage", "deliver", ["doing", "rejected", "cancelled"]),
+      st("doing", UI("Em cumprimento"), "doing", "deliver", "deliver", ["waiting", "resolved", "cancelled"]),
+      st("waiting", UI("Aguardando cliente"), "wait", "engage", "deliver", ["doing", "resolved", "cancelled"]),
+      st("resolved", UI("Concluída"), "done", "deliver", "deliver", ["closed", "doing"]),
+      st("closed", UI("Fechada"), "done", "deliver", "deliver", []),
+      st("rejected", UI("Rejeitada"), "done", "engage", "deliver", []),
+      st("cancelled", UI("Cancelada"), "done", "engage", "deliver", [])
     ],
     task: [
-      st("todo", "A fazer", "todo", "deliver", "deliver", ["doing", "done"]),
-      st("doing", "Em andamento", "doing", "deliver", "deliver", ["todo", "done"]),
-      st("done", "Concluída", "done", "deliver", "deliver", ["doing"])
+      st("todo", UI("A fazer"), "todo", "deliver", "deliver", ["doing", "done"]),
+      st("doing", UI("Em andamento"), "doing", "deliver", "deliver", ["todo", "done"]),
+      st("done", UI("Concluída"), "done", "deliver", "deliver", ["doing"])
     ],
     problem: [
-      st("new", "Novo", "todo", "deliver", "operate", ["analysis", "cancelled"]),
-      st("analysis", "Em análise", "doing", "deliver", "operate", ["known", "resolved", "cancelled"]),
-      st("known", "Erro conhecido", "doing", "improve", "operate", ["analysis", "resolved"]),
-      st("resolved", "Resolvido", "done", "improve", "operate", ["closed", "analysis"]),
-      st("closed", "Fechado", "done", "improve", "operate", []),
-      st("cancelled", "Cancelado", "done", "deliver", "operate", [])
+      st("new", UI("Novo"), "todo", "deliver", "operate", ["analysis", "cancelled"]),
+      st("analysis", UI("Em análise"), "doing", "deliver", "operate", ["known", "resolved", "cancelled"]),
+      st("known", UI("Erro conhecido"), "doing", "improve", "operate", ["analysis", "resolved"]),
+      st("resolved", UI("Resolvido"), "done", "improve", "operate", ["closed", "analysis"]),
+      st("closed", UI("Fechado"), "done", "improve", "operate", []),
+      st("cancelled", UI("Cancelado"), "done", "deliver", "operate", [])
     ],
     change: [
-      st("draft", "Rascunho", "todo", "plan", "design", ["assess", "scheduled", "cancelled"]),
-      st("assess", "Em avaliação", "doing", "plan", "design", ["approved", "rejected", "draft", "cancelled"]),
-      st("approved", "Aprovada", "doing", "plan", "design", ["scheduled", "cancelled"]),
-      st("scheduled", "Agendada", "doing", "transition", "transition", ["implemented", "failed", "cancelled"]),
-      st("implemented", "Implementada", "doing", "transition", "transition", ["reviewed", "failed"]),
-      st("failed", "Falhou / retornada", "doing", "transition", "transition", ["reviewed", "scheduled"]),
-      st("reviewed", "Revisada", "done", "improve", "operate", ["closed"]),
-      st("closed", "Fechada", "done", "improve", "operate", []),
-      st("rejected", "Rejeitada", "done", "plan", "design", []),
-      st("cancelled", "Cancelada", "done", "plan", "design", [])
+      st("draft", UI("Rascunho"), "todo", "plan", "design", ["assess", "scheduled", "cancelled"]),
+      st("assess", UI("Em avaliação"), "doing", "plan", "design", ["approved", "rejected", "draft", "cancelled"]),
+      st("approved", UI("Aprovada"), "doing", "plan", "design", ["scheduled", "cancelled"]),
+      st("scheduled", UI("Agendada"), "doing", "transition", "transition", ["implemented", "failed", "cancelled"]),
+      st("implemented", UI("Implementada"), "doing", "transition", "transition", ["reviewed", "failed"]),
+      st("failed", UI("Falhou / retornada"), "doing", "transition", "transition", ["reviewed", "scheduled"]),
+      st("reviewed", UI("Revisada"), "done", "improve", "operate", ["closed"]),
+      st("closed", UI("Fechada"), "done", "improve", "operate", []),
+      st("rejected", UI("Rejeitada"), "done", "plan", "design", []),
+      st("cancelled", UI("Cancelada"), "done", "plan", "design", [])
     ],
     /* SOC – incident response lifecycle (NIST SP 800-61 / ISO 27035): triage, containment, eradication, recovery, lessons learned */
     security: [
-      st("new", "Novo", "todo", "engage", "support", ["triage", "false"]),
-      st("triage", "Triagem", "doing", "deliver", "support", ["contain", "false", "eradicate"]),
-      st("contain", "Contenção", "doing", "deliver", "support", ["eradicate"]),
-      st("eradicate", "Erradicação", "doing", "deliver", "operate", ["recover", "contain"]),
-      st("recover", "Recuperação", "doing", "deliver", "operate", ["lessons", "contain"]),
-      st("lessons", "Lições aprendidas", "done", "improve", "operate", ["closed"]),
-      st("closed", "Fechado", "done", "improve", "operate", []),
-      st("false", "Falso positivo", "done", "engage", "support", ["triage"])
+      st("new", UI("Novo"), "todo", "engage", "support", ["triage", "false"]),
+      st("triage", UI("Triagem"), "doing", "deliver", "support", ["contain", "false", "eradicate"]),
+      st("contain", UI("Contenção"), "doing", "deliver", "support", ["eradicate"]),
+      st("eradicate", UI("Erradicação"), "doing", "deliver", "operate", ["recover", "contain"]),
+      st("recover", UI("Recuperação"), "doing", "deliver", "operate", ["lessons", "contain"]),
+      st("lessons", UI("Lições aprendidas"), "done", "improve", "operate", ["closed"]),
+      st("closed", UI("Fechado"), "done", "improve", "operate", []),
+      st("false", UI("Falso positivo"), "done", "engage", "support", ["triage"])
     ],
     improvement: [
-      st("identified", "Identificada", "todo", "improve", "discover", ["assessed", "discarded"]),
-      st("assessed", "Avaliada", "doing", "improve", "discover", ["approved", "discarded"]),
-      st("approved", "Aprovada", "doing", "plan", "design", ["doing", "discarded"]),
-      st("doing", "Em execução", "doing", "obtain", "build", ["done", "approved"]),
-      st("done", "Concluída", "done", "improve", "operate", []),
-      st("discarded", "Descartada", "done", "improve", "discover", [])
+      st("identified", UI("Identificada"), "todo", "improve", "discover", ["assessed", "discarded"]),
+      st("assessed", UI("Avaliada"), "doing", "improve", "discover", ["approved", "discarded"]),
+      st("approved", UI("Aprovada"), "doing", "plan", "design", ["doing", "discarded"]),
+      st("doing", UI("Em execução"), "doing", "obtain", "build", ["done", "approved"]),
+      st("done", UI("Concluída"), "done", "improve", "operate", []),
+      st("discarded", UI("Descartada"), "done", "improve", "discover", [])
     ]
   };
   /* ITIL 4 service value chain (6) and ITIL (Version 5) product & service lifecycle (8) – PT-BR */
-  const VC4 = { plan: "Planejar", improve: "Melhorar", engage: "Engajar", transition: "Desenho e transição", obtain: "Obter/construir", deliver: "Entregar e suportar" };
-  const VC5 = { discover: "Descobrir", design: "Desenhar", acquire: "Adquirir", build: "Construir", transition: "Transicionar", operate: "Operar", deliver: "Entregar", support: "Suportar" };
+  const VC4 = { plan: UI("Planejar"), improve: UI("Melhorar"), engage: UI("Engajar"), transition: UI("Desenho e transição"), obtain: UI("Obter/construir"), deliver: UI("Entregar e suportar") };
+  const VC5 = { discover: UI("Descobrir"), design: UI("Desenhar"), acquire: UI("Adquirir"), build: UI("Construir"), transition: UI("Transicionar"), operate: UI("Operar"), deliver: UI("Entregar"), support: UI("Suportar") };
   const PRINCIPLES = [
-    ["Foco no valor", "Tudo o que a central faz deve gerar valor para quem usa o serviço."],
-    ["Comece de onde está", "Aproveite o que já funciona antes de criar do zero."],
-    ["Progrida iterativamente com feedback", "Entregue em pequenos passos e ajuste com o retorno de quem usa."],
-    ["Colabore e promova visibilidade", "Trabalho visível, decisões compartilhadas."],
-    ["Pense e trabalhe de forma holística", "Serviço, pessoas, processos e tecnologia juntos."],
-    ["Mantenha simples e prático", "Elimine etapas que não geram valor."],
-    ["Otimize e automatize", "Primeiro otimize, depois automatize o que se repete."]
+    [UI("Foco no valor"), UI("Tudo o que a central faz deve gerar valor para quem usa o serviço.")],
+    [UI("Comece de onde está"), UI("Aproveite o que já funciona antes de criar do zero.")],
+    [UI("Progrida iterativamente com feedback"), UI("Entregue em pequenos passos e ajuste com o retorno de quem usa.")],
+    [UI("Colabore e promova visibilidade"), UI("Trabalho visível, decisões compartilhadas.")],
+    [UI("Pense e trabalhe de forma holística"), UI("Serviço, pessoas, processos e tecnologia juntos.")],
+    [UI("Mantenha simples e prático"), UI("Elimine etapas que não geram valor.")],
+    [UI("Otimize e automatize"), UI("Primeiro otimize, depois automatize o que se repete.")]
   ];
 
   function flow(kind) { return FLOWS[kind] || FLOWS.incident; }
@@ -109,18 +110,18 @@
 
   /* ---------- priority: impact × urgency → P1..P4 (configurable) ---------- */
   const LEVELS = ["high", "medium", "low"];
-  const LEVELN = { high: "Alto", medium: "Médio", low: "Baixo" };
-  const URGN = { high: "Alta", medium: "Média", low: "Baixa" };
+  const LEVELN = { high: UI("Alto"), medium: UI("Médio"), low: UI("Baixo") };
+  const URGN = { high: UI("Alta"), medium: UI("Média"), low: UI("Baixa") };
   const MATRIX = { "high|high": "P1", "high|medium": "P2", "high|low": "P3", "medium|high": "P2", "medium|medium": "P3", "medium|low": "P4", "low|high": "P3", "low|medium": "P4", "low|low": "P4" };
-  const PRIO = { P1: { name: "P1 · Crítica", color: "#e5484d" }, P2: { name: "P2 · Alta", color: "#e8a400" }, P3: { name: "P3 · Média", color: "#2f80ed" }, P4: { name: "P4 · Baixa", color: "#8a94a6" } };
+  const PRIO = { P1: { name: UI("P1 · Crítica"), color: "#e5484d" }, P2: { name: UI("P2 · Alta"), color: "#e8a400" }, P3: { name: UI("P3 · Média"), color: "#2f80ed" }, P4: { name: UI("P4 · Baixa"), color: "#8a94a6" } };
   function priority(impact, urgency, matrix) { return ((matrix || MATRIX)[(impact || "medium") + "|" + (urgency || "medium")]) || "P3"; }
 
   /* ---------- SLA: minutes per priority (first response / resolution) ---------- */
   /* SOC: severity names and default SLA (24x7): triage (1st response), containment, resolution – minutes */
-  const SEV = { P1: "Crítica", P2: "Alta", P3: "Média", P4: "Baixa" };
+  const SEV = { P1: UI("Crítica"), P2: UI("Alta"), P3: UI("Média"), P4: UI("Baixa") };
   const SOC_SLA_DEFAULT = { P1: { resp: 15, contain: 60, res: 1440 }, P2: { resp: 30, contain: 240, res: 4320 }, P3: { resp: 120, contain: 1440, res: 7200 }, P4: { resp: 480, contain: 4320, res: 21600 } };
-  const SOC_CATS = { phishing: "Phishing", malware: "Malware", ransomware: "Ransomware", access: "Acesso indevido", leak: "Vazamento de dados", ddos: "Negação de serviço (DDoS)", vuln: "Vulnerabilidade explorada", insider: "Ameaça interna", other: "Outro" };
-  const MITRE = ["Reconhecimento", "Desenvolvimento de recursos", "Acesso inicial", "Execução", "Persistência", "Escalonamento de privilégios", "Evasão de defesa", "Acesso a credenciais", "Descoberta", "Movimentação lateral", "Coleta", "Comando e controle", "Exfiltração", "Impacto"];
+  const SOC_CATS = { phishing: "Phishing", malware: "Malware", ransomware: "Ransomware", access: UI("Acesso indevido"), leak: UI("Vazamento de dados"), ddos: UI("Negação de serviço (DDoS)"), vuln: UI("Vulnerabilidade explorada"), insider: UI("Ameaça interna"), other: UI("Outro") };
+  const MITRE = [UI("Reconhecimento"), UI("Desenvolvimento de recursos"), UI("Acesso inicial"), UI("Execução"), UI("Persistência"), UI("Escalonamento de privilégios"), UI("Evasão de defesa"), UI("Acesso a credenciais"), UI("Descoberta"), UI("Movimentação lateral"), UI("Coleta"), UI("Comando e controle"), UI("Exfiltração"), UI("Impacto")];
   const SLA_DEFAULT = { P1: { resp: 15, res: 240 }, P2: { resp: 30, res: 480 }, P3: { resp: 240, res: 1440 }, P4: { resp: 480, res: 4320 } };
   /* calendar: { mode: "24x7" | "business", days: [1..5] (0 = Sunday), start: "08:00", end: "18:00", tz: -180 (minutes from UTC; Brasília) } */
   const CAL_DEFAULT = { mode: "24x7", days: [1, 2, 3, 4, 5], start: "08:00", end: "18:00", tz: -180 };
@@ -216,17 +217,17 @@
   function fmtLeft(mins) {
     const neg = mins < 0, m = Math.abs(Math.round(mins));
     const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
-    const s = d ? d + "d " + h + "h" : h ? h + "h " + String(mm).padStart(2, "0") + "min" : mm + "min";
-    return neg ? "há " + s : s;
+    const s = d ? d + UI("d ") + h + "h" : h ? h + "h " + String(mm).padStart(2, "0") + "min" : mm + "min";
+    return neg ? UI("há ") + s : s;
   }
 
   /* ---------- change risk (questionnaire → score → level) ---------- */
   const RISK_Q = [
-    { id: "users", q: "Quantos usuários podem ser afetados?", opts: [["Poucos (equipe)", 1], ["Uma área", 2], ["Toda a empresa ou clientes", 3]] },
-    { id: "crit", q: "Qual a criticidade do serviço afetado?", opts: [["Baixa", 1], ["Média", 2], ["Alta (serviço essencial)", 3]] },
-    { id: "done", q: "Já foi feita antes com sucesso?", opts: [["Sim, várias vezes", 1], ["Uma vez ou parecida", 2], ["Nunca", 3]] },
-    { id: "back", q: "Existe plano de retorno (backout) testado?", opts: [["Sim, testado", 1], ["Sim, não testado", 2], ["Não", 3]] },
-    { id: "down", q: "Exige indisponibilidade?", opts: [["Não", 1], ["Sim, curta e fora do horário", 2], ["Sim, no horário de uso", 3]] }
+    { id: "users", q: UI("Quantos usuários podem ser afetados?"), opts: [[UI("Poucos (equipe)"), 1], [UI("Uma área"), 2], [UI("Toda a empresa ou clientes"), 3]] },
+    { id: "crit", q: UI("Qual a criticidade do serviço afetado?"), opts: [[UI("Baixa"), 1], [UI("Média"), 2], [UI("Alta (serviço essencial)"), 3]] },
+    { id: "done", q: UI("Já foi feita antes com sucesso?"), opts: [[UI("Sim, várias vezes"), 1], [UI("Uma vez ou parecida"), 2], [UI("Nunca"), 3]] },
+    { id: "back", q: UI("Existe plano de retorno (backout) testado?"), opts: [[UI("Sim, testado"), 1], [UI("Sim, não testado"), 2], [UI("Não"), 3]] },
+    { id: "down", q: UI("Exige indisponibilidade?"), opts: [[UI("Não"), 1], [UI("Sim, curta e fora do horário"), 2], [UI("Sim, no horário de uso"), 3]] }
   ];
   function risk(answers) {
     const a = answers || {}; let sc = 0, n = 0;
@@ -235,8 +236,8 @@
     const avg = sc / n;
     return { score: sc, level: avg >= 2.4 ? "high" : avg >= 1.7 ? "medium" : "low" };
   }
-  const RISKN = { low: "Baixo", medium: "Médio", high: "Alto" };
-  const CHANGE_TYPES = { standard: "Padrão (pré-aprovada)", normal: "Normal", emergency: "Emergencial" };
+  const RISKN = { low: UI("Baixo"), medium: UI("Médio"), high: UI("Alto") };
+  const CHANGE_TYPES = { standard: UI("Padrão (pré-aprovada)"), normal: UI("Normal"), emergency: UI("Emergencial") };
 
   /* ---------- problem identification by trend: ≥ n incidents with the same service/category/CI in `days` days, no problem linked ---------- */
   function trends(records, opt, now) {
@@ -268,7 +269,7 @@
     });
     const mttr = resolved.length ? resolved.filter(function (r) { return r.kind === "incident"; }).reduce(function (a, r) { return a + (r.resolvedAt - r.created); }, 0) / Math.max(1, resolved.filter(function (r) { return r.kind === "incident"; }).length) : 0;
     const ages = { "0–2 dias": 0, "3–7 dias": 0, "8–30 dias": 0, "30+ dias": 0 };
-    open.forEach(function (r) { const d = (now - (r.created || now)) / 86400000; ages[d <= 2 ? "0–2 dias" : d <= 7 ? "3–7 dias" : d <= 30 ? "8–30 dias" : "30+ dias"]++; });
+    open.forEach(function (r) { const d = (now - (r.created || now)) / 86400000; ages[d <= 2 ? UI("0–2 dias") : d <= 7 ? UI("3–7 dias") : d <= 30 ? UI("8–30 dias") : UI("30+ dias")]++; });
     const csat = all.filter(function (r) { return r.csat && r.csat.score; });
     return {
       total: all.length, open: open.length,
@@ -290,50 +291,50 @@
   /* ---------- service areas as configurable templates ---------- */
   const AREA_TEMPLATES = {
     ti: { name: "TI", icon: "itsm", color: "#2f80ed", calendar: "business",
-      groups: { sd: "Central de serviço (N1)", n2: "Suporte técnico (N2)", infra: "Infraestrutura" },
-      categories: ["Hardware", "Software", "Rede e internet", "Acesso e senha", "E-mail"],
-      services: [["E-mail e colaboração", "Correio, agenda e reuniões on-line.", "n2"], ["Acesso e identidade", "Contas, senhas e permissões.", "sd"], ["Estações de trabalho", "Notebooks, monitores e softwares.", "sd"]],
-      offerings: [["Relatar um problema de TI", "incident", "", "Algo parou de funcionar ou está com erro.", false, "", ""], ["Redefinir senha", "request", 1, "Nova senha para um sistema.", false, "", "sd: Redefinir a senha e avisar o solicitante"], ["Novo acesso a sistema", "request", 1, "Permissão para usar um sistema.", true, "Sistema|text|1\nPerfil de acesso|text|1\nJustificativa|textarea|1", "sd: Validar o perfil\nn2: Conceder o acesso"], ["Novo equipamento", "request", 2, "Notebook, monitor ou periférico.", true, "Equipamento|text|1\nMotivo|textarea|0", "infra: Separar o equipamento\nsd: Configurar e entregar"]] },
-    soc: { name: "SOC – Cibersegurança", icon: "shield", color: "#b42318", calendar: "24x7", soc: true,
-      groups: { soc1: "SOC N1 – Monitoramento e triagem", soc2: "SOC N2 – Resposta a incidentes", csirt: "CSIRT / Forense" },
-      categories: ["Phishing", "Malware", "Acesso indevido", "Vazamento de dados", "Vulnerabilidade"],
-      services: [["Monitoramento de segurança (SOC)", "Detecção e resposta a incidentes 24×7.", "soc1"], ["Gestão de vulnerabilidades", "Varreduras, correções e exceções.", "soc2"]],
-      offerings: [["Reportar e-mail suspeito (phishing)", "security", 0, "Recebeu um e-mail estranho? Encaminhe para análise.", false, "Remetente do e-mail|text|1\nVocê clicou em algum link ou abriu anexo?|text|1", ""], ["Reportar incidente de segurança", "security", 0, "Suspeita de vírus, invasão, vazamento ou acesso indevido.", false, "O que aconteceu?|textarea|1", ""], ["Solicitar exceção de segurança", "request", 1, "Liberação de site, porta ou software bloqueado.", true, "O que precisa ser liberado|text|1\nJustificativa|textarea|1\nPrazo|date|0", "soc2: Avaliar o risco\nsoc2: Aplicar a exceção"]] },
-    infra: { name: "Infraestrutura (NOC)", icon: "cmdb", color: "#0b7285", calendar: "24x7",
-      groups: { noc: "NOC – Monitoramento 24×7", srv: "Servidores e nuvem", rede: "Redes e telecom" },
-      categories: ["Servidores", "Rede", "Datacenter", "Backup", "Nuvem", "Banco de dados"],
-      services: [["Datacenter e servidores", "Servidores físicos e virtuais, armazenamento.", "srv"], ["Rede e telecom", "LAN, Wi-Fi, links, VPN e firewall.", "rede"], ["Backup e recuperação", "Rotinas de backup e restauração.", "srv"], ["Nuvem", "Contas, assinaturas e recursos em nuvem.", "srv"]],
-      offerings: [["Relatar indisponibilidade de sistema ou rede", "incident", "", "Servidor, link, VPN ou sistema fora do ar.", false, "Sistema ou equipamento afetado|text|1", ""], ["Solicitar servidor ou máquina virtual", "request", 0, "Novo servidor, VM ou ambiente.", true, "Finalidade|text|1\nCPU / memória / disco|text|1\nAmbiente (produção, homologação)|text|1", "srv: Provisionar a máquina\nnoc: Incluir no monitoramento"], ["Liberar regra de firewall", "request", 1, "Abertura de porta ou acesso entre redes.", true, "Origem|text|1\nDestino e porta|text|1\nJustificativa|textarea|1", "rede: Analisar o risco\nrede: Aplicar a regra"], ["Restaurar arquivo ou sistema do backup", "request", 2, "Recuperar dados de uma data anterior.", false, "O que restaurar|text|1\nData desejada|date|1", "srv: Restaurar e conferir"]] },
+      groups: { sd: UI("Central de serviço (N1)"), n2: UI("Suporte técnico (N2)"), infra: UI("Infraestrutura") },
+      categories: ["Hardware", "Software", UI("Rede e internet"), UI("Acesso e senha"), UI("E-mail")],
+      services: [[UI("E-mail e colaboração"), UI("Correio, agenda e reuniões on-line."), "n2"], [UI("Acesso e identidade"), UI("Contas, senhas e permissões."), "sd"], [UI("Estações de trabalho"), UI("Notebooks, monitores e softwares."), "sd"]],
+      offerings: [[UI("Relatar um problema de TI"), "incident", "", UI("Algo parou de funcionar ou está com erro."), false, "", ""], [UI("Redefinir senha"), "request", 1, UI("Nova senha para um sistema."), false, "", UI("sd: Redefinir a senha e avisar o solicitante")], [UI("Novo acesso a sistema"), "request", 1, UI("Permissão para usar um sistema."), true, "Sistema|text|1\nPerfil de acesso|text|1\nJustificativa|textarea|1", "sd: Validar o perfil\nn2: Conceder o acesso"], [UI("Novo equipamento"), "request", 2, UI("Notebook, monitor ou periférico."), true, "Equipamento|text|1\nMotivo|textarea|0", "infra: Separar o equipamento\nsd: Configurar e entregar"]] },
+    soc: { name: UI("SOC – Cibersegurança"), icon: "shield", color: "#b42318", calendar: "24x7", soc: true,
+      groups: { soc1: UI("SOC N1 – Monitoramento e triagem"), soc2: UI("SOC N2 – Resposta a incidentes"), csirt: "CSIRT / Forense" },
+      categories: ["Phishing", "Malware", UI("Acesso indevido"), UI("Vazamento de dados"), UI("Vulnerabilidade")],
+      services: [[UI("Monitoramento de segurança (SOC)"), UI("Detecção e resposta a incidentes 24×7."), "soc1"], [UI("Gestão de vulnerabilidades"), UI("Varreduras, correções e exceções."), "soc2"]],
+      offerings: [[UI("Reportar e-mail suspeito (phishing)"), "security", 0, UI("Recebeu um e-mail estranho? Encaminhe para análise."), false, "Remetente do e-mail|text|1\nVocê clicou em algum link ou abriu anexo?|text|1", ""], [UI("Reportar incidente de segurança"), "security", 0, UI("Suspeita de vírus, invasão, vazamento ou acesso indevido."), false, "O que aconteceu?|textarea|1", ""], [UI("Solicitar exceção de segurança"), "request", 1, UI("Liberação de site, porta ou software bloqueado."), true, "O que precisa ser liberado|text|1\nJustificativa|textarea|1\nPrazo|date|0", "soc2: Avaliar o risco\nsoc2: Aplicar a exceção"]] },
+    infra: { name: UI("Infraestrutura (NOC)"), icon: "cmdb", color: "#0b7285", calendar: "24x7",
+      groups: { noc: UI("NOC – Monitoramento 24×7"), srv: UI("Servidores e nuvem"), rede: UI("Redes e telecom") },
+      categories: [UI("Servidores"), UI("Rede"), "Datacenter", "Backup", UI("Nuvem"), UI("Banco de dados")],
+      services: [[UI("Datacenter e servidores"), UI("Servidores físicos e virtuais, armazenamento."), "srv"], [UI("Rede e telecom"), UI("LAN, Wi-Fi, links, VPN e firewall."), "rede"], [UI("Backup e recuperação"), UI("Rotinas de backup e restauração."), "srv"], [UI("Nuvem"), UI("Contas, assinaturas e recursos em nuvem."), "srv"]],
+      offerings: [[UI("Relatar indisponibilidade de sistema ou rede"), "incident", "", UI("Servidor, link, VPN ou sistema fora do ar."), false, "Sistema ou equipamento afetado|text|1", ""], [UI("Solicitar servidor ou máquina virtual"), "request", 0, UI("Novo servidor, VM ou ambiente."), true, "Finalidade|text|1\nCPU / memória / disco|text|1\nAmbiente (produção, homologação)|text|1", "srv: Provisionar a máquina\nnoc: Incluir no monitoramento"], [UI("Liberar regra de firewall"), "request", 1, UI("Abertura de porta ou acesso entre redes."), true, "Origem|text|1\nDestino e porta|text|1\nJustificativa|textarea|1", "rede: Analisar o risco\nrede: Aplicar a regra"], [UI("Restaurar arquivo ou sistema do backup"), "request", 2, UI("Recuperar dados de uma data anterior."), false, "O que restaurar|text|1\nData desejada|date|1", UI("srv: Restaurar e conferir")]] },
     rh: { name: "RH", icon: "people", color: "#7c5cff", calendar: "business",
-      groups: { rh1: "Atendimento de RH", dp: "Departamento pessoal" },
-      categories: ["Folha e benefícios", "Férias", "Admissão e desligamento", "Documentos"],
-      services: [["Folha e benefícios", "Holerite, vale, plano de saúde.", "dp"], ["Admissão e desligamento", "Entrada e saída de colaboradores.", "rh1"]],
-      offerings: [["Dúvida sobre folha ou benefícios", "incident", 0, "Erro ou dúvida no holerite ou benefício.", false, "", ""], ["Solicitar férias", "request", 0, "Agendamento de férias.", true, "Início|date|1\nDias|text|1", "dp: Registrar as férias"], ["Declaração ou documento", "request", 0, "Declaração de vínculo, informe de rendimentos.", false, "Documento|text|1", "rh1: Emitir e enviar"], ["Admissão de colaborador", "request", 1, "Preparar a entrada de uma pessoa.", true, "Nome|text|1\nCargo|text|1\nData de início|date|1", "rh1: Documentação\ndp: Cadastro na folha"]] },
+      groups: { rh1: UI("Atendimento de RH"), dp: UI("Departamento pessoal") },
+      categories: [UI("Folha e benefícios"), UI("Férias"), UI("Admissão e desligamento"), UI("Documentos")],
+      services: [[UI("Folha e benefícios"), UI("Holerite, vale, plano de saúde."), "dp"], [UI("Admissão e desligamento"), UI("Entrada e saída de colaboradores."), "rh1"]],
+      offerings: [[UI("Dúvida sobre folha ou benefícios"), "incident", 0, UI("Erro ou dúvida no holerite ou benefício."), false, "", ""], [UI("Solicitar férias"), "request", 0, UI("Agendamento de férias."), true, "Início|date|1\nDias|text|1", UI("dp: Registrar as férias")], [UI("Declaração ou documento"), "request", 0, UI("Declaração de vínculo, informe de rendimentos."), false, "Documento|text|1", UI("rh1: Emitir e enviar")], [UI("Admissão de colaborador"), "request", 1, UI("Preparar a entrada de uma pessoa."), true, "Nome|text|1\nCargo|text|1\nData de início|date|1", "rh1: Documentação\ndp: Cadastro na folha"]] },
     facilities: { name: "Facilities", icon: "portal", color: "#c27c00", calendar: "business",
-      groups: { manut: "Manutenção predial", serv: "Serviços gerais" },
-      categories: ["Elétrica", "Hidráulica", "Ar-condicionado", "Limpeza", "Mobiliário"],
-      services: [["Manutenção predial", "Elétrica, hidráulica e climatização.", "manut"], ["Serviços gerais", "Limpeza, copa e mobiliário.", "serv"]],
-      offerings: [["Relatar problema no prédio", "incident", 0, "Luz, vazamento, ar-condicionado.", false, "Local (andar/sala)|text|1", ""], ["Reservar sala ou espaço", "request", 0, "Sala de reunião ou auditório.", false, "Espaço|text|1\nData|date|1", "serv: Confirmar a reserva"], ["Mudança de layout", "request", 1, "Mover estações ou mobiliário.", true, "Local|text|1\nDescrição|textarea|1", "serv: Planejar\nmanut: Executar"]] },
-    financeiro: { name: "Financeiro", icon: "dashboard", color: "#1f9d8f", calendar: "business",
-      groups: { cp: "Contas a pagar", cr: "Contas a receber" },
-      categories: ["Pagamentos", "Reembolsos", "Notas fiscais", "Cadastro de fornecedor"],
-      services: [["Contas a pagar", "Pagamentos e reembolsos.", "cp"], ["Contas a receber", "Faturamento e cobrança.", "cr"]],
-      offerings: [["Solicitar reembolso", "request", 0, "Despesas de viagem e outras.", true, "Valor|text|1\nCentro de custo|text|1", "cp: Conferir comprovantes\ncp: Programar pagamento"], ["Cadastrar fornecedor", "request", 1, "Novo fornecedor para pagamento.", true, "Razão social|text|1\nCNPJ|text|1", "cp: Validar documentos"], ["Problema com pagamento", "incident", 0, "Pagamento atrasado ou divergente.", false, "", ""]] },
-    juridico: { name: "Jurídico", icon: "kb", color: "#626a80", calendar: "business",
-      groups: { jur: "Jurídico" },
-      categories: ["Contratos", "Consultas", "LGPD"],
-      services: [["Contratos", "Elaboração e revisão de contratos.", "jur"]],
-      offerings: [["Revisão de contrato", "request", 0, "Contrato com cliente ou fornecedor.", false, "Contraparte|text|1\nPrazo|date|0", "jur: Revisar o contrato"], ["Consulta jurídica", "request", 0, "Dúvida jurídica da área de negócio.", false, "", "jur: Responder a consulta"]] }
+      groups: { manut: UI("Manutenção predial"), serv: UI("Serviços gerais") },
+      categories: [UI("Elétrica"), UI("Hidráulica"), UI("Ar-condicionado"), UI("Limpeza"), UI("Mobiliário")],
+      services: [[UI("Manutenção predial"), UI("Elétrica, hidráulica e climatização."), "manut"], [UI("Serviços gerais"), UI("Limpeza, copa e mobiliário."), "serv"]],
+      offerings: [[UI("Relatar problema no prédio"), "incident", 0, UI("Luz, vazamento, ar-condicionado."), false, "Local (andar/sala)|text|1", ""], [UI("Reservar sala ou espaço"), "request", 0, UI("Sala de reunião ou auditório."), false, "Espaço|text|1\nData|date|1", UI("serv: Confirmar a reserva")], [UI("Mudança de layout"), "request", 1, UI("Mover estações ou mobiliário."), true, "Local|text|1\nDescrição|textarea|1", "serv: Planejar\nmanut: Executar"]] },
+    financeiro: { name: UI("Financeiro"), icon: "dashboard", color: "#1f9d8f", calendar: "business",
+      groups: { cp: UI("Contas a pagar"), cr: UI("Contas a receber") },
+      categories: [UI("Pagamentos"), UI("Reembolsos"), UI("Notas fiscais"), UI("Cadastro de fornecedor")],
+      services: [[UI("Contas a pagar"), UI("Pagamentos e reembolsos."), "cp"], [UI("Contas a receber"), UI("Faturamento e cobrança."), "cr"]],
+      offerings: [[UI("Solicitar reembolso"), "request", 0, UI("Despesas de viagem e outras."), true, "Valor|text|1\nCentro de custo|text|1", "cp: Conferir comprovantes\ncp: Programar pagamento"], [UI("Cadastrar fornecedor"), "request", 1, UI("Novo fornecedor para pagamento."), true, "Razão social|text|1\nCNPJ|text|1", UI("cp: Validar documentos")], [UI("Problema com pagamento"), "incident", 0, UI("Pagamento atrasado ou divergente."), false, "", ""]] },
+    juridico: { name: UI("Jurídico"), icon: "kb", color: "#626a80", calendar: "business",
+      groups: { jur: UI("Jurídico") },
+      categories: [UI("Contratos"), UI("Consultas"), "LGPD"],
+      services: [[UI("Contratos"), UI("Elaboração e revisão de contratos."), "jur"]],
+      offerings: [[UI("Revisão de contrato"), "request", 0, UI("Contrato com cliente ou fornecedor."), false, "Contraparte|text|1\nPrazo|date|0", UI("jur: Revisar o contrato")], [UI("Consulta jurídica"), "request", 0, UI("Dúvida jurídica da área de negócio."), false, "", UI("jur: Responder a consulta")]] }
   };
 
   /* ready-made service centres: which area templates each one starts with ([] = from scratch) */
   const CENTRAL_TEMPLATES = {
-    blank: { name: "Central do zero", desc: "Sem áreas nem catálogo: você monta tudo na Administração ou pelo Excel/CSV.", icon: "plus", areas: [], seed: false },
-    ti: { name: "Service desk de TI", desc: "Portal, incidentes, requisições de acesso, senha e equipamentos.", icon: "itsm", areas: ["ti"], seed: true },
-    infra: { name: "Infraestrutura (NOC)", desc: "Servidores, redes, backup e nuvem, atendimento 24×7.", icon: "cmdb", areas: ["infra"], seed: true },
-    soc: { name: "SOC – Cibersegurança", desc: "Incidentes de segurança, contenção, MITRE ATT&CK e prazos LGPD.", icon: "shield", areas: ["soc"], seed: false },
-    tisoc: { name: "TI, Infraestrutura e SOC", desc: "Central completa de tecnologia com segurança integrada.", icon: "layers", areas: ["ti", "infra", "soc"], seed: true },
-    csc: { name: "Serviços compartilhados", desc: "RH, Facilities, Financeiro e Jurídico no mesmo portal.", icon: "people", areas: ["rh", "facilities", "financeiro", "juridico"], seed: false }
+    blank: { name: UI("Central do zero"), desc: UI("Sem áreas nem catálogo: você monta tudo na Administração ou pelo Excel/CSV."), icon: "plus", areas: [], seed: false },
+    ti: { name: UI("Service desk de TI"), desc: UI("Portal, incidentes, requisições de acesso, senha e equipamentos."), icon: "itsm", areas: ["ti"], seed: true },
+    infra: { name: UI("Infraestrutura (NOC)"), desc: UI("Servidores, redes, backup e nuvem, atendimento 24×7."), icon: "cmdb", areas: ["infra"], seed: true },
+    soc: { name: UI("SOC – Cibersegurança"), desc: UI("Incidentes de segurança, contenção, MITRE ATT&CK e prazos LGPD."), icon: "shield", areas: ["soc"], seed: false },
+    tisoc: { name: UI("TI, Infraestrutura e SOC"), desc: UI("Central completa de tecnologia com segurança integrada."), icon: "layers", areas: ["ti", "infra", "soc"], seed: true },
+    csc: { name: UI("Serviços compartilhados"), desc: UI("RH, Facilities, Financeiro e Jurídico no mesmo portal."), icon: "people", areas: ["rh", "facilities", "financeiro", "juridico"], seed: false }
   };
 
   const API = { CENTRAL_TEMPLATES: CENTRAL_TEMPLATES, KINDS: KINDS, FLOWS: FLOWS, VC4: VC4, VC5: VC5, PRINCIPLES: PRINCIPLES, LEVELS: LEVELS, LEVELN: LEVELN, URGN: URGN, MATRIX: MATRIX, PRIO: PRIO, SLA_DEFAULT: SLA_DEFAULT, CAL_DEFAULT: CAL_DEFAULT,

@@ -29,7 +29,8 @@
     footer { text-align: center; color: #5b6478; font-size: var(--fs-12, 12px); padding: 10px 20px 30px; }
   </style>
 </head>
-<body>
+<body data-cm-static-page>
+  <div class="lang no-i18n" data-lang-switch></div>
   <header><div class="w"><span class="k">ITSM · Monitoramento</span><h1>Guia de instalação do agente e das integrações</h1><p>Servidores e bancos de dados on-premise, na AWS e na Azure ligados ao CMDB: se algo cair ou passar do limite, a central abre o incidente sozinha, liga o SLA e avisa a equipe.</p></div></header>
   <main>
     <section>
@@ -121,5 +122,11 @@ powershell -ExecutionPolicy Bypass -File $env:TEMP\cm-install.ps1 -Uninstall    
     </section>
   </main>
   <footer>© 2026 Digital Agile Technology · CM Collaborator. Uso exclusivo de clientes do CM Collaborator.</footer>
+  <script src="../assets/js/config.js?v=61"></script>
+  <script src="../assets/js/i18n-es.js?v=61"></script>
+  <script src="../assets/js/i18n-ui.js?v=61"></script>
+  <script src="../assets/js/i18n.js?v=61"></script>
+  <script src="../assets/js/i18n-static-page.js?v=61"></script>
+  <script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){});});</script>
 </body>
 </html>

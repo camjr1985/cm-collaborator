@@ -7,6 +7,6 @@ OUT="${1:-dist}"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 tar --exclude='./.git' --exclude='./.git*' --exclude='./node_modules' --exclude='./tests' --exclude='./notifier' \
-    --exclude='./docs' --exclude='./scripts' --exclude='./deploy' --exclude="./$OUT" --exclude='./database.rules.json' \
+    --exclude='./docs' --exclude='./scripts' --exclude='./deploy' --exclude='./Translate-CM-Collaborator' --exclude="./$OUT" --exclude='./database.rules.json' \
     --exclude='*.md' --exclude='./bitbucket-pipelines.yml' -cf - . | tar -xf - -C "$OUT"
 echo "dist ready: $(find "$OUT" -type f | wc -l) files in $OUT/"

@@ -1,5 +1,9 @@
 # CM Collaborator
 
+## Translation and interface language rules
+
+See [Translate do CM Collaborator](Translate-CM-Collaborator/README.md) for PT-BR, PT-PT, EN-GB and ES-ES catalogues, editing rules, protected user content and regression checks.
+
 Plataforma colaborativa com quadros, planejamento e módulos adicionais, com autenticação e
 dados no **Firebase** (projeto `cm-collaborator`) e acesso por workspace.
 Desde **01/12/2026**, a produção é **https://cmcollaborator.com**, na raiz do domínio,

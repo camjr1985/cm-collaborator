@@ -1,6 +1,7 @@
 /* CM Collaborator – "My boards" dashboard (Miro-style): start something new, recents, workspaces */
 (function () {
   "use strict";
+  const UI = function (s) { return typeof window !== "undefined" && window.CMUI ? window.CMUI.literal(s) : s; };
   const A = window.CMAuth;
   const el = document.getElementById("hub");
   const t = function (s) { return (window.MBt || String)(s); };
@@ -27,7 +28,7 @@
 
   /* ---------------- pieces ---------------- */
   /* "Start something new": one picker for every module – module tabs, then area, then the area's templates */
-  const MODTAB = [["collab", "Collaboration", "Colaboração"], ["planning", "Planning", "Planejamento"], ["itsm", "ITSM", "ITSM"], ["game", "Business Game", "Business Game"], ["sst", "Health", "Saúde"]];
+  const MODTAB = [["collab", "Collaboration", UI("Colaboração")], ["planning", "Planning", UI("Planejamento")], ["itsm", "ITSM", "ITSM"], ["game", "Business Game", "Business Game"], ["sst", "Health", UI("Saúde")]];
   function startStrip(canCreate, opts) {
     if (!canCreate) return "";
     const o = opts || {}, mods = MODTAB.filter(function (m) { return m[0] === "collab" || (m[0] === "planning" ? o.plan : m[0] === "itsm" ? o.itsm && window.ITSM : m[0] === "sst" ? o.sst : o.game && window.CMGameEngine); });
@@ -67,7 +68,7 @@
     const KIND = { incident: LL("Incident", "Incidente"), request: LL("Request", "Requisição"), security: LL("Security", "Segurança") };
     return '<div class="tpl-pick">' + areaList("iarea", ar, cur) + "<div>" + ks.map(function (k) {
       const t = T[k];
-      return '<div class="mp-pane" data-cat="' + k + '"' + (k === cur ? "" : " hidden") + '><div class="mp-head">' + (window.CMIcon3D ? window.CMIcon3D(t.icon || "itsm", 40, "violet") : "") + '<div><b class="no-i18n">' + esc(LL("Service centre – ", "Central de serviços – ") + t.name) + '</b><span class="muted small no-i18n">' + Object.keys(t.groups).length + " " + esc(LL("support groups", "grupos de suporte")) + " · " + t.services.length + " " + esc(LL("services", "serviços")) + " · " + t.offerings.length + " " + esc(LL("catalogue offerings", "ofertas no catálogo")) + (t.soc ? " · SLA 24×7" : "") + '</span></div><button class="btn primary sm" data-newitsma="' + k + '">' + esc(LL("Create with this area", "Criar com esta área")) + "</button></div>" +
+      return '<div class="mp-pane" data-cat="' + k + '"' + (k === cur ? "" : " hidden") + '><div class="mp-head">' + (window.CMIcon3D ? window.CMIcon3D(t.icon || "itsm", 40, "violet") : "") + '<div><b class="no-i18n">' + esc(LL("Service centre – ", "Central de serviços – ") + t.name) + '</b><span class="muted small no-i18n">' + Object.keys(t.groups).length + " " + esc(LL("support groups", "grupos de suporte")) + " · " + t.services.length + " " + esc(LL("services", "serviços")) + " · " + t.offerings.length + " " + esc(LL("catalogue offerings", "ofertas no catálogo")) + (t.soc ? UI(" · SLA 24×7") : "") + '</span></div><button class="btn primary sm" data-newitsma="' + k + '">' + esc(LL("Create with this area", "Criar com esta área")) + "</button></div>" +
         '<div class="mp-grid">' + t.offerings.map(function (o) { return '<div class="mp-item"><span class="mp-k" data-k="' + esc(o[1]) + '">' + esc(KIND[o[1]] || o[1]) + '</span><b class="no-i18n">' + esc(o[0]) + '</b><span class="muted small no-i18n">' + esc(o[3] || "") + "</span></div>"; }).join("") + "</div></div>";
     }).join("") + "</div></div>";
   }
@@ -87,10 +88,10 @@
   }
   /* Business Game: the area is the market case; the institution then parametrises the project/game (rounds, rules, currency, brand) */
   const GAME_AREA_TXT = {
-    industria: ["Manufacturing", "Indústria", "Production, capacity and costs – plan the operation and its investments.", "Produção, capacidade e custos – planejar a operação e os investimentos."],
-    varejo: ["Retail", "Varejo", "Price, stock and marketing in a competitive market.", "Preço, estoque e marketing num mercado competitivo."],
-    servicos: ["Services", "Serviços", "Team capacity, quality and client satisfaction.", "Capacidade da equipe, qualidade e satisfação do cliente."],
-    startup: ["Tech startup", "Startup de tecnologia", "Fast growth, R&D and funding decisions.", "Crescimento acelerado, P&D e decisões de financiamento."]
+    industria: ["Manufacturing", UI("Indústria"), "Production, capacity and costs – plan the operation and its investments.", "Produção, capacidade e custos – planejar a operação e os investimentos."],
+    varejo: ["Retail", UI("Varejo"), "Price, stock and marketing in a competitive market.", "Preço, estoque e marketing num mercado competitivo."],
+    servicos: ["Services", UI("Serviços"), "Team capacity, quality and client satisfaction.", "Capacidade da equipe, qualidade e satisfação do cliente."],
+    startup: ["Tech startup", UI("Startup de tecnologia"), "Fast growth, R&D and funding decisions.", "Crescimento acelerado, P&D e decisões de financiamento."]
   };
   function gamePick() {
     const E = window.CMGameEngine, X = window.CMGameAreas || {}, ks = Object.keys(window.CMGameAreas || E.SCENARIOS || {}); // project cases first (game-areas.js)
@@ -240,7 +241,7 @@
       '<h3 class="pm-h no-i18n">' + esc(LL("Or start from a method", "Ou comece por um método")) + "</h3>" +
       '<div class="pm-grid pm-list">' + order.map(function (k, i) { const m = M[k]; return '<label class="pm-opt"><input type="radio" name="start" value="m:' + k + '"' + ((presetMethod ? k === presetMethod : i === 0) ? " checked" : "") + '><span class="pm-ic">' + (window.CMIcon3D ? window.CMIcon3D(m.icon, 26, k) : ic(m.icon)) + '</span><b class="no-i18n">' + esc(m.name) + '</b><span class="muted small no-i18n">' + esc(m.desc) + "</span></label>"; }).join("") + "</div></div></div>" +
       '<div class="pl-2"><label class="lbl-f">' + esc(LL("Name", "Nome")) + '<input name="title" required autocomplete="off" placeholder="' + esc(LL("e.g. Product roadmap 2027", "ex.: Roadmap do produto 2027")) + '"></label>' +
-      '<label class="lbl-f">Workspace<select name="ws">' + wsIds.map(function (id) { return '<option value="' + id + '"' + (id === presetWs ? " selected" : "") + ">" + esc(wss[id].info.name) + "</option>"; }).join("") + "</select></label></div>" +
+      UI('<label class="lbl-f">Workspace<select name="ws">') + wsIds.map(function (id) { return '<option value="' + id + '"' + (id === presetWs ? " selected" : "") + ">" + esc(wss[id].info.name) + "</option>"; }).join("") + "</select></label></div>" +
       '<label class="lbl-f" id="pnSvc" hidden>' + esc(LL("Projects + Service: link to an ITSM centre (optional)", "Projetos + Serviço: ligar a uma central ITSM (opcional)")) + '<select name="svc"></select><small class="muted">' + esc(LL("For teams that deliver projects and also run the service: the planning shows the centre's incidents, SLA, problems and changes.", "Para equipes que entregam projetos e também gerem o serviço: o planejamento mostra incidentes, SLA, problemas e mudanças da central.")) + "</small></label>" +
       '<label class="lbl-f">' + esc(LL("Kanban board workflow", "Fluxo do quadro Kanban")) + '<select name="wf"><option value="">' + esc(LL("Model default", "Padrão do modelo")) + "</option>" + Object.keys(W).map(function (k) { return '<option value="' + k + '">' + esc(W[k].name) + "</option>"; }).join("") + "</select></label>" +
       '<div class="row-end"><button type="button" class="btn" id="planX">' + esc(LL("Cancel", "Cancelar")) + '</button><button class="btn primary">' + esc(LL("Create planning", "Criar planejamento")) + "</button></div></form></div></div>");
@@ -320,7 +321,7 @@
     let h = '<div class="modal-lite" id="newDlg"><div class="card new-card"><div class="new-pv">' + pv(tplId) + '</div><div class="new-form"><h2>New board</h2><p class="muted small no-i18n">' + esc(tplName(tplId)) + "</p>" +
       '<form id="newForm"><label class="lbl-f">' + t("Board name") + '<input name="title" required placeholder="' + esc(t("e.g. Sprint 12 retrospective")) + '" autocomplete="off"></label>';
     if (live) {
-      h += '<label class="lbl-f">Workspace<select name="ws">' + wsIds.map(function (id) { return '<option value="' + id + '"' + (id === presetWs ? " selected" : "") + ">" + esc(wss[id].info.name) + "</option>"; }).join("") +
+      h += UI('<label class="lbl-f">Workspace<select name="ws">') + wsIds.map(function (id) { return '<option value="' + id + '"' + (id === presetWs ? " selected" : "") + ">" + esc(wss[id].info.name) + "</option>"; }).join("") +
         '<option value="__new">' + t("+ New workspace…") + '</option></select></label><label class="lbl-f" id="newWsRow"' + (wsIds.length ? " hidden" : "") + ">" + t("New workspace name") + '<input name="wsname" placeholder="' + esc(t("e.g. Mentoring 2026")) + '" autocomplete="off"></label>';
     }
     h += '<div class="row-end"><button type="button" class="btn" id="newCancel">Cancel</button><button class="btn primary">Create board</button></div></form></div></div></div>';
@@ -343,8 +344,8 @@
       if (ws === "__new") {
         const wn = (f.wsname.value || "").trim();
         if (!wn) return toast("Give the workspace a name");
-        if (lim && Object.keys(OWNED).length >= lim.workspaces) return planLimit(t("Your plan allows") + " " + lim.workspaces + " " + t(lim.workspaces === 1 ? "workspace" : "workspaces") + ".");
-        ws = (slug(wn) || "workspace") + "-" + rnd();
+        if (lim && Object.keys(OWNED).length >= lim.workspaces) return planLimit(t("Your plan allows") + " " + lim.workspaces + " " + t(lim.workspaces === 1 ? UI("workspace") : UI("workspaces")) + ".");
+        ws = (slug(wn) || UI("workspace")) + "-" + rnd();
         const info = { name: wn, created: TS, createdBy: me.email };
         if (lim) { info.owner = ME; info.ownerEmail = me.email; u["userWorkspaces/" + ME + "/" + ws] = { name: wn, owner: true }; }
         u["workspaces/" + ws + "/info"] = info;
@@ -382,7 +383,7 @@
       '<button class="btn primary full" id="gBtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="currentColor" opacity=".75" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="currentColor" opacity=".55" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="currentColor" opacity=".9" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg><span>Continue with Google</span></button>' +
       (window.CMCOLLAB_MS_LOGIN ? '<button class="btn full ms-btn" id="msBtn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#f25022" d="M2 2h9.5v9.5H2z"/><path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00a4ef" d="M2 12.5h9.5V22H2z"/><path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z"/></svg> ' + t("Continue with Microsoft (Office 365)") + "</button>" : "") +
       '<div class="or"><span>or</span></div>' +
-      '<form id="linkForm"><label class="lbl-f">E-mail<input type="email" id="linkEmail" required placeholder="name@email.com" autocomplete="email"></label>' +
+      UI('<form id="linkForm"><label class="lbl-f">E-mail<input type="email" id="linkEmail" required placeholder="name@email.com" autocomplete="email"></label>') +
       '<button class="btn full">Send me a sign-in link</button></form><p class="muted small" id="authMsg" role="status"></p></div>';
     const msB = document.getElementById("msBtn");
     if (msB) msB.onclick = function () {
@@ -478,7 +479,7 @@
       return planP.then(function (pl) { PLAN = pl; return admin; });
     }).then(function (admin) {
       const p = admin
-        ? db.ref("workspaces").once("value").then(function (s) { return s.val() || {}; })
+        ? db.ref(UI("workspaces")).once("value").then(function (s) { return s.val() || {}; })
         : db.ref("userWorkspaces/" + A.key(user.email)).once("value").then(function (s) {
           const raw = s.val() || {}, now = Date.now();
           entries = Object.keys(raw).map(function (k) { const v = raw[k]; return { id: k, name: v && v.name, expires: v && v.expires, owner: !!(v && v.owner) }; });

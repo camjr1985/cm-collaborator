@@ -30,20 +30,23 @@
     ["equipes", "equipas"], ["equipe", "equipa"], ["times de produto", "equipas de produto"],
     ["celulares", "telemóveis"], ["celular", "telemóvel"], ["telas", "ecrãs"], ["tela", "ecrã"],
     ["arquivos", "ficheiros"], ["arquivo", "ficheiro"],
-    ["registros", "registos"], ["registro", "registo"], ["registrar", "registar"], ["registrado", "registado"], ["registrada", "registada"],
-    ["contatos", "contactos"], ["contato", "contacto"], ["contatar", "contactar"], ["contatado(a)", "contactado(a)"], ["contatado", "contactado"],
-    ["cadastro", "registo"], ["cadastrar", "registar"],
+    ["registros", "registos"], ["registro", "registo"], ["registrar", "registar"], ["registre", "registe"], ["registrados", "registados"], ["registradas", "registadas"], ["registre", "registe"], ["registrados", "registados"], ["registradas", "registadas"], ["registrado", "registado"], ["registrada", "registada"],
+    ["contatos", "contactos"], ["contato", "contacto"], ["senha", "palavra-passe"], ["senhas", "palavras-passe"], ["senha", "palavra-passe"], ["senhas", "palavras-passe"], ["contatar", "contactar"], ["contatado(a)", "contactado(a)"], ["contatado", "contactado"],
+    ["cadastro", "registo"], ["cadastrar", "registar"], ["cadastre", "registe"], ["cadastrados", "registados"], ["cadastradas", "registadas"], ["cadastre", "registe"], ["cadastrados", "registados"], ["cadastradas", "registadas"],
     ["gerenciamento", "gestão"], ["gerenciar", "gerir"], ["gerencie", "gira"], ["gerenciados", "geridos"], ["gerenciadas", "geridas"], ["gerenciado", "gerido"],
     ["excluir", "eliminar"], ["excluídos", "eliminados"], ["excluídas", "eliminadas"], ["excluído", "eliminado"], ["excluída", "eliminada"], ["exclui", "elimina"],
-    ["salvar", "guardar"], ["salvos", "guardados"], ["salvas", "guardadas"], ["salvo", "guardado"], ["salve", "guarde"], ["salvando", "a guardar"],
+    ["salvar", "guardar"], ["salvos", "guardados"], ["salvas", "guardadas"], ["salvo", "guardado"], ["salva", "guardada"], ["salva", "guardada"], ["salve", "guarde"], ["salvando", "a guardar"],
     ["baixar", "transferir"], ["compartilhar", "partilhar"], ["compartilhados", "partilhados"], ["compartilhado", "partilhado"], ["compartilhada", "partilhada"], ["compartilhe", "partilhe"], ["compartilham", "partilham"],
-    ["acessar", "aceder"], ["acesse", "aceda"], ["treinamento", "formação"], ["aplicativo", "aplicação"], ["mouse", "rato"],
+    ["acessar", "aceder"], ["acesse", "aceda"], ["treinamentos", "formações"], ["treinamentos", "formações"], ["treinamento", "formação"], ["aplicativo", "aplicação"], ["mouse", "rato"],
     ["carregando", "a carregar"], ["enviando", "a enviar"], ["gerando", "a gerar"], ["importando", "a importar"], ["conectando", "a ligar"], ["verificando", "a verificar"], ["adicionando", "a adicionar"],
     ["acompanhando", "a acompanhar"], ["pensando", "a pensar"], ["conversando", "a conversar"], ["editando", "a editar"], ["vencendo", "a vencer"], ["explorando", "a explorar"], ["passando", "a passar"], ["fluindo", "a fluir"], ["sendo", "a ser"],
     ["fale conosco", "fale connosco"], ["fato", "facto"], ["seção", "secção"], ["acadêmico", "académico"], ["cronômetro", "cronómetro"], ["econômico", "económico"], ["anônimo", "anónimo"], ["gênero", "género"]
   ].map(function (x) { return [new RegExp("(^|[^\\p{L}])(" + x[0].replace(/[()]/g, "\\$&") + ")(?![\\p{L}])", "giu"), x[1]]; });
   function ptpt(s) {
     if (!s) return s;
+    if (window.CM_PTPT && Object.prototype.hasOwnProperty.call(window.CM_PTPT, s.trim())) {
+      const key = s.trim(); return s.replace(key, window.CM_PTPT[key]);
+    }
     let out = String(s);
     PTPT.forEach(function (r) { out = out.replace(r[0], function (m, pre, w) { const rep = r[1]; return pre + (w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? rep[0].toUpperCase() + rep.slice(1) : rep); }); });
     return out;
@@ -95,7 +98,7 @@
     "Share": "Compartilhar", "Timer": "Timer", "Session timer": "Timer da sessão",
     "Add post-it (N)": "Adicionar post-it (N)", "Add post-it": "Adicionar post-it", "Undo (Ctrl+Z)": "Desfazer (Ctrl+Z)", "Redo (Ctrl+Shift+Z)": "Refazer (Ctrl+Shift+Z)",
     "Export board (JSON)": "Exportar quadro (JSON)", "Import board (JSON)": "Importar quadro (JSON)", "Print / save as PDF": "Imprimir / salvar PDF",
-    "Reset board": "Reiniciar quadro", "How to use": "Como usar", "Zoom out": "Diminuir zoom", "Zoom in": "Aumentar zoom", "Fit board (F)": "Ajustar ao tela (F)",
+    "Reset board": "Reiniciar quadro", "How to use": "Como usar", "Zoom out": "Diminuir zoom", "Zoom in": "Aumentar zoom", "Fit board (F)": "Ajustar à tela (F)",
     "Reset to 100%": "Voltar a 100%", "Change colour": "Mudar cor", "Vote (dot voting)": "Votar", "Remove my vote": "Remover o meu voto",
     "Comments": "Comentários", "RICE score": "Pontuação RICE", "Duplicate (Ctrl+D)": "Duplicar (Ctrl+D)", "Delete (Del)": "Excluir (Del)",
     "Ranking": "Ranking", "Votes": "Votos", "Close": "Fechar", "Ranking & comments": "Ranking e comentários", "Resize": "Redimensionar",
@@ -340,7 +343,7 @@
     "Image / GIF from a link": "Imagem / GIF a partir de um link",
     "More": "Mais",
     "Board background: light / dark": "Fundo do quadro: claro / escuro",
-    "Fit board (Shift+1)": "Ajustar ao tela (Shift+1)",
+    "Fit board (Shift+1)": "Ajustar à tela (Shift+1)",
     "Drop images or GIFs to add them to the board": "Largue imagens ou GIFs para os adicionar ao quadro",
     "Shape": "Forma",
     "Frame": "Frame",
@@ -984,6 +987,8 @@
     "Base plan + ITSM + Business Game for the whole company, with onboarding and dedicated support.": "Plano base + ITSM + Business Game para a empresa inteira, com onboarding e suporte dedicado."
   };
 
+  Object.assign(PT, {"Pricing · CM Collaborator":"Planos · CM Collaborator","CM Collaborator – Visual collaboration workspace":"CM Collaborator – Colaboração visual","Feedback · CM Collaborator":"Feedback · CM Collaborator","Occupational health · CM Collaborator":"Saúde · CM Collaborator"});
+
   const PATTERNS = [
     [/^Added by (.+)$/, "Adicionado por $1"],
     [/^(\d+) vote\(s\)$/, "$1 voto(s)"],
@@ -1039,7 +1044,7 @@
   /* inline pairs used across the app: L("English", "Português") */
   window.MBL = function (en, pt) {
     if (lang === "en") return en;
-    if (lang === "es") { const ES = window.MB_ES || {}; return Object.prototype.hasOwnProperty.call(ES, en) ? ES[en] : pt; }
+    if (lang === "es") { const ES = window.MB_ES || {}; return Object.prototype.hasOwnProperty.call(ES, en) ? ES[en] : en; }
     return lang === "pt-pt" ? ptpt(pt) : pt;
   };
   window.MBptpt = ptpt;
@@ -1088,7 +1093,14 @@
   function start() {
     mountSwitch();
     walk(document.body);
-    if (document.title) document.title = tr(document.title);
+    if (document.title) {
+      const titles = {
+        "Pricing · CM Collaborator": ["Pricing · CM Collaborator", "Planos · CM Collaborator", "Planos · CM Collaborator", "Planes · CM Collaborator"],
+        "Saúde · CM Collaborator": ["Health · CM Collaborator", "Saúde · CM Collaborator", "Saúde · CM Collaborator", "Salud · CM Collaborator"],
+        "CM Collaborator · From idea to execution, in one place": ["CM Collaborator · From idea to execution, in one place", "CM Collaborator · Da ideia à execução, em um só lugar", "CM Collaborator · Da ideia à execução, num só lugar", "CM Collaborator · De la idea a la ejecución, en un solo lugar"]
+      };
+      document.title = titles[document.title] ? titles[document.title][["en", "pt", "pt-pt", "es"].indexOf(lang)] : tr(document.title);
+    }
     const mo = new MutationObserver(function (muts) {
       mountSwitch();
       if (lang === "en") return;

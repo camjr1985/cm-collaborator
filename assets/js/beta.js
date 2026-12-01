@@ -1,6 +1,7 @@
 /* CM Collaborator – beta sign-up page. Requests go to Firebase signups/{email-key} (admins read them). */
 (function () {
   "use strict";
+  const UI = function (s) { return typeof window !== "undefined" && window.CMUI ? window.CMUI.literal(s) : s; };
   const t = function (s) { return (window.MBt || String)(s); };
   const A = window.CMAuth;
   const box = document.getElementById("joinBox"), f = document.getElementById("joinForm"), err = f.querySelector(".fb-err");
@@ -12,7 +13,7 @@
   }
   function fail(msg) { err.textContent = t(msg); err.hidden = false; }
   /* E-mail alert to the admin for each new sign-up (FormSubmit; address set in config.js). Fire-and-forget. */
-  const ROLE_NAMES = { ux: "UX", ui: "UI", designer: "Designer", architect: "Arquiteto(a)", pm: "Gestor(a) de projeto (GP)", process: "Analista de processos", other: "Outro" };
+  const ROLE_NAMES = { ux: UI("UX"), ui: UI("UI"), designer: UI("Designer"), architect: UI("Arquiteto(a)"), pm: UI("Gestor(a) de projeto (GP)"), process: UI("Analista de processos"), other: UI("Outro") };
   function notify(d) {
     const to = window.CMCOLLAB_NOTIFY;
     if (!to || !(A && A.enabled)) return;

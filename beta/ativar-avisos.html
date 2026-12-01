@@ -15,9 +15,10 @@
     .logo{width:44px;height:44px;border-radius:12px 12px 12px 4px;background:linear-gradient(135deg,#2cc4b3,#e8c468);color:#0e1a33;display:grid;place-items:center;font-weight:900;margin-bottom:14px}
   </style>
 </head>
-<body>
+<body data-cm-static-page>
   <form class="c" method="POST" id="f">
     <div class="logo">CM</div>
+    <div class="lang no-i18n" data-lang-switch></div>
     <h1>Ativar avisos de novas inscrições</h1>
     <p>Faça isto uma única vez:</p>
     <ol>
@@ -32,6 +33,10 @@
     <button type="submit">Ativar avisos por e-mail</button>
   </form>
   <script src="../assets/js/config.js?v=57"></script>
+  <script src="../assets/js/i18n-es.js?v=61"></script>
+  <script src="../assets/js/i18n-ui.js?v=61"></script>
+  <script src="../assets/js/i18n.js?v=61"></script>
+  <script src="../assets/js/i18n-static-page.js?v=61"></script>
   <script>
     (function () {
       var to = window.CMCOLLAB_NOTIFY, f = document.getElementById("f");
@@ -40,5 +45,6 @@
       n.value = new URL("../admin/#signups", location.href).href; f.appendChild(n);
     })();
   </script>
+  <script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){});});</script>
 </body>
 </html>

@@ -3,6 +3,7 @@
  * Access is enforced by database.rules.json (same model as boards: admin, workspace owner, active members; editors write data). */
 (function () {
   "use strict";
+  const UI = function (s) { return typeof window !== "undefined" && window.CMUI ? window.CMUI.literal(s) : s; };
   const A = window.CMAuth;
   const PT = window.MB_LANG === "pt";
   const L = function (en, pt) { return window.MBL ? window.MBL(en, pt) : (PT ? pt : en); };
@@ -39,7 +40,7 @@
     if (isContainer(it)) descendants(it.id).forEach(function (k) { b += Number(k.budget) || 0; a += Number(k.actual) || 0; });
     return { b: b, a: a };
   }
-  const VIEWN = { timeline: L("Timeline", "Linha do tempo"), board: L("Boards", "Quadros"), backlog: "Backlog", list: L("List", "Lista"), reports: L("Reports", "Relatórios"), okr: "OKRs", kpi: L("Indicators", "Indicadores"), budget: L("Budget", "Orçamento"), service: L("Service (ITSM)", "Serviço (ITSM)"), portfolio: L("Portfolio", "Portfólio") };
+  const VIEWN = { timeline: L("Timeline", "Linha do tempo"), board: L("Boards", "Quadros"), backlog: UI("Backlog"), list: L("List", "Lista"), reports: L("Reports", "Relatórios"), okr: "OKRs", kpi: L("Indicators", "Indicadores"), budget: L("Budget", "Orçamento"), service: L("Service (ITSM)", "Serviço (ITSM)"), portfolio: L("Portfolio", "Portfólio") };
 
   let db, me, info, data = { settings: {}, items: {}, sprints: {} }, members = {}, wsInfo = {}, wsInteg = {}, wsItsm = {}, canEdit = false, isAdm = false;
   const pushT = {};
@@ -337,11 +338,11 @@
         }
       }
       if (R.g === "week" || R.g === "day") {
-        const wk = PT ? ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+        const wk = PT ? [UI("seg"), UI("ter"), UI("qua"), UI("qui"), UI("sex"), UI("sáb"), UI("dom")] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
         for (let n = R.lo; n < R.hi; n += DAY) {
           const dw = (new Date(n).getUTCDay() + 6) % 7;
           if (dw >= 5) grid += '<div class="we" style="left:' + x(n) + "px;width:" + R.px + 'px"></div>';
-          if (R.g === "day") { h2 += cell("th2 day" + (n2d(n) === today() ? " now" : ""), n, n + DAY, wk[dw] + " " + new Date(n).getUTCDate()); grid += '<div class="gl' + (dw === 0 ? " w" : " d") + '" style="left:' + x(n) + 'px"></div>'; }
+          if (R.g === "day") { h2 += cell("th2 day" + (n2d(n) === today() ? " now" : ""), n, n + DAY, wk[dw] + " " + new Date(n).getUTCDate()); grid += '<div class="gl' + (dw === 0 ? " w" : UI(" d")) + '" style="left:' + x(n) + 'px"></div>'; }
         }
       }
     }
@@ -385,7 +386,7 @@
         const lateDays = late ? Math.round((d2n(today()) - d2n(it.end)) / DAY) : 0;
         const tipTxt = it.title + "\n" + T.name + " · " + s.name + "\n" + fmt(n2d(sp.s)) + " → " + fmt(n2d(sp.e)) + " (" + (Math.round((sp.e - sp.s) / DAY) + 1) + L(" days)", " dias)") + (ru ? "\n" + Math.round(ru.done) + "% " + L("done", "concluído") + " (" + ru.d + "/" + ru.n + ")" : "") + (it.assignee ? "\n" + memberName(it.assignee) : "") + (late ? "\n⚠ " + lateDays + L(" day(s) late", " dia(s) de atraso") : "");
         if (it.type === "milestone") {
-          bars += '<div class="ms' + (cat(it) === "done" ? " done" : "") + (late ? " late" : "") + '" data-bar="' + it.id + '" data-tip="' + esc(tipTxt) + '" style="left:' + (x(sp.s) + R.px / 2 - BH * 0.36) + "px;top:" + (top + (RH - BH * 0.72) / 2) + "px;width:" + BH * 0.72 + "px;height:" + BH * 0.72 + 'px"></div><div class="ms-l" style="left:' + (x(sp.s) + R.px / 2 + BH * 0.6) + "px;top:" + top + "px;line-height:" + RH + 'px">' + esc(it.title) + (late ? ' <b class="late-b">+' + lateDays + "d</b>" : "") + "</div>";
+          bars += '<div class="ms' + (cat(it) === "done" ? " done" : "") + (late ? " late" : "") + '" data-bar="' + it.id + '" data-tip="' + esc(tipTxt) + '" style="left:' + (x(sp.s) + R.px / 2 - BH * 0.36) + "px;top:" + (top + (RH - BH * 0.72) / 2) + "px;width:" + BH * 0.72 + "px;height:" + BH * 0.72 + 'px"></div><div class="ms-l" style="left:' + (x(sp.s) + R.px / 2 + BH * 0.6) + "px;top:" + top + "px;line-height:" + RH + 'px">' + esc(it.title) + (late ? UI(' <b class="late-b">+') + lateDays + UI("d</b>") : "") + "</div>";
         } else {
           const inside = bw >= 96;
           const prog = ru ? null : (s.cat === "done" ? 100 : Number(it.progress) || 0);
@@ -394,7 +395,7 @@
             (inside ? '<span class="bl">' + esc(it.title) + (ru ? ' <em>' + Math.round(ru.done) + "%</em>" : "") + "</span>" : "") +
             (canEdit && !sp.rolled ? '<span class="h l" data-h="l"></span><span class="h r" data-h="r"></span>' : "") + "</div>" +
             (!inside ? '<div class="ms-l" style="left:' + (bx + bw + 6) + "px;top:" + top + "px;line-height:" + RH + 'px">' + esc(it.title) + "</div>" : "") +
-            (late ? '<div class="late-b abs" style="left:' + (bx + bw + (inside ? 6 : 6)) + "px;top:" + (top + RH / 2 - 9) + 'px;' + (inside ? "" : "margin-top:-14px;") + '">+' + lateDays + "d</div>" : "");
+            (late ? '<div class="late-b abs" style="left:' + (bx + bw + (inside ? 6 : 6)) + "px;top:" + (top + RH / 2 - 9) + 'px;' + (inside ? "" : "margin-top:-14px;") + '">+' + lateDays + UI("d</div>") : "");
         }
       } else if (canEdit) bars += '<div class="nodate" style="top:' + top + "px;line-height:" + RH + 'px">' + L("Click on this line to schedule", "Clique nesta linha para agendar") + "</div>";
     });
@@ -670,7 +671,7 @@
           const all = pool.filter(c.match).length, over = c.wip && all > c.wip;
           out += '<section class="kb-col' + (over ? " over" : "") + (c.cls ? " " + c.cls : "") + (c.stage ? " stg-" + c.stage : "") + '" data-col="' + esc(c.target) + '"' + (lane != null ? ' data-lane="' + esc(lane) + '"' : "") + ">" +
             (withHead ? '<header><span class="dot" style="background:' + c.color + '"></span><b>' + esc(c.name) + "</b>" + (staged() && kb.swim && c.stage && B.kind === "flow" ? '<span class="stg">' + (c.stage === "up" ? "UP" : "DOWN") + "</span>" : "") + '<span class="cnt">' + all + (c.wip ? " / " + c.wip : "") + "</span></header>" + (c.note ? '<p class="kb-note">' + esc(c.note) + "</p>" : "") : "") +
-            '<div class="kb-list">' + col.map(card).join("") + "</div>" + (canEdit && si === 0 && !c.cls && (withHead || lane != null) ? '<button class="kb-add" data-add="' + esc(c.target) + '"' + (lane != null ? ' data-lane="' + esc(lane) + '"' : "") + ">+ " + L("Create", "Criar") + "</button>" : "") + "</section>";
+            '<div class="kb-list">' + col.map(card).join("") + "</div>" + (canEdit && si === 0 && !c.cls && (withHead || lane != null) ? '<button class="kb-add" data-add="' + esc(c.target) + '"' + (lane != null ? ' data-lane="' + esc(lane) + '"' : "") + UI(">+ ") + L("Create", "Criar") + "</button>" : "") + "</section>";
         });
         return out + (showStages ? "</div></div>" : "");
       };
@@ -940,7 +941,7 @@
     if (ms == null) return "–";
     const m = Math.round(ms / 60000); if (m < 60) return m + " min";
     const h = Math.round(ms / 3600000); if (h < 48) return h + " h";
-    const d = ms / DAY; return nf(d, d < 10 ? 1 : 0) + " d";
+    const d = ms / DAY; return nf(d, d < 10 ? 1 : 0) + UI(" d");
   }
   function knownSuppliers() { /* suppliers already used in impediments and in the project budget */
     const o = {}; items().forEach(function (i) { blocksOf(i).forEach(function (b) { if (b.supplier) o[b.supplier] = 1; }); });
@@ -1053,7 +1054,7 @@
     return '<div class="rp-grid2"><section class="rp-card"><h3>' + L("Flow · lead time and cycle time (without impediments)", "Fluxo · lead time e cycle time (sem impedimentos)") + '</h3><div class="flow-m big">' +
       "<div><span>" + L("Lead time (avg)", "Lead time (média)") + "</span><b>" + dur(nAvg) + "</b><small>" + done.length + " " + L("delivered items", "itens entregues") + "</small></div>" +
       "<div><span>Upstream</span><b>" + dur(avg("upNet")) + "</b><small>" + L("created → started", "criado → iniciado") + "</small></div>" +
-      "<div><span>Cycle time</span><b>" + dur(avg("downNet")) + "</b><small>" + L("started → done (downstream)", "iniciado → concluído (downstream)") + "</small></div>" +
+      UI("<div><span>Cycle time</span><b>") + dur(avg("downNet")) + "</b><small>" + L("started → done (downstream)", "iniciado → concluído (downstream)") + "</small></div>" +
       '<div class="bl"><span>' + L("Blocked (avg)", "Bloqueado (média)") + "</span><b>" + dur(avg("blocked")) + "</b><small>" + (gAvg ? nf((gAvg - nAvg) / gAvg * 100, 0) + "% " + L("of the gross lead time", "do lead time bruto") : "–") + "</small></div></div>" +
       '<p class="muted small">' + L("Blocked time is not counted in the lead time: it is shown apart, by type of impediment.", "O tempo bloqueado não entra no lead time: ele aparece à parte, por tipo de impedimento.") + "</p></section>" +
       '<section class="rp-card"><h3>' + L("Blocked time by type", "Tempo bloqueado por tipo") + "</h3>" + (rows.length ? '<div class="blk-bars">' + rows.map(function (k) { const T = BT[k] || BT.other; return '<div title="' + esc(T.name + ": " + dur(byType[k])) + '"><span>' + esc(T.name) + '</span><i style="width:' + Math.max(2, byType[k] / mx * 100) + '%"></i><b>' + dur(byType[k]) + "</b></div>"; }).join("") + "</div>" : '<p class="muted small">' + L("No impediments registered yet.", "Nenhum impedimento registrado ainda.") + "</p>") +
@@ -1197,7 +1198,7 @@
       (ib || ia ? '<p class="muted small">' + L("Also filled in on the planning items: budget ", "Também preenchido nos itens do planejamento: orçado ") + money(ib) + " · " + L("actual ", "realizado ") + money(ia) + L(" (not added to the lines above).", " (não somado às linhas acima).") + "</p>" : "") + "</section></div>" +
       '<section class="rp-card"><h3>' + L("Budget lines", "Linhas do orçamento") + " (" + ls.length + ")</h3>" + (ls.length ? '<div class="rp-scroll"><table class="rp-t bd-tbl"><thead><tr><th>' + L("Month", "Mês") + "</th><th>" + L("Type", "Tipo") + "</th><th>" + L("Group", "Grupo") + "</th><th>" + L("Description", "Descrição") + "</th><th>" + L("Linked to", "Vinculado a") + "</th><th>" + L("Supplier", "Fornecedor") + "</th><th>" + L("Planned", "Planejado") + "</th><th>" + L("Committed", "Comprometido") + "</th><th>" + L("Actual", "Realizado") + "</th><th>" + L("Variance", "Variação") + "</th></tr></thead><tbody>" +
         ls.map(function (x) { const vr = (Number(x.planned) || 0) - (Number(x.actual) || 0), o = x.item && data.items[x.item]; return '<tr data-bl="' + x.id + '"><td>' + esc(x.month ? perLabel(x.month) : "–") + '</td><td><span class="bd-cat ' + (x.cat || "opex") + '">' + (x.cat || "opex").toUpperCase() + "</span></td><td>" + esc(G[x.group] || G.other) + "</td><td>" + esc(x.desc || "") + "</td><td>" + esc(o ? (o.key || o.title) : "") + "</td><td>" + esc(x.supplier || "") + "</td><td>" + money(x.planned) + "</td><td>" + money(x.committed) + "</td><td>" + money(x.actual) + '</td><td class="' + (vr < 0 ? "late" : "") + '">' + money(vr) + "</td></tr>"; }).join("") +
-        '</tbody><tfoot><tr><td colspan="6"><b>Total</b></td><td><b>' + money(pl) + "</b></td><td><b>" + money(cm) + "</b></td><td><b>" + money(ac) + "</b></td><td><b>" + money(pl - ac) + "</b></td></tr></tfoot></table></div>" : '<p class="muted small">' + L("No lines yet. Add the planned costs (people, services, licences, infrastructure…) by month and mark CAPEX or OPEX.", "Ainda não há linhas. Adicione os custos planejados (pessoas, serviços, licenças, infraestrutura…) por mês e marque CAPEX ou OPEX.") + "</p>") + "</section></div>";
+        UI('</tbody><tfoot><tr><td colspan="6"><b>Total</b></td><td><b>') + money(pl) + "</b></td><td><b>" + money(cm) + "</b></td><td><b>" + money(ac) + "</b></td><td><b>" + money(pl - ac) + "</b></td></tr></tfoot></table></div>" : '<p class="muted small">' + L("No lines yet. Add the planned costs (people, services, licences, infrastructure…) by month and mark CAPEX or OPEX.", "Ainda não há linhas. Adicione os custos planejados (pessoas, serviços, licenças, infraestrutura…) por mês e marque CAPEX ou OPEX.") + "</p>") + "</section></div>";
     v.innerHTML = h;
     const nb = document.getElementById("bdNew"); if (nb) nb.onclick = function () { budgetLine(null); };
     const sb = document.getElementById("bdSet"); if (sb) sb.onclick = budgetSettings;
@@ -1446,7 +1447,7 @@
       const sum = function (k) { return sprRows.reduce(function (n, r) { return n + (r[k] || 0); }, 0); };
       const hist = tbl(["Sprint", L("Dates", "Datas"), L("Working days", "Dias úteis"), L("Items", "Itens"), L("Done", "Concluídos")].concat(SP ? [L("SP planned", "SP planejados"), L("SP delivered", "SP entregues"), L("SP remaining", "SP restantes"), L("SP not set (items)", "Sem SP (itens)")] : []).concat([L("% delivered", "% entregue")]),
         sprRows.map(function (r) { return [esc(r.n), r.S.start ? fmt(r.S.start) + " – " + fmt(r.S.end) : "–", r.S.start && r.S.end ? nf(bizCount(r.S.start, r.S.end)) : "–", nf(r.items), nf(r.idone)].concat(SP ? [nf(r.sp), nf(r.dn), nf(r.rm), nf(r.noSp)] : []).concat([SP ? pct(r.dn, r.sp) : pct(r.idone, r.items)]); }),
-        ["Total", "", "", nf(sum("items")), nf(sum("idone"))].concat(SP ? [nf(sum("sp")), nf(sum("dn")), nf(sum("rm")), nf(sum("noSp"))] : []).concat([SP ? pct(sum("dn"), sum("sp")) : pct(sum("idone"), sum("items"))]),
+        [UI("Total"), "", "", nf(sum("items")), nf(sum("idone"))].concat(SP ? [nf(sum("sp")), nf(sum("dn")), nf(sum("rm")), nf(sum("noSp"))] : []).concat([SP ? pct(sum("dn"), sum("sp")) : pct(sum("idone"), sum("items"))]),
         sprRows.map(function (r) { return 'class="bi-click' + (rpt.sprint === r.id ? " on" : "") + '" data-xf="' + r.f + '"'; }));
       return '<div class="bi-g2">' + card(L("Sprint history", "Histórico das sprints") + (SP ? " · story points" : " · " + L("items", "itens")), hist) +
         card(SP ? L("Planned × delivered × remaining (SP)", "Planejado × entregue × restante (SP)") : L("Items per sprint", "Itens por sprint"), '<div class="rp-scroll">' + bars(sprRows, SP ? [{ k: "sp", n: L("SP planned", "SP planejados"), c: "#64748b" }, { k: "dn", n: L("SP delivered", "SP entregues"), c: "#1baf7a" }, { k: "rm", n: L("SP remaining", "SP restantes"), c: "#a78bfa" }] : [{ k: "items", n: L("Items", "Itens"), c: "#64748b" }, { k: "idone", n: L("Done", "Concluídos"), c: "#1baf7a" }], U) + "</div>") + "</div>" + burnHtml();
@@ -1466,7 +1467,7 @@
         card(L("Current status · items", "Status atual · itens"), donut(statusRows, W.length, L("Items by status", "Itens por status"))) + "</div>" +
         '<div class="bi-g3">' + card(L("Main epics / features", "Principais épicos / features") + " · " + U, epicRows.length ? hstack(epicRows, "a", "b", L("Delivered", "Entregue"), L("Remaining", "Restante")) : '<p class="muted small">' + L("No epics with items yet.", "Ainda não há épicos com itens.") + "</p>", "bi-span2") +
         card(L("Items by type", "Itens por tipo"), donut(typeRows, W.length, L("Items by type", "Itens por tipo"))) + "</div>" +
-        '<div class="bi-g2">' + card(L("Next milestones", "Próximos marcos"), ms.length ? tbl([L("Milestone", "Marco"), L("Date", "Data"), "Status"], ms.map(function (i) { return [esc(i.title), fmt(i.end), i.end < td ? '<span class="late">' + L("late", "atrasado") + "</span>" : esc(statusOf(i).name)]; }), null, ms.map(function (i) { return 'data-open="' + i.id + '"'; })) : '<p class="muted small">' + L("No open milestones.", "Sem marcos em aberto.") + "</p>") +
+        '<div class="bi-g2">' + card(L("Next milestones", "Próximos marcos"), ms.length ? tbl([L("Milestone", "Marco"), L("Date", "Data"), UI("Status")], ms.map(function (i) { return [esc(i.title), fmt(i.end), i.end < td ? '<span class="late">' + L("late", "atrasado") + "</span>" : esc(statusOf(i).name)]; }), null, ms.map(function (i) { return 'data-open="' + i.id + '"'; })) : '<p class="muted small">' + L("No open milestones.", "Sem marcos em aberto.") + "</p>") +
         card(L("Risks & impediments", "Riscos e impedimentos"), blk.length || X.overdue ? tbl([L("Item", "Item"), L("Situation", "Situação"), L("Since", "Desde")], blk.slice(0, 6).map(function (x) { return [esc((x.i.key ? x.i.key + " " : "") + x.i.title), '<span class="late">' + L("blocked", "bloqueado") + (x.b.supplier ? " · " + esc(x.b.supplier) : "") + "</span>", fmt(ymd(x.b.since))]; }).concat(W.filter(overdue).slice(0, 6 - Math.min(6, blk.length)).map(function (i) { return [esc((i.key ? i.key + " " : "") + i.title), L("overdue", "em atraso"), fmt(i.end)]; })), null, blk.slice(0, 6).map(function (x) { return 'data-open="' + x.i.id + '"'; }).concat(W.filter(overdue).slice(0, 6).map(function (i) { return 'data-open="' + i.id + '"'; }))) : '<p class="muted small">' + L("No blocked or overdue items.", "Nenhum item bloqueado ou em atraso.") + "</p>") + "</div>";
     }
     function deliveryHtml() {
@@ -1481,7 +1482,7 @@
       const aging = W.filter(function (i) { return cat(i) === "doing"; }).map(function (i) { return { i: i, d: Math.round((Date.now() - (Number(i.startedAt) || Number(i.created) || Date.now())) / DAY) }; }).sort(function (a, b) { return b.d - a.d; }).slice(0, 8);
       return '<div class="bi-g1">' + cfdHtml() + "</div>" +
         '<div class="bi-g2">' + card(L("Throughput per week", "Vazão por semana") + " · " + L("items done", "itens concluídos"), '<div class="rp-scroll">' + bars(wk, [{ k: "v", n: L("Done", "Concluídos"), c: BR.accent }], L("items", "itens")) + "</div>") +
-        card(L("Aging work in progress", "Envelhecimento do WIP"), aging.length ? tbl([L("Item", "Item"), "Status", L("Days in progress", "Dias em andamento")], aging.map(function (x) { return [esc((x.i.key ? x.i.key + " " : "") + x.i.title), esc(statusOf(x.i).name), '<b class="' + (x.d > 14 ? "late" : "") + '">' + x.d + "</b>"]; }), null, aging.map(function (x) { return 'data-open="' + x.i.id + '"'; })) : '<p class="muted small">' + L("Nothing in progress.", "Nada em andamento.") + "</p>") + "</div>" +
+        card(L("Aging work in progress", "Envelhecimento do WIP"), aging.length ? tbl([L("Item", "Item"), UI("Status"), L("Days in progress", "Dias em andamento")], aging.map(function (x) { return [esc((x.i.key ? x.i.key + " " : "") + x.i.title), esc(statusOf(x.i).name), '<b class="' + (x.d > 14 ? "late" : "") + '">' + x.d + "</b>"]; }), null, aging.map(function (x) { return 'data-open="' + x.i.id + '"'; })) : '<p class="muted small">' + L("Nothing in progress.", "Nada em andamento.") + "</p>") + "</div>" +
         flowSection(W);
     }
     function budgetHtml() {
@@ -1490,7 +1491,7 @@
         card(L("By initiative / epic / phase", "Por iniciativa / épico / fase"), rows.length ? tbl([L("Item", "Item"), L("Budget", "Orçado"), L("Actual", "Realizado"), "%"], rows.map(function (r) { return [esc(r.c.title), money(r.b), '<span class="' + (r.a > r.b && r.b ? "late" : "") + '">' + money(r.a) + "</span>", pct(r.a, r.b)]; })) : '<p class="muted small">–</p>') + "</div>";
     }
     /* detail: configurable, sortable table */
-    const COLS = [["key", L("Key", "Chave")], ["title", L("Title", "Título")], ["type", L("Type", "Tipo")], ["status", "Status"], ["who", L("Assignee", "Responsável")], ["parent", L("Epic / phase", "Épico / fase")], ["sprint", "Sprint"], ["start", L("Start", "Início")], ["end", L("End", "Fim")], ["points", "Story points"], ["lead", "Lead time"], ["cycle", "Cycle time"], ["budget", L("Budget", "Orçado")], ["actual", L("Actual", "Realizado")]].filter(function (c) { return (c[0] !== "points" || SP) && ((c[0] !== "budget" && c[0] !== "actual") || BG) && (c[0] !== "sprint" || sps.length); });
+    const COLS = [["key", L("Key", "Chave")], ["title", L("Title", "Título")], ["type", L("Type", "Tipo")], ["status", UI("Status")], ["who", L("Assignee", "Responsável")], ["parent", L("Epic / phase", "Épico / fase")], ["sprint", "Sprint"], ["start", L("Start", "Início")], ["end", L("End", "Fim")], ["points", UI("Story points")], ["lead", UI("Lead time")], ["cycle", UI("Cycle time")], ["budget", L("Budget", "Orçado")], ["actual", L("Actual", "Realizado")]].filter(function (c) { return (c[0] !== "points" || SP) && ((c[0] !== "budget" && c[0] !== "actual") || BG) && (c[0] !== "sprint" || sps.length); });
     function detailCols() { try { const v = JSON.parse(localStorage.getItem("cmcollab:rpcols:" + ID) || "null"); if (v && v.length) return v; } catch (e) { /* ignore */ } return ["key", "title", "type", "status", "who", "end"].concat(SP ? ["points"] : []).concat(["lead"]); }
     function cellOf(i, k) {
       const f = k === "lead" || k === "cycle" ? flowOf(i) : null, p = i.parent && data.items[i.parent], s = i.sprint && data.sprints && data.sprints[i.sprint];
@@ -1515,15 +1516,15 @@
       fcard(L("Period", "Período"), '<select data-rp="per">' + [["all", L("All time", "Todo o período")], ["month", L("Month", "Mês")], ["quarter", L("Quarter", "Trimestre")], ["year", L("Year", "Ano")], ["custom", L("Custom", "Personalizado")]].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === per ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>" + perSub) +
       (sps.length ? fcard(L("Sprint / cycle", "Sprint / ciclo"), sel("sprint", rpt.sprint, sps.map(function (S) { return [S.id, S.name]; }))) : "") +
       fcard(L("Type", "Tipo"), sel("type", rpt.type, Object.keys(TYPES).filter(function (t) { return !isContainer({ type: t }) && t !== "milestone"; }).map(function (t) { return [t, TYPES[t].name]; }))) +
-      fcard("Status", sel("status", rpt.status, statuses().map(function (x) { return [x.id, x.name]; }))) +
+      fcard(UI("Status"), sel("status", rpt.status, statuses().map(function (x) { return [x.id, x.name]; }))) +
       fcard(L("Assignee", "Responsável"), sel("who", rpt.who, ppl.map(function (m) { return [m.email, m.name || m.email]; }).concat([["_", L("Unassigned", "Sem responsável")]]))) +
       fcard(L("Initiative / epic", "Iniciativa / épico"), sel("epic", rpt.epic, conts.map(function (c) { return [c.id, (c.key ? c.key + " " : "") + c.title]; }))) +
-      (SP ? fcard(L("Measure", "Medida"), '<select data-rp="unit"><option value="sp"' + (unitSp ? " selected" : "") + '>Story points</option><option value="items"' + (!unitSp ? " selected" : "") + ">" + L("Items", "Itens") + "</option></select>") : "") + "</div>";
+      (SP ? fcard(L("Measure", "Medida"), '<select data-rp="unit"><option value="sp"' + (unitSp ? " selected" : "") + UI('>Story points</option><option value="items"') + (!unitSp ? " selected" : "") + ">" + L("Items", "Itens") + "</option></select>") : "") + "</div>";
     const chipsA = [];
     if (R) chipsA.push(["per", L("Period", "Período") + ": " + R.label]);
     if (rpt.sprint && data.sprints[rpt.sprint]) chipsA.push(["sprint", "Sprint: " + data.sprints[rpt.sprint].name]);
     if (rpt.type) chipsA.push(["type", L("Type", "Tipo") + ": " + (TYPES[rpt.type] || {}).name]);
-    if (rpt.status) chipsA.push(["status", "Status: " + ((statuses().find(function (x) { return x.id === rpt.status; }) || {}).name || rpt.status)]);
+    if (rpt.status) chipsA.push(["status", UI("Status: ") + ((statuses().find(function (x) { return x.id === rpt.status; }) || {}).name || rpt.status)]);
     if (rpt.who) chipsA.push(["who", L("Assignee", "Responsável") + ": " + (rpt.who === "_" ? L("Unassigned", "Sem responsável") : memberName(rpt.who))]);
     if (rpt.epic && data.items[rpt.epic]) chipsA.push(["epic", ((TYPES[data.items[rpt.epic].type] || {}).name || "") + ": " + data.items[rpt.epic].title]);
     const chips = chipsA.length ? '<div class="bi-chips">' + chipsA.map(function (c) { return '<button class="bi-chip" data-clr="' + c[0] + '">' + esc(c[1]) + " ✕</button>"; }).join("") + '<button class="bi-chip clr" data-clr="_all">' + L("Clear all", "Limpar tudo") + "</button></div>" : "";
@@ -1662,7 +1663,7 @@
       tile("incident", inc.length, L("open incidents", "incidentes abertos"), inc.length ? "warn" : "") + tile("request", req.length, L("open requests", "requisições abertas")) +
       tile("trend", pct(M.sla), L("resolution SLA met", "SLA de solução cumprido"), M.sla != null && M.sla < 0.9 ? "warn" : "") + tile("clock", hrs(M.mttr), "MTTR") +
       tile("problem", prb.length, L("open problems", "problemas abertos")) + tile("change", chg.length, L("changes in progress", "mudanças em andamento")) + tile("improvement", imp.length, L("improvements", "melhorias")) + "</div>" +
-      '<section class="rp-card"><h3>' + L("Problems, changes and improvements", "Problemas, mudanças e melhorias") + "</h3>" + (lst.length ? '<div class="rp-tw"><table class="rp-t"><thead><tr><th>' + L("Record", "Registro") + "</th><th>" + L("Title", "Título") + "</th><th>Status</th><th></th></tr></thead><tbody>" + lst.map(row).join("") + "</tbody></table></div>" : '<p class="muted small">' + L("Nothing open in the centre.", "Nada em aberto na central.") + "</p>") + "</section></div>";
+      '<section class="rp-card"><h3>' + L("Problems, changes and improvements", "Problemas, mudanças e melhorias") + "</h3>" + (lst.length ? '<div class="rp-tw"><table class="rp-t"><thead><tr><th>' + L("Record", "Registro") + "</th><th>" + L("Title", "Título") + UI("</th><th>Status</th><th></th></tr></thead><tbody>") + lst.map(row).join("") + "</tbody></table></div>" : '<p class="muted small">' + L("Nothing open in the centre.", "Nada em aberto na central.") + "</p>") + "</section></div>";
     v.querySelectorAll("[data-svcopen]").forEach(function (b) { b.onclick = function () { openDrawer(b.dataset.svcopen); }; });
     v.querySelectorAll("[data-svcbring]").forEach(function (b) { b.onclick = function () {
       const r = all.find(function (x) { return x.id === b.dataset.svcbring; }); if (!r) return; b.disabled = true;
@@ -1784,7 +1785,7 @@
       const actions = canSprint() ? '<span class="sp"></span>' + (act ? '<span class="tag on">' + L("Active", "Ativa") + '</span><button class="pl-btn sm" data-complete="' + k + '">' + L("Complete sprint", "Concluir sprint") + "</button>" : (!activeSprint() ? '<button class="pl-btn sm primary" data-startsp="' + k + '">' + L("Start sprint", "Iniciar sprint") + "</button>" : "")) + '<button class="pl-btn sm ghost" data-editsp="' + k + '">' + L("Edit", "Editar") + "</button>" : "";
       h += zone(k, esc(S.name), fmt(S.start) + " → " + fmt(S.end) + (S.goal ? " · " + esc(S.goal) : ""), work.filter(function (i) { return i.sprint === k; }), actions);
     });
-    h += zone("_backlog", "Backlog", L("not planned yet", "ainda não planeado"), work.filter(function (i) { return !i.sprint || !ss[i.sprint] || ss[i.sprint].state === "closed"; }).filter(function (i) { return cat(i) !== "done" || !i.sprint; }), canSprint() ? '<span class="sp"></span><button class="pl-btn sm" id="newSp">+ ' + L("Create sprint", "Criar sprint") + "</button>" : "");
+    h += zone("_backlog", UI("Backlog"), L("not planned yet", "ainda não planeado"), work.filter(function (i) { return !i.sprint || !ss[i.sprint] || ss[i.sprint].state === "closed"; }).filter(function (i) { return cat(i) !== "done" || !i.sprint; }), canSprint() ? UI('<span class="sp"></span><button class="pl-btn sm" id="newSp">+ ') + L("Create sprint", "Criar sprint") + "</button>" : "");
     v.innerHTML = '<div class="bl">' + h + "</div>";
     v.querySelectorAll(".bl-row").forEach(function (r) { r.onclick = function (e) { if (e.target.closest("select")) return; openDrawer(r.dataset.id); }; });
     v.querySelectorAll(".bl-row select").forEach(function (s) { s.onchange = function () { patch(s.closest(".bl-row").dataset.id, { status: s.value }); }; s.onclick = function (e) { e.stopPropagation(); }; });
@@ -1839,7 +1840,7 @@
     const S = data.sprints[id], open = items().filter(function (i) { return i.sprint === id && cat(i) !== "done"; });
     const next = Object.keys(data.sprints || {}).filter(function (k) { return k !== id && data.sprints[k].state === "planned"; }).sort(function (a, b) { return (data.sprints[a].order || 0) - (data.sprints[b].order || 0); })[0];
     modal("<h2>" + L("Complete ", "Concluir ") + esc(S.name) + "</h2><p>" + (items().filter(function (i) { return i.sprint === id; }).length - open.length) + " " + L("items done", "itens concluídos") + " · " + open.length + " " + L("open", "em aberto") + ".</p>" +
-      (open.length ? '<label class="pl-form">' + L("Move open items to", "Mover itens em aberto para") + '<select id="mvTo"><option value="">Backlog</option>' + (next ? '<option value="' + next + '" selected>' + esc(data.sprints[next].name) + "</option>" : "") + "</select></label>" : "") +
+      (open.length ? '<label class="pl-form">' + L("Move open items to", "Mover itens em aberto para") + UI('<select id="mvTo"><option value="">Backlog</option>') + (next ? '<option value="' + next + '" selected>' + esc(data.sprints[next].name) + "</option>" : "") + "</select></label>" : "") +
       '<div class="pl-row-end"><button class="pl-btn" data-close>' + L("Cancel", "Cancelar") + '</button><button class="pl-btn primary" id="cpGo">' + L("Complete sprint", "Concluir sprint") + "</button></div>", function (box, close) {
       box.querySelector("#cpGo").onclick = function () {
         const to = (box.querySelector("#mvTo") || {}).value || null, u = {};
@@ -1886,7 +1887,7 @@
   function watchBlock(it) {
     const w = it.watch || {}, ks = Object.keys(w), mine = w[wKey(me.email)];
     const who = ks.map(function (k) { return wKey(me.email) === k ? L("you", "você") : memberName(w[k].email); });
-    const desc = function (x) { const p = []; if (x.status !== false) p.push(L("status change", "mudança de status")); if ((x.before || []).length) p.push(L("due: ", "prazo: ") + x.before.slice().sort(function (a, b) { return b - a; }).map(function (d) { return d === 0 ? L("on the day", "no dia") : d + "d"; }).join(", ")); if (x.late) p.push(L("when late", "quando atrasar")); return p.join(" · "); };
+    const desc = function (x) { const p = []; if (x.status !== false) p.push(L("status change", "mudança de status")); if ((x.before || []).length) p.push(L("due: ", "prazo: ") + x.before.slice().sort(function (a, b) { return b - a; }).map(function (d) { return d === 0 ? L("on the day", "no dia") : d + UI("d"); }).join(", ")); if (x.late) p.push(L("when late", "quando atrasar")); return p.join(" · "); };
     return '<div class="d-watch"><div class="dw-h">' + IC("bell", 15) + " <b>" + L("Alerts for this card", "Alertas deste card") + "</b></div>" +
       (ks.length ? '<p class="small">' + L("Following: ", "Acompanham: ") + esc(who.join(", ")) + (mine ? '<br><span class="muted">' + L("Your alerts: ", "Seus alertas: ") + esc(desc(mine)) + "</span>" : "") + "</p>" : '<p class="muted small">' + L("No one is following this card yet.", "Ninguém acompanha este card ainda.") + "</p>") +
       (canEdit ? '<div class="dw-a"><button type="button" class="pl-btn sm" id="wQuick">' + (mine ? L("Stop following", "Deixar de acompanhar") : IC("bell", 13) + " " + L("Follow this card", "Acompanhar este card")) + '</button><button type="button" class="pl-btn sm ghost" id="wCfg">' + L("Configure alerts…", "Configurar alertas…") + "</button></div>" : '<p class="muted small">' + L("Only editors can set alerts.", "Somente editores configuram alertas.") + "</p>") +
@@ -1946,7 +1947,7 @@
       '<div class="g2"><label>' + L("Budget", "Orçado") + " (" + cur() + ')<input type="number" min="0" step="any" name="budget" value="' + esc(it.budget == null ? "" : it.budget) + '"' + dis + "></label><label>" + L("Actual", "Realizado") + " (" + cur() + ')<input type="number" min="0" step="any" name="actual" value="' + esc(it.actual == null ? "" : it.actual) + '"' + dis + "></label></div>" +
       (isContainer(it) ? (function () { const m = moneyOf(it); return m.b || m.a ? '<p class="d-money">' + IC("kr", 14) + " " + L("Total with child items: budget ", "Total com os itens filhos: orçado ") + money(m.b) + " · " + L("actual ", "realizado ") + "<b" + (m.a > m.b && m.b ? ' class="late"' : "") + ">" + money(m.a) + "</b>" + (m.b ? " (" + Math.round(m.a / m.b * 100) + "%)" : "") + "</p>" : ""; })() : "") +
       (it.type === "initiative" ? "" : "<label>" + (lvl(it.type) === 1 ? L("Initiative", "Iniciativa") : L("Parent (initiative / epic / phase)", "Pai (iniciativa / épico / fase)")) + '<select name="parent"' + dis + '><option value="">—</option>' + parents.map(function (p) { return '<option value="' + p.id + '"' + (p.id === it.parent ? " selected" : "") + ">" + esc((p.key ? p.key + " · " : "") + p.title) + "</option>"; }).join("") + "</select></label>") +
-      (sps.length && !isContainer(it) ? "<label>Sprint<select name=\"sprint\"" + dis + '><option value="">Backlog</option>' + sps.map(function (k) { return '<option value="' + k + '"' + (k === it.sprint ? " selected" : "") + ">" + esc(data.sprints[k].name) + "</option>"; }).join("") + "</select></label>" : "") +
+      (sps.length && !isContainer(it) ? "<label>Sprint<select name=\"sprint\"" + dis + UI('><option value="">Backlog</option>') + sps.map(function (k) { return '<option value="' + k + '"' + (k === it.sprint ? " selected" : "") + ">" + esc(data.sprints[k].name) + "</option>"; }).join("") + "</select></label>" : "") +
       "<label>" + L("Depends on (finish → start)", "Depende de (fim → início)") + '<select name="deps" multiple size="4"' + dis + ">" + others.map(function (o) { return '<option value="' + o.id + '"' + ((it.deps || {})[o.id] ? " selected" : "") + ">" + esc((o.key ? o.key + " · " : "") + o.title) + "</option>"; }).join("") + "</select></label>" +
       '<label class="chk prio"><input type="checkbox" name="prio"' + (it.prio ? " checked" : "") + dis + "> ★ " + L("Key activity – include in the e-mail alerts", "Atividade principal – incluir nos alertas por e-mail") + "</label>" +
       watchBlock(it) + blockBlock(it) +
@@ -2161,7 +2162,7 @@
     }
     modal("<h2>" + L("Workflow and columns", "Fluxo e colunas") + '</h2><p class="muted small">' + L("Each status is a board column – drag cards between them like in Jira, Azure DevOps or Kanbanize. The category tells reports what counts as done; WIP limits the cards per column; the stage groups columns into upstream (discovery) and downstream (delivery).", "Cada status é uma coluna do quadro – arraste os cartões entre elas como no Jira, Azure DevOps ou Kanbanize. A categoria diz o que conta como concluído; o WIP limita os cartões por coluna; a etapa agrupa as colunas em upstream (descoberta) e downstream (entrega).") + "</p>" +
       '<label class="wf-pre">' + L("Start from a ready-made workflow", "Começar de um fluxo pronto") + '<select id="wfPre"><option value="">' + L("— keep the current workflow —", "— manter o fluxo atual —") + "</option>" + Object.keys(P).map(function (k) { return '<option value="' + k + '">' + esc(P[k].name) + "</option>"; }).join("") + "</select></label>" +
-      '<div class="wf-head"><span></span><span>' + L("Status", "Status") + "</span><span>" + L("Category", "Categoria") + "</span><span>" + L("Stage", "Etapa") + '</span><span>WIP</span><span></span><span></span></div><div id="wfRows"></div><button type="button" class="pl-btn sm" id="wfAdd">+ ' + L("Add status", "Adicionar status") + '</button><div class="pl-row-end"><button class="pl-btn" data-close>' + L("Cancel", "Cancelar") + '</button><button class="pl-btn primary" id="wfSave">' + L("Save", "Salvar") + "</button></div>", function (box, close) {
+      '<div class="wf-head"><span></span><span>' + L("Status", "Status") + "</span><span>" + L("Category", "Categoria") + "</span><span>" + L("Stage", "Etapa") + UI('</span><span>WIP</span><span></span><span></span></div><div id="wfRows"></div><button type="button" class="pl-btn sm" id="wfAdd">+ ') + L("Add status", "Adicionar status") + '</button><div class="pl-row-end"><button class="pl-btn" data-close>' + L("Cancel", "Cancelar") + '</button><button class="pl-btn primary" id="wfSave">' + L("Save", "Salvar") + "</button></div>", function (box, close) {
       const R = box.querySelector("#wfRows");
       function draw() {
         R.innerHTML = rowsH();
@@ -2395,7 +2396,7 @@
         const p = krProgress(o, k), li = linkedItems(o.id, k.id);
         return '<div class="kr-row" data-kr="' + o.id + "|" + k.id + '"><span class="ti" style="color:#0f766e">' + IC("kr", 16) + '</span><div class="kr-t"><span>' + esc(k.title) + '</span><span class="muted small">' +
           (k.auto ? (function () { const lv = krLeaves(o.id, k.id); return L("measured by linked work: ", "medido pelo trabalho ligado: ") + lv.filter(function (i) { return cat(i) === "done"; }).length + "/" + lv.length + L(" items done", " itens concluídos"); })() : (k.target == null || k.target === "" ? L("no target yet – edit to set one", "sem meta ainda – edite para definir") : esc(String(k.current == null ? (k.start || 0) : k.current)) + " / " + esc(String(k.target)) + " " + esc(k.unit || "") + L(" (from ", " (de ") + esc(String(k.start || 0)) + ")")) + "</span>" +
-          (li.length ? '<span class="kr-tree">' + li.slice(0, 8).map(function (i) { return krNode(i, 0); }).join("") + (li.length > 8 ? '<span class="muted small">+' + (li.length - 8) + "</span>" : "") + "</span>" : "") + "</div>" +
+          (li.length ? '<span class="kr-tree">' + li.slice(0, 8).map(function (i) { return krNode(i, 0); }).join("") + (li.length > 8 ? UI('<span class="muted small">+') + (li.length - 8) + "</span>" : "") + "</span>" : "") + "</div>" +
           '<div class="okr-pr sm"><span class="pbar"><i style="width:' + p + "%;background:" + pcol(p) + '"></i></span><b>' + p + "%</b></div></div>";
       }).join("") + (canEdit ? '<button class="kb-add" data-addkr="' + o.id + '">' + IC("plus", 14) + " " + L("Key result", "Resultado-chave") + "</button>" : "") + "</section>";
   }
@@ -2540,17 +2541,17 @@
     const d = Date.parse(v); return isNaN(d) ? null : n2d(d);
   }
   const COLS = {
-    title: ["summary", "title", "título", "titulo", "name", "nome", "card title"],
+    title: ["summary", "title", "título", "titulo", "name", UI("nome"), "card title"],
     type: ["issue type", "work item type", "type", "tipo", "card type"],
     status: ["status", "state", "estado", "column", "coluna", "workflow"],
-    assignee: ["assignee", "assigned to", "responsável", "responsavel", "responsável (e-mail)", "owner", "owner email"],
+    assignee: ["assignee", "assigned to", UI("responsável"), "responsavel", "responsável (e-mail)", "owner", "owner email"],
     start: ["start date", "start", "início", "inicio", "data de início", "microsoft.vsts.scheduling.startdate", "start date (wd)"],
-    end: ["due date", "due", "target date", "end date", "finish date", "end", "fim", "prazo", "deadline", "microsoft.vsts.scheduling.targetdate"],
+    end: ["due date", "due", "target date", "end date", "finish date", "end", "fim", UI("prazo"), "deadline", "microsoft.vsts.scheduling.targetdate"],
     key: ["issue key", "key", "id", "card id", "chave"],
     parent: ["parent", "parent summary", "epic link", "epic name", "parent id", "pai", "pai (id ou título)", "épico", "epico", "fase", "phase"],
     kr: ["okr", "kr", "okr / kr", "key result", "resultado-chave", "resultado chave", "okr / kr (resultado-chave)"],
     budget: ["budget", "orçado", "orcado", "orçamento", "orcamento"],
-    points: ["story points", "story point estimate", "effort", "points", "pontos", "size"],
+    points: [UI("story points"), "story point estimate", "effort", "points", "pontos", "size"],
     desc: ["description", "descrição", "descricao"]
   };
   function importDialog() {
@@ -2566,8 +2567,8 @@
           parsed = { rows: rowsA.slice(1), map: map };
           const g = function (r, f) { return map[f] === undefined ? "" : (r[map[f]] || "").trim(); }, byT = {};
           parsed.rows.forEach(function (r) { const t = mapType(g(r, "type")); byT[t] = (byT[t] || 0) + 1; });
-          box.querySelector("#csvPv").innerHTML = '<p class="small"><b>' + parsed.rows.length + " " + L("rows", "linhas") + "</b> · " + Object.keys(byT).map(function (t) { return byT[t] + " " + (TYPES[t] || TYPES.task).name; }).join(" · ") + '</p><p class="muted small">' + L("Columns found: ", "Colunas encontradas: ") + Object.keys(map).join(", ") + '</p><div class="csv-pv"><table class="rp-t"><thead><tr><th>' + L("Type", "Tipo") + "</th><th>" + L("Title", "Título") + "</th><th>" + L("Parent", "Pai") + "</th><th>Status</th>" + (map.kr !== undefined ? "<th>OKR</th>" : "") + "</tr></thead><tbody>" +
-            parsed.rows.slice(0, 8).map(function (r) { const t = mapType(g(r, "type")); return "<tr><td>" + esc((TYPES[t] || TYPES.task).name) + "</td><td>" + esc(g(r, "title")) + "</td><td>" + esc(g(r, "parent")) + "</td><td>" + esc((statuses().find(function (x) { return x.id === mapStatus(g(r, "status")); }) || {}).name || "") + "</td>" + (map.kr !== undefined ? "<td>" + esc(g(r, "kr")) + "</td>" : "") + "</tr>"; }).join("") + "</tbody></table>" + (parsed.rows.length > 8 ? '<p class="muted small">+ ' + (parsed.rows.length - 8) + " " + L("more", "mais") + "</p>" : "") + "</div>";
+          box.querySelector("#csvPv").innerHTML = '<p class="small"><b>' + parsed.rows.length + " " + L("rows", "linhas") + "</b> · " + Object.keys(byT).map(function (t) { return byT[t] + " " + (TYPES[t] || TYPES.task).name; }).join(" · ") + '</p><p class="muted small">' + L("Columns found: ", "Colunas encontradas: ") + Object.keys(map).join(", ") + '</p><div class="csv-pv"><table class="rp-t"><thead><tr><th>' + L("Type", "Tipo") + "</th><th>" + L("Title", "Título") + "</th><th>" + L("Parent", "Pai") + UI("</th><th>Status</th>") + (map.kr !== undefined ? "<th>OKR</th>" : "") + "</tr></thead><tbody>" +
+            parsed.rows.slice(0, 8).map(function (r) { const t = mapType(g(r, "type")); return "<tr><td>" + esc((TYPES[t] || TYPES.task).name) + "</td><td>" + esc(g(r, "title")) + "</td><td>" + esc(g(r, "parent")) + "</td><td>" + esc((statuses().find(function (x) { return x.id === mapStatus(g(r, "status")); }) || {}).name || "") + "</td>" + (map.kr !== undefined ? "<td>" + esc(g(r, "kr")) + "</td>" : "") + "</tr>"; }).join("") + "</tbody></table>" + (parsed.rows.length > 8 ? UI('<p class="muted small">+ ') + (parsed.rows.length - 8) + " " + L("more", "mais") + "</p>" : "") + "</div>";
           box.querySelector("#csvGo").disabled = false;
         });
       };
@@ -2580,7 +2581,7 @@
   }
   function csvTemplate() {
     const T = method().types, has = function (t) { return T.indexOf(t) >= 0; }, kr = allKrs()[0], kl = kr ? kr.label.split(" › ")[1] : "";
-    const H = ["ID", L("Type", "Tipo"), L("Title", "Título"), L("Parent (ID or title)", "Pai (ID ou título)"), "OKR / KR", "Story points", L("Start", "Início"), L("End", "Fim"), L("Assignee (e-mail)", "Responsável (e-mail)"), "Status", L("Description", "Descrição"), L("Budget", "Orçado")];
+    const H = ["ID", L("Type", "Tipo"), L("Title", "Título"), L("Parent (ID or title)", "Pai (ID ou título)"), "OKR / KR", UI("Story points"), L("Start", "Início"), L("End", "Fim"), L("Assignee (e-mail)", "Responsável (e-mail)"), UI("Status"), L("Description", "Descrição"), L("Budget", "Orçado")];
     const d = function (n) { return fmtCsvDate(n2d(d2n(today()) + n * DAY)); }, sp = spOn();
     const R = [];
     if (has("initiative")) R.push(["I-1", L("Initiative", "Iniciativa"), L("Grow digital sales", "Crescer as vendas digitais"), "", kl, "", d(0), d(90), "", L("To do", "A fazer"), "", "50000"]);
@@ -2589,7 +2590,7 @@
     const par = has("epic") ? "E-1" : has("phase") ? "F-1" : "";
     if (has("story")) R.push(["S-1", L("Story", "História"), L("As a customer I want to pay by card", "Como cliente quero pagar com cartão"), par, "", sp ? "5" : "", d(1), d(14), "", L("To do", "A fazer"), L("Acceptance criteria: …", "Critérios de aceite: …"), ""]);
     R.push(["T-1", L("Task", "Tarefa"), L("Configure the payment gateway", "Configurar o gateway de pagamento"), has("story") ? "S-1" : par, "", sp ? "2" : "", d(1), d(5), me.email, L("To do", "A fazer"), "", ""]);
-    if (has("milestone")) R.push(["M-1", L("Milestone", "Marco"), "Go-live", par, "", "", d(45), d(45), "", L("To do", "A fazer"), "", ""]);
+    if (has("milestone")) R.push(["M-1", L("Milestone", "Marco"), UI("Go-live"), par, "", "", d(45), d(45), "", L("To do", "A fazer"), "", ""]);
     const q = function (x) { x = x == null ? "" : String(x); return /[";\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + [H].concat(R).map(function (r) { return r.map(q).join(";"); }).join("\n")], { type: "text/csv" })); a.download = L("planning-template", "modelo-planejamento") + ".csv"; a.click();
   }
@@ -2649,7 +2650,7 @@
   }
   function exportCsv() {
     const q = function (v) { v = v == null ? "" : String(v); return /[",;\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    const head = ["Issue key", "Summary", "Issue Type", "Status", "Assignee", "Start date", "Due date", "Progress", "Story Points", "Parent", "Sprint", "Description", "Budget", "Actual"];
+    const head = ["Issue key", "Summary", "Issue Type", UI("Status"), "Assignee", "Start date", "Due date", "Progress", "Story Points", "Parent", "Sprint", "Description", "Budget", "Actual"];
     const lines = [head.join(",")].concat(rows().map(function (r) {
       const i = r.it, p = i.parent && data.items[i.parent], sp = i.sprint && data.sprints && data.sprints[i.sprint];
       return [i.key, i.title, (TYPES[i.type] || TYPES.task).name, statusOf(i).name, i.assignee, i.start, i.end, i.progress, i.points, p ? p.key || p.title : "", sp ? sp.name : "", i.desc, i.budget, i.actual].map(q).join(",");

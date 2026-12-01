@@ -14,6 +14,7 @@
  */
 (function () {
   "use strict";
+  const UI = function (s) { return typeof window !== "undefined" && window.CMUI ? window.CMUI.literal(s) : s; };
 
   const CFG = window.BOARD_CONFIG || {};
   let T = null, W = 1600, H = 1000;
@@ -145,10 +146,10 @@
       '<nav class="crumbs" aria-label="Breadcrumb">' + crumbs + "</nav>" +
       '<div class="spacer"></div>' +
       '<span id="saveState" class="save-state" role="status"></span>' +
-      '<button id="timerBtn" class="timer" title="Session timer">' + ico("timer") + '<span id="timerTxt">Timer</span></button>' +
+      '<button id="timerBtn" class="timer" title="Session timer">' + ico("timer") + UI('<span id="timerTxt">Timer</span></button>') +
       '<div id="people" class="people" aria-label="People on this board"></div>' +
       '<div class="lang" data-lang-switch></div>' +
-      (window.MBFeedback ? '<button id="btnFeedback" class="btn fb-top" title="Give feedback">' + ico("megaphone") + "<span>Feedback</span></button>" : "") +
+      (window.MBFeedback ? '<button id="btnFeedback" class="btn fb-top" title="Give feedback">' + ico("megaphone") + UI("<span>Feedback</span></button>") : "") +
       '<button id="btnShare" class="btn primary">' + ico("share") + "<span>Share</span></button>" +
       '<button id="btnPanel" class="icon-btn" title="Ranking & comments">' + ico("panel") + "</button>" +
       (CFG.isAdmin ? '<a class="icon-btn" href="' + ROOT + 'admin/" title="Administration">' + ico("lock") + "</a>" : "") +
@@ -187,7 +188,7 @@
       '<button class="tb" id="zIn" title="Zoom in">' + ico("plus") + '</button><button class="tb" id="zFit" title="Fit board (Shift+1)">' + ico("fit") + "</button></div>" +
       '<div id="ctx" hidden></div>' +
       '<aside id="panel" hidden><div class="panel-head"><div class="tabs" role="tablist">' +
-      '<button data-tab="ranking" role="tab">Ranking</button><button data-tab="comments" role="tab">Comments</button><button data-tab="votes" role="tab">Votes</button></div>' +
+      UI('<button data-tab="ranking" role="tab">Ranking</button><button data-tab="comments" role="tab">Comments</button><button data-tab="votes" role="tab">Votes</button></div>') +
       '<button class="icon-btn" id="panelClose" title="Close">' + ico("close") + '</button></div><div id="panelBody"></div></aside>' +
       '<div id="toast" role="status"></div>' +
       '<input type="file" id="fileImport" accept="application/json" hidden><input type="file" id="filePhoto" accept="image/*" hidden><input type="file" id="fileImage" accept="image/*" multiple hidden>' +
@@ -342,7 +343,7 @@
       else if (!key) renderAll();
     } else if (col === "fields") { if (key) renderField(key); else renderAll(); }
     else if (col === "photos") { if (key) renderPhoto(key); else renderAll(); }
-    else if (col === "meta") { renderTimer(); applyBg(); }
+    else if (col === UI("meta")) { renderTimer(); applyBg(); }
   }
 
   /* ================= objects ================= */
@@ -414,9 +415,9 @@
     const ang = Math.atan2(by - ay, bx - ax), hl = 14, hw = 7;
     const head = o.head !== false && Math.hypot(bx - ax, by - ay) > hl;
     const ex = head ? bx - Math.cos(ang) * hl * 0.8 : bx, ey = head ? by - Math.sin(ang) * hl * 0.8 : by;
-    svg.querySelector(".hit").setAttribute("d", "M" + ax + " " + ay + " L" + bx + " " + by);
+    svg.querySelector(".hit").setAttribute(UI("d"), "M" + ax + " " + ay + " L" + bx + " " + by);
     const ln = svg.querySelector(".ln");
-    ln.setAttribute("d", "M" + ax + " " + ay + " L" + ex + " " + ey);
+    ln.setAttribute(UI("d"), "M" + ax + " " + ay + " L" + ex + " " + ey);
     ln.setAttribute("stroke", o.color || "#1c2033");
     ln.setAttribute("stroke-width", o.sw || 2.5);
     if (o.dash) ln.setAttribute("stroke-dasharray", "8 6"); else ln.removeAttribute("stroke-dasharray");
@@ -444,9 +445,9 @@
     const B = P[P.length - 1], A = P[P.length - 2], ang = Math.atan2(B.y - A.y, B.x - A.x), hl = 13, hw = 6.5;
     const head = o.head !== false && Math.hypot(B.x - A.x, B.y - A.y) > hl;
     const Q = P.slice(); if (head) Q[Q.length - 1] = { x: B.x - Math.cos(ang) * hl * 0.8, y: B.y - Math.sin(ang) * hl * 0.8 };
-    svg.querySelector(".hit").setAttribute("d", roundedPath(P, 10));
+    svg.querySelector(".hit").setAttribute(UI("d"), roundedPath(P, 10));
     const ln = svg.querySelector(".ln");
-    ln.setAttribute("d", roundedPath(Q, 10));
+    ln.setAttribute(UI("d"), roundedPath(Q, 10));
     ln.setAttribute("stroke", o.color || "#3B4A6B");
     ln.setAttribute("stroke-width", o.sw || 2);
     ln.setAttribute("stroke-linejoin", "round");
@@ -491,7 +492,7 @@
       el.className = "obj " + ({ sticky: "sticky", text: "textobj", image: "imgobj", frame: "frameobj", shape: "shapeobj", arrow: "arrowobj", icon: "iconobj", plan: "planobj" }[type] || "sticky");
       const rz = '<span class="rz" title="Resize"></span>';
       if (type === "image") el.innerHTML = '<img alt="" draggable="false"><div class="badges"></div>' + rz;
-      else if (type === "frame") el.innerHTML = '<div class="ftitle"><div class="txt" spellcheck="false" data-ph="' + esc(t("Frame")) + '"></div></div>' + rz;
+      else if (type === "frame") el.innerHTML = '<div class="ftitle"><div class="txt" spellcheck="false" data-ph="' + esc(t(UI("Frame"))) + '"></div></div>' + rz;
       else if (type === "shape") el.innerHTML = '<svg class="shp" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="txt" spellcheck="true" data-ph=""></div><div class="badges"></div>' + rz;
       else if (type === "arrow") el.innerHTML = '<svg class="arw"><path class="hit"/><path class="ln" fill="none" stroke-linecap="round"/><polygon class="hd"/></svg><span class="ah" data-end="1"></span><span class="ah" data-end="2"></span>';
       else if (type === "icon") el.innerHTML = '<div class="ic-in"></div>' + rz;
@@ -589,7 +590,7 @@
     const base = { id: uid(), type: type, x: Math.round(x), y: Math.round(y), z: maxZ() + 1, by: me.id, byName: me.name, t: Date.now() };
     if (type === "sticky") Object.assign(base, { w: 120, h: 120, color: placeColor || PALETTE[0], text: "" });
     if (type === "text") Object.assign(base, { w: 260, fs: 24, color: "#1c2033", text: "" });
-    if (type === "frame") Object.assign(base, { w: 800, h: 560, color: "#ffffff", title: t("Frame"), z: minZ() - 1 });
+    if (type === "frame") Object.assign(base, { w: 800, h: 560, color: "#ffffff", title: t(UI("Frame")), z: minZ() - 1 });
     if (type === "shape") Object.assign(base, { w: 180, h: 100, shape: placeShape, color: "#ffffff", text: "" });
     if (type === "icon") Object.assign(base, { w: 80, h: 80 });
     if (type === "arrow") Object.assign(base, { head: true, color: "#3B4A6B", route: "elbow" });
@@ -1084,7 +1085,7 @@
   function imageLinkModal() {
     if (!canEdit()) return toast("View only – you can read this board but not edit it");
     modal('<h2>Image or GIF from a link</h2><p class="muted">Paste the address of an image or GIF (for example from Giphy: right-click the GIF → Copy image address).</p>' +
-      '<form id="linkForm"><label>Link<input id="imgUrl" type="url" required placeholder="https://…/image.gif"></label><div class="link-pv" id="linkPv"></div>' +
+      UI('<form id="linkForm"><label>Link<input id="imgUrl" type="url" required placeholder="https://…/image.gif"></label><div class="link-pv" id="linkPv"></div>') +
       '<div class="modal-actions"><button type="button" class="btn ghost" id="lkCancel">Cancel</button><button class="btn primary">Add to board</button></div></form>', function (root) {
       const inp = root.querySelector("#imgUrl"), pv = root.querySelector("#linkPv");
       inp.oninput = function () { const v = inp.value.trim(); pv.innerHTML = /^https?:\/\//.test(v) ? '<img alt="" src="' + esc(v) + '">' : ""; };
@@ -1108,7 +1109,7 @@
     if (!canEdit()) return toast("View only – you can read this board but not edit it");
     const icons = Object.keys(ICONS);
     const emoji = window.MB_EMOJI || [];
-    modal('<h2>Icons & emoji</h2><div class="tabs ic-tabs"><button class="on" data-pick="icons">Icons</button><button data-pick="emoji">Emoji</button></div>' +
+    modal(UI('<h2>Icons & emoji</h2><div class="tabs ic-tabs"><button class="on" data-pick="icons">Icons</button><button data-pick="emoji">Emoji</button></div>') +
       '<div class="pick-wrap"><div class="pick-grid" id="pickIcons">' + icons.map(function (n) { return '<button data-icon="' + n + '" title="' + n + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[n] + "</svg></button>"; }).join("") + "</div>" +
       '<div class="pick-grid emo" id="pickEmoji" hidden>' + emoji.map(function (e) { return '<button data-emoji="' + e + '">' + e + "</button>"; }).join("") + "</div></div>" +
       '<div class="modal-actions"><button class="btn ghost" id="icClose">Close</button></div>', function (root) {
@@ -1689,10 +1690,10 @@
   function showHelp() {
     lsSet("cmcollab:onboarded3", "1");
     modal('<h2>How to use this board</h2><ul class="help">' +
-      "<li><b>Templates:</b> the grid button on the left inserts Kanban, Retrospective, PI Planning, process flows, mind maps and more.</li>" +
-      "<li><b>Post-it:</b> double-click an empty spot, or pick the post-it tool (N) and click on the board.</li>" +
+      UI("<li><b>Templates:</b> the grid button on the left inserts Kanban, Retrospective, PI Planning, process flows, mind maps and more.</li>") +
+      UI("<li><b>Post-it:</b> double-click an empty spot, or pick the post-it tool (N) and click on the board.</li>") +
       "<li><b>Write:</b> click a post-it to select it and just start typing – or click it again.</li>" +
-      "<li><b>Frames:</b> the frame tool (F) draws white areas to organise post-its. Moving a frame moves what is inside.</li>" +
+      UI("<li><b>Frames:</b> the frame tool (F) draws white areas to organise post-its. Moving a frame moves what is inside.</li>") +
       "<li><b>Shapes & connectors:</b> shape tool (R) and connector (L): drag from one item to another to link them.</li>" +
       "<li><b>Icons, emoji, images & GIFs:</b> use the toolbar, paste (Ctrl+V) or drag files from your computer.</li>" +
       "<li><b>Select several:</b> drag a box on the empty board, or Shift+click. Alt+drag duplicates.</li>" +
@@ -1774,7 +1775,7 @@
   function renderTimer() {
     const tm = S.meta.timer;
     clearInterval(renderTimer._i);
-    if (!tm || !tm.end) { els.timerTxt.textContent = t("Timer"); els.timerBtn.classList.remove("on", "done"); return; }
+    if (!tm || !tm.end) { els.timerTxt.textContent = t(UI("Timer")); els.timerBtn.classList.remove("on", "done"); return; }
     function tick() {
       const left = Math.max(0, tm.end - Date.now());
       const m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
@@ -1805,7 +1806,7 @@
     const all = [{ id: me.id, name: (me.name || "You") + " (you)", ini: initials(me.name || "You"), color: me.color }].concat(list);
     els.people.innerHTML = all.slice(0, 6).map(function (p) {
       return '<span class="av no-i18n" style="background:' + p.color + '" title="' + esc(p.name) + '">' + esc(p.ini || initials(p.name)) + "</span>";
-    }).join("") + (all.length > 6 ? '<span class="av more">+' + (all.length - 6) + "</span>" : "");
+    }).join("") + (all.length > 6 ? UI('<span class="av more">+') + (all.length - 6) + "</span>" : "");
     const seen = {};
     list.forEach(function (p) {
       if (p.x == null) return;
@@ -2361,7 +2362,7 @@
       if (e.key === " " && !spaceDown) { spaceDown = true; els.viewport.classList.add("space"); e.preventDefault(); return; }
       if (mod && k === "z") { e.preventDefault(); return e.shiftKey ? redo() : undo(); }
       if (mod && k === "y") { e.preventDefault(); return redo(); }
-      if (mod && k === "d") { e.preventDefault(); return duplicate(); }
+      if (mod && k === UI("d")) { e.preventDefault(); return duplicate(); }
       if (mod && k === "a") { e.preventDefault(); return setSel(Object.keys(S.stickies)); }
       if (mod) return;
       if (e.shiftKey && e.code === "Digit1") { e.preventDefault(); return fit(); }
@@ -2385,7 +2386,7 @@
       if (k === "l") return setTool("arrow");
       if (k === "f") return setTool("frame");
       if (k === "i") return $("#fileImage").click();
-      if (e.key === "+" || e.key === "=") return zoomCenter(1.2);
+      if (e.key === UI("+") || e.key === "=") return zoomCenter(1.2);
       if (e.key === "-") return zoomCenter(1 / 1.2);
     });
     document.addEventListener("keyup", function (e) { if (e.key === " ") { spaceDown = false; els.viewport.classList.remove("space"); } });

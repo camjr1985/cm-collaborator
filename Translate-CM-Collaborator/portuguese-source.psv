@@ -1,0 +1,1171 @@
+# PT-BR source|English|Spanish|PT-PT override (optional; complete phrases take precedence over the legacy vocabulary adapter)
+Lista|List|Lista|Lista
+Incluir exemplos: um artigo de conhecimento e itens de configuração (CMDB)|Include examples: a knowledge article and configuration items (CMDB)|Incluir ejemplos: un artículo y elementos de configuración (CMDB)|Incluir exemplos: um artigo e itens de configuração (CMDB)
+Abrir problema|Open problem|Abrir problema|Abrir problema
+Exige aprovação antes do cumprimento|Approval required before fulfilment|Requiere aprobación antes del cumplimiento|Requer aprovação antes da execução
+Resolver o incidente sozinho quando normalizar|Resolve incident automatically on recovery|Resolver automáticamente al recuperarse|Resolver automaticamente quando normalizar
+Pausar este monitor|Pause this monitor|Pausar este monitor|Colocar este monitor em pausa
+Copiar|Copy|Copiar|Copiar
+remover|remove|quitar|remover
+Nota interna|Internal note|Nota interna|Nota interna
+Incidente grave (major incident)|Major incident|Incidente grave|Incidente grave
+desligar|disable|desactivar|desativar
+Envolve desenvolvimento (Obter/construir · Construir)|Involves development (Obtain/build · Build)|Implica desarrollo (Obtener/construir · Construir)|Envolve desenvolvimento (Obter/construir · Construir)
+Envolve compra ou fornecedor (ITIL 5 · Adquirir)|Involves procurement or a supplier (ITIL 5 · Acquire)|Implica compra o proveedor (ITIL 5 · Adquirir)|Envolve compra ou fornecedor (ITIL 5 · Adquirir)
+Mostrar como marco no roadmap dos planejamentos conectados (quando aprovada)|Show as a milestone in connected roadmaps (when approved)|Mostrar como hito en los roadmaps conectados (cuando se apruebe)|Mostrar como marco nos roadmaps dos planeamentos ligados (quando aprovada)
+Envolve dados pessoais com risco ou dano relevante aos titulares (LGPD)|Involves personal data with significant risk or harm to data subjects (LGPD)|Implica datos personales con riesgo o daño relevante a los titulares (LGPD)|Envolve dados pessoais com risco ou dano relevante para os titulares (LGPD)
+Agente de pequeno porte (prazo em dobro)|Small entity (double deadline)|Entidad pequeña (plazo doble)|Agente de pequena dimensão (prazo em dobro)
+Responder ao remetente com o número do chamado|Reply to sender with ticket number|Responder al remitente con el número de solicitud|Responder ao remetente com o número do pedido
+Receber e-mails nesta central|Receive emails in this centre|Recibir correos en esta central|Receber e-mails nesta central
+IA ligada (sugestões de categoria, prioridade, resposta e resumo de incidente grave)|AI enabled (category, priority, reply and major incident summary suggestions)|IA activada (sugerencias de categoría, prioridad, respuesta y resumen de incidentes graves)|IA ativa (sugestões de categoria, prioridade, resposta e resumo de incidente grave)
+E-mails automáticos pela conta Digital Agile (chamado aberto, atribuído, comentário, resolvido, SLA, aprovação)|Automatic emails from Digital Agile (opened, assigned, comment, resolved, SLA, approval)|Correos automáticos de Digital Agile (apertura, asignación, comentario, resolución, SLA, aprobación)|E-mails automáticos da conta Digital Agile (abertura, atribuição, comentário, resolução, SLA, aprovação)
+Fechar resolvidos após (dias)|Close resolved tickets after (days)|Cerrar resueltos después de (días)|Fechar resolvidos após (dias)
+Tendência: nº de incidentes|Trend: number of incidents|Tendencia: número de incidentes|Tendência: número de incidentes
+em quantos dias|over how many days|en cuántos días|em quantos dias
+Nome da central|Service centre name|Nombre de la central|Nome da central
+Nome da área|Area name|Nombre del área|Nome da área
+OLA de resolução do grupo (horas)|Group resolution OLA (hours)|OLA de resolución del grupo (horas)|OLA de resolução do grupo (horas)
+sem OLA|no OLA|sin OLA|sem OLA
+Políticas por área ou serviço (prevalecem sobre a tabela; serviço > área > padrão)|Policies by area or service (override the table; service > area > default)|Políticas por área o servicio (prevalecen sobre la tabla; servicio > área > predeterminado)|Políticas por área ou serviço (prevalecem sobre a tabela; serviço > área > predefinição)
+Início|Start|Inicio|Início
+Fim|End|Fin|Fim
+minutos|minutes|minutos|minutos
+triagem|triage|triaje|triagem
+resposta|response|respuesta|resposta
+Prazo|Deadline|Plazo|Prazo
+Papel|Role|Rol|Função
+Origem|Source|Origen|Origem
+Pessoa|Person|Persona|Pessoa
+Incidente (relatar problema)|Incident (report a problem)|Incidente (informar de un problema)|Incidente (comunicar problema)
+Guia do agente de Monitoramento · CM Collaborator|Monitoring agent guide · CM Collaborator|Guía del agente de monitorización · CM Collaborator|Guia do agente de monitorização · CM Collaborator
+ITSM · Monitoramento|ITSM · Monitoring|ITSM · Monitorización|ITSM · Monitorização
+Guia de instalação do agente e das integrações|Agent and integration installation guide|Guía de instalación del agente y las integraciones|Guia de instalação do agente e das integrações
+Servidores e bancos de dados on-premise, na AWS e na Azure ligados ao CMDB: se algo cair ou passar do limite, a central abre o incidente sozinha, liga o SLA e avisa a equipe.|On-premises, AWS and Azure servers and databases linked to the CMDB: an outage or exceeded threshold opens an incident, starts the SLA and alerts the team.|Servidores y bases de datos locales, AWS y Azure vinculados a la CMDB: una caída o un umbral superado abre un incidente, inicia el SLA y avisa al equipo.|Servidores e bases de dados locais, AWS e Azure ligados à CMDB: uma falha ou limite ultrapassado abre um incidente, inicia o SLA e avisa a equipa.
+Antes de começar|Before you start|Antes de empezar|Antes de começar
+No ITSM, cadastre o servidor ou banco no|In ITSM, register the server or database in the|En ITSM, registra el servidor o base de datos en la|No ITSM, registe o servidor ou base de dados na
+e escolha a|and choose its|y elige la|e escolha a
+criticidade|criticality|criticidad|criticidade
+(ela define a prioridade do incidente automático: Crítica = P1, Alta = P2, Média = P3, Baixa = P4).|(sets automatic incident priority: Critical = P1, High = P2, Medium = P3, Low = P4).|(define la prioridad automática: Crítica = P1, Alta = P2, Media = P3, Baja = P4).|(define a prioridade automática: Crítica = P1, Alta = P2, Média = P3, Baixa = P4).
+Abra a aba|Open the tab|Abre la pestaña|Abra o separador
+, escolha o item do CMDB e o tipo. Ao salvar, a central mostra o comando de instalação com um token único.|, choose the CMDB item and type. Saving displays the installation command with a unique token.|, elige el elemento de la CMDB y el tipo. Al guardar se muestra el comando de instalación con un token único.|, escolha o item da CMDB e o tipo. Ao guardar, é apresentado o comando de instalação com um token único.
+Copie o comando na hora:|Copy the command immediately:|Copia el comando en ese momento:|Copie o comando de imediato:
+por segurança, o token aparece uma vez só. Se perder, abra o monitor e use|for security, the token is shown only once. If lost, open the monitor and use|por seguridad, el token solo se muestra una vez. Si lo pierdes, abre el monitor y usa|por segurança, o token só é apresentado uma vez. Se o perder, abra o monitor e use
+O agente só faz conexões de|The agent only makes|El agente solo establece conexiones de|O agente apenas estabelece ligações de
+saída por HTTPS|outbound HTTPS connections|salida por HTTPS|saída por HTTPS
+(porta 443) para|(port 443) to|(puerto 443) a|(porta 443) para
+. Não é preciso abrir portas nem liberar acesso de fora. Nenhuma senha de banco ou credencial de nuvem é enviada à plataforma.|. No inbound ports or external access are required. No database passwords or cloud credentials are sent to the platform.|. No se requieren puertos de entrada ni acceso externo. No se envían contraseñas de bases de datos ni credenciales de nube a la plataforma.|. Não são necessárias portas de entrada nem acesso externo. Não são enviadas palavras-passe de bases de dados ou credenciais de nuvem à plataforma.
+Requisitos:|Requirements:|Requisitos:|Requisitos:
+e acesso de root. Funciona em servidores físicos, VMs e instâncias EC2.|and root access. Works on physical servers, VMs and EC2 instances.|y acceso root. Funciona en servidores físicos, VM e instancias EC2.|e acesso root. Funciona em servidores físicos, VMs e instâncias EC2.
+Opções (no fim do comando):|Options (at the end of the command):|Opciones (al final del comando):|Opções (no fim do comando):
+– testa se o banco ou serviço responde na porta (PostgreSQL, MySQL, SQL Server etc.).|– checks whether the database or service responds on the port (PostgreSQL, MySQL, SQL Server, etc.).|– comprueba si la base de datos o servicio responde en el puerto (PostgreSQL, MySQL, SQL Server, etc.).|— verifica se a base de dados ou serviço responde na porta (PostgreSQL, MySQL, SQL Server, etc.).
+– confere se o serviço do systemd está ativo.|– checks whether the systemd service is active.|– comprueba si el servicio systemd está activo.|— verifica se o serviço systemd está ativo.
+– envio a cada 10 min (mínimo 5).|– send every 10 min (minimum 5).|– envío cada 10 min (mínimo 5).|— envio a cada 10 min (mínimo 5).
+O que é instalado|What is installed|Qué se instala|O que é instalado
+(o agente) e|(the agent) and|(el agente) y|(o agente) e
+(token, só root lê).|(token, readable only by root).|(token, solo root puede leerlo).|(token, apenas root pode ler).
+Agendamento:|Schedule:|Programación:|Agendamento:
+do systemd (ou|in systemd (or|de systemd (o|do systemd (ou
+Testar e remover|Test and remove|Probar y eliminar|Testar e remover
+Windows Server (2016 ou mais novo)|Windows Server (2016 or later)|Windows Server (2016 o posterior)|Windows Server (2016 ou posterior)
+Abra o|Open|Abre|Abra o
+PowerShell como Administrador|PowerShell as Administrator|PowerShell como administrador|PowerShell como Administrador
+e cole o comando da aba Monitoramento:|and paste the command from the Monitoring tab:|y pega el comando de la pestaña Monitorización:|e cole o comando do separador Monitorização:
+Opções:|Options:|Opciones:|Opções:
+Instala em|Installs in|Se instala en|Instala em
+(acesso só de SYSTEM e Administradores) e cria a tarefa agendada|(accessible only to SYSTEM and Administrators) and creates the scheduled task|(accesible solo para SYSTEM y administradores) y crea la tarea programada|(acesso apenas a SYSTEM e Administradores) e cria a tarefa agendada
+, que roda como SYSTEM.|, which runs as SYSTEM.|, que se ejecuta como SYSTEM.|, que é executada como SYSTEM.
+AWS – alarmes do CloudWatch (RDS, EC2, ELB…)|AWS – CloudWatch alarms (RDS, EC2, ELB…)|AWS – alarmas de CloudWatch (RDS, EC2, ELB…)|AWS — alarmes do CloudWatch (RDS, EC2, ELB…)
+No ITSM, crie um monitor do tipo|In ITSM, create a monitor of type|En ITSM, crea un monitor de tipo|No ITSM, crie um monitor do tipo
+e copie o|and copy the|y copia el|e copie o
+No console da AWS →|In the AWS console →|En la consola AWS →|Na consola AWS →
+Tópicos|Topics|Temas|Tópicos
+→ crie um tópico (ex.:|→ create a topic (e.g.|→ crea un tema (p. ej.,|→ crie um tópico (p. ex.,
+No tópico →|In the topic →|En el tema →|No tópico →
+Criar assinatura|Create subscription|Crear suscripción|Criar subscrição
+→ protocolo|→ protocol|→ protocolo|→ protocolo
+→ cole o endpoint. A central confirma a assinatura sozinha (aparece "Assinatura do SNS confirmada" nos eventos).|→ paste the endpoint. The centre confirms the subscription automatically (“SNS subscription confirmed” appears in events).|→ pega el endpoint. La central confirma automáticamente la suscripción (aparece «Suscripción SNS confirmada» en los eventos).|→ cole o endpoint. A central confirma a subscrição automaticamente («Subscrição SNS confirmada» aparece nos eventos).
+No|In|En|No
+Alarmes|Alarms|Alarmas|Alarmes
+, em cada alarme (ex.: CPU do RDS > 80%, StatusCheckFailed da EC2), escolha o tópico como ação para os estados|, for each alarm (e.g. RDS CPU > 80%, EC2 StatusCheckFailed), choose the topic as the action for states|, en cada alarma (p. ej., CPU RDS > 80%, EC2 StatusCheckFailed), elige el tema como acción para los estados|, em cada alarme (p. ex., CPU RDS > 80%, EC2 StatusCheckFailed), escolha o tópico como ação para os estados
+Em alarme|In alarm|En alarma|Em alarme
+e|and|y|e
+Estado ALARM abre ou atualiza o incidente; OK normaliza e, se configurado, resolve.|ALARM opens or updates the incident; OK normalises it and, if configured, resolves it.|ALARM abre o actualiza el incidente; OK lo normaliza y, si está configurado, lo resuelve.|ALARM abre ou atualiza o incidente; OK normaliza e, se configurado, resolve.
+e copie a|and copy the|y copia la|e copie a
+URI do webhook|Webhook URI|URI del webhook|URI do webhook
+No portal da Azure →|In the Azure portal →|En el portal Azure →|No portal Azure →
+Alertas|Alerts|Alertas|Alertas
+Grupos de ações|Action groups|Grupos de acciones|Grupos de ações
+Em|In|En|Em
+Ações|Actions|Acciones|Ações
+, escolha|, choose|, elige|, escolha
+, cole a URI e marque|, paste the URI and enable|, pega la URI y activa|, cole o URI e ative
+Habilitar o esquema de alerta comum|Enable common alert schema|Habilitar el esquema de alertas común|Ativar esquema de alertas comum
+Ligue o grupo de ações às regras de alerta (ex.: CPU da VM > 85%, DTU do Azure SQL > 90%).|Connect the action group to alert rules (e.g. VM CPU > 85%, Azure SQL DTU > 90%).|Conecta el grupo de acciones a las reglas (p. ej., CPU VM > 85%, DTU Azure SQL > 90%).|Ligue o grupo de ações às regras de alerta (p. ex., CPU VM > 85%, DTU Azure SQL > 90%).
+Severidade Sev0/Sev1 = fora do ar; Sev2 a Sev4 = degradado. "Resolved" normaliza.|Severity Sev0/Sev1 = down; Sev2 to Sev4 = degraded. “Resolved” normalises.|Gravedad Sev0/Sev1 = fuera de servicio; Sev2 a Sev4 = degradado. «Resolved» normaliza.|Gravidade Sev0/Sev1 = indisponível; Sev2 a Sev4 = degradado. «Resolved» normaliza.
+Sites e APIs (sem instalar nada)|Websites and APIs (no installation)|Sitios y API (sin instalación)|Sites e APIs (sem instalação)
+Monitor do tipo|Monitor of type|Monitor de tipo|Monitor do tipo
+: a plataforma testa a URL a cada 10 min ou mais. Erro 5xx ou sem resposta = fora do ar; 4xx, lentidão acima do limite ou certificado SSL inválido = degradado.|: the platform checks the URL every 10 min or more. 5xx or no response = down; 4xx, excessive latency or an invalid SSL certificate = degraded.|: la plataforma comprueba la URL cada 10 min o más. 5xx o sin respuesta = fuera de servicio; 4xx, latencia excesiva o certificado SSL no válido = degradado.|: a plataforma testa o URL a cada 10 min ou mais. 5xx ou sem resposta = indisponível; 4xx, latência excessiva ou certificado SSL inválido = degradado.
+Como o incidente é aberto|How the incident is opened|Cómo se abre el incidente|Como é aberto o incidente
+Situação|Situation|Situación|Situação
+O que a central faz|What the centre does|Qué hace la central|O que faz a central
+Sem batimento por 3 intervalos|No heartbeat for 3 intervals|Sin señal durante 3 intervalos|Sem sinal durante 3 intervalos
+"Sem sinal"; abre o incidente na verificação seguinte.|“No signal”; opens the incident on the next check.|«Sin señal»; abre el incidente en la siguiente comprobación.|«Sem sinal»; abre o incidente na verificação seguinte.
+Fora do ar (HTTP, alarme AWS, Sev0/1 Azure)|Down (HTTP, AWS alarm, Azure Sev0/1)|Fuera de servicio (HTTP, alarma AWS, Azure Sev0/1)|Indisponível (HTTP, alarme AWS, Azure Sev0/1)
+Abre o incidente no 2º sinal ruim seguido, para não disparar por um "pisca-pisca".|Opens the incident after 2 consecutive bad signals to avoid triggering on brief fluctuations.|Abre el incidente tras 2 señales incorrectas consecutivas para evitar fluctuaciones breves.|Abre o incidente após 2 sinais de falha consecutivos para evitar flutuações breves.
+Limite de CPU, memória, disco ou check local|CPU, memory, disk or local check threshold|Umbral de CPU, memoria, disco o comprobación local|Limite de CPU, memória, disco ou verificação local
+"Degradado"; abre o incidente no 3º sinal ruim seguido.|“Degraded”; opens the incident after 3 consecutive bad signals.|«Degradado»; abre el incidente tras 3 señales incorrectas consecutivas.|«Degradado»; abre o incidente após 3 sinais de falha consecutivos.
+Problema continua|Problem persists|El problema continúa|O problema mantém-se
+Mantém um incidente por monitor e registra as mudanças como comentários.|Keeps one incident per monitor and records changes as comments.|Mantiene un incidente por monitor y registra los cambios como comentarios.|Mantém um incidente por monitor e regista as alterações como comentários.
+Voltou ao normal|Back to normal|Vuelve a la normalidad|Regressou ao normal
+Comenta e, se o monitor estiver configurado assim, resolve o incidente sozinho.|Adds a comment and, if configured, resolves the incident automatically.|Añade un comentario y, si está configurado, resuelve el incidente automáticamente.|Adiciona um comentário e, se configurado, resolve o incidente automaticamente.
+Mudança aprovada ou agendada, com janela em andamento e o mesmo IC|Approved or scheduled change with an active window and the same CI|Cambio aprobado o programado con ventana activa y el mismo EC|Alteração aprovada ou agendada, com janela ativa e o mesmo IC
+Não abre incidente (janela de manutenção).|Does not open an incident (maintenance window).|No abre incidente (ventana de mantenimiento).|Não abre incidente (janela de manutenção).
+O incidente sai com a prioridade da criticidade do IC, o SLA da central e e-mail para o grupo escolhido no monitor (dentro do limite diário de e-mails da central).|The incident uses the CI's criticality priority and centre SLA, and emails the monitor's selected group (within the centre's daily email limit).|El incidente utiliza la prioridad del EC y el SLA de la central y avisa por correo al grupo elegido (dentro del límite diario de la central).|O incidente usa a prioridade da criticidade do IC e o SLA da central e avisa por e-mail o grupo escolhido (dentro do limite diário da central).
+Limites do piloto|Pilot limits|Límites del piloto|Limites do piloto
+Até|Up to|Hasta|Até
+10 monitores por central|10 monitors per centre|10 monitores por central|10 monitores por central
+(até 5 de HTTP).|(up to 5 HTTP).|(hasta 5 HTTP).|(até 5 HTTP).
+Agente a cada|Agent every|Agente cada|Agente a cada
+ou mais; HTTP a cada|or more; HTTP every|o más; HTTP cada|ou mais; HTTP a cada
+ou mais; no máximo 1 batimento por minuto por monitor.|or more; at most 1 heartbeat per minute per monitor.|o más; como máximo 1 señal por minuto y monitor.|ou mais; no máximo 1 sinal por minuto e por monitor.
+Eventos guardados por 7 dias (últimos 200 por central).|Events kept for 7 days (last 200 per centre).|Eventos conservados 7 días (últimos 200 por central).|Eventos guardados durante 7 dias (últimos 200 por central).
+© 2026 Digital Agile Technology · CM Collaborator. Uso exclusivo de clientes do CM Collaborator.|© 2026 Digital Agile Technology · CM Collaborator. For CM Collaborator customers only.|© 2026 Digital Agile Technology · CM Collaborator. Uso exclusivo de clientes de CM Collaborator.|© 2026 Digital Agile Technology · CM Collaborator. Uso exclusivo de clientes do CM Collaborator.
+Ativar avisos · CM Collaborator|Enable notifications · CM Collaborator|Activar avisos · CM Collaborator|Ativar avisos · CM Collaborator
+Ativar avisos de novas inscrições|Enable new sign-up notifications|Activar avisos de nuevas inscripciones|Ativar avisos de novas inscrições
+Faça isto uma única vez:|Do this once:|Hazlo una sola vez:|Faça isto uma única vez:
+Clique no botão abaixo.|Click the button below.|Pulsa el botón de abajo.|Clique no botão abaixo.
+Abra o e-mail da|Open the email from|Abre el correo de|Abra o e-mail da
+que vai chegar e clique em|that arrives and click|que recibirás y pulsa|que irá receber e clique em
+Pronto: a partir daí recebe um e-mail a cada nova inscrição no beta.|Done: you will receive an email for every new beta sign-up.|Listo: recibirás un correo por cada nueva inscripción en la beta.|A partir desse momento, recebe um e-mail por cada nova inscrição na versão beta.
+Ativar avisos por e-mail|Enable email notifications|Activar avisos por correo|Ativar avisos por e-mail
+, lançado pela PeopleCert em 2026. As 34 práticas e os princípios orientadores continuam os mesmos; o ITIL 5 troca a cadeia de valor de serviço (6 atividades) pelo ciclo de vida de produtos e serviços (8 atividades), amplia o escopo para produtos digitais e dá peso à experiência e à governança de IA. Cada registro mostra em que etapa está nos dois modelos.|, released by PeopleCert in 2026. The 34 practices and guiding principles remain; ITIL 5 replaces the service value chain (6 activities) with the product and service lifecycle (8 activities), expands the scope to digital products and emphasises experience and AI governance. Each record shows its stage in both models.|, publicado por PeopleCert en 2026. Se mantienen las 34 prácticas y los principios orientadores; ITIL 5 sustituye la cadena de valor del servicio (6 actividades) por el ciclo de vida de productos y servicios (8 actividades), amplía el alcance a productos digitales y destaca la experiencia y la gobernanza de IA. Cada registro muestra su etapa en ambos modelos.|, lançado pela PeopleCert em 2026. Mantêm-se as 34 práticas e os princípios orientadores; o ITIL 5 substitui a cadeia de valor do serviço (6 atividades) pelo ciclo de vida de produtos e serviços (8 atividades), alarga o âmbito aos produtos digitais e dá relevo à experiência e à governação da IA. Cada registo mostra a sua etapa nos dois modelos.
+agora|now|ahora|agora
+1ª resposta|First response|Primera respuesta|Primeira resposta
+O ITSM precisa do ambiente online.|ITSM requires an online connection.|ITSM necesita conexión a internet.|O ITSM requer ligação à Internet.
+Conectada|Connected|Conectada|Ligada
+· conectada|· connected|· conectada|· ligada
+Solicitar acesso|Request access|Solicitar acceso|Pedir acesso
+Modelo:|Template:|Plantilla:|Modelo:
+ITIL 4 e ITIL 5 (recomendado)|ITIL 4 and ITIL 5 (recommended)|ITIL 4 e ITIL 5 (recomendado)|ITIL 4 e ITIL 5 (recomendado)
+ofertas ·|offerings ·|ofertas ·|ofertas ·
+grupos|groups|grupos|grupos
+Servidor de e-mail|Email server|Servidor de correo|Servidor de e-mail
+Firewall de borda|Edge firewall|Cortafuegos perimetral|Firewall de perímetro
+Ver minhas centrais|View my service centres|Ver mis centrales|Ver as minhas centrais
+sistema|system|sistema|sistema
+Portal|Portal|Portal|Portal
+Artigo de conhecimento|Knowledge article|Artículo de conocimiento|Artigo de conhecimento
+Gerenciamento do conhecimento|Knowledge management|Gestión del conocimiento|Gestão do conhecimento
+Como podemos ajudar?|How can we help?|¿Cómo podemos ayudarte?|Como podemos ajudar?
+produto digital|digital product|producto digital|produto digital
+Talvez isto resolva:|This might help:|Esto podría ayudarte:|Talvez isto ajude:
+O que aconteceu?|What happened?|¿Qué ha ocurrido?|O que aconteceu?
+Resumo do pedido|Request summary|Resumen de la solicitud|Resumo do pedido
+Quanto isso afeta o trabalho?|How does this affect your work?|¿Cómo afecta al trabajo?|Como afeta o trabalho?
+Muitas pessoas ou clientes|Many people or customers|Muchas personas o clientes|Muitas pessoas ou clientes
+Posso esperar|I can wait|Puedo esperar|Posso esperar
+Atrapalha, mas consigo trabalhar|Disruptive, but I can work|Dificulta el trabajo, pero puedo continuar|Dificulta o trabalho, mas consigo continuar
+Estou parado(a)|I cannot work|No puedo trabajar|Não consigo trabalhar
+Abrir chamado|Open ticket|Abrir solicitud|Abrir pedido
+Artigos que podem resolver:|Articles that may help:|Artículos que pueden ayudar:|Artigos que podem ajudar:
+Chamado registrado:|Ticket registered:|Solicitud registrada:|Pedido registado:
+Incidente grave|Major incident|Incidente grave|Incidente grave
+Prior.|Priority|Prior.|Prior.
+Meus grupos|My groups|Mis grupos|Os meus grupos
+incidente grave em andamento|major incident in progress|incidente grave en curso|incidente grave em curso
+incidentes graves em andamento|major incidents in progress|incidentes graves en curso|incidentes graves em curso
+Nada nesta fila.|Nothing in this queue.|No hay nada en esta cola.|Nada nesta fila.
+Encerrados|Closed|Cerrados|Fechados
+Nenhum registro aqui.|No records here.|No hay registros aquí.|Não há registos aqui.
+Categoria:|Category:|Categoría:|Categoria:
+IC:|CI:|EC:|IC:
+em|in|en|em
+Incidentes recorrentes –|Recurring incidents –|Incidentes recurrentes –|Incidentes recorrentes —
+incidentes.|incidents.|incidentes.|incidentes.
+Conflito de IC|CI conflict|Conflicto de EC|Conflito de IC
+seg|Mon|lun|seg
+ter|Tue|mar|ter
+qua|Wed|mié|qua
+qui|Thu|jue|qui
+sex|Fri|vie|sex
+dom|Sun|dom|dom
+grave|major|grave|grave
+Raias|Swimlanes|Carriles|Faixas
+em desenho|in design|en diseño|em desenho
+desativado|disabled|desactivado|desativado
+Suporte:|Support:|Soporte:|Suporte:
+Dono:|Owner:|Propietario:|Proprietário:
+ICs:|CIs:|EC:|ICs:
+Consumidores:|Consumers:|Consumidores:|Consumidores:
+workspace(s) conectado(s)|connected workspaces|espacios conectados|espaços de trabalho ligados
+Produto digital|Digital product|Producto digital|Produto digital
+Oferta|Offering|Oferta|Oferta
+Ofertas gerais|General offerings|Ofertas generales|Ofertas gerais
+Categorias|Categories|Categorías|Categorias
+Em desenho (pipeline)|In design (pipeline)|En diseño (pipeline)|Em desenho (pipeline)
+Desativado|Disabled|Desactivado|Desativado
+Incidente (relatar problema)|Incident (report a problem)|Incidente (informar de un problema)|Incidente (comunicar problema)
+Aprovadores|Approvers|Aprobadores|Aprovadores
+Tarefas de cumprimento|Fulfilment tasks|Tareas de cumplimiento|Tarefas de execução
+sd: Configurar e entregar|sd: Configure and deliver|sd: Configurar y entregar|sd: Configurar e entregar
+Publicado|Published|Publicado|Publicado
+Arquivado|Archived|Archivado|Arquivado
+Base de conhecimento|Knowledge base|Base de conocimiento|Base de conhecimento
+Artigo|Article|Artículo|Artigo
+sem categoria|uncategorised|sin categoría|sem categoria
+· erro conhecido|· known error|· error conocido|· erro conhecido
+resolveram|resolved it|lo resolvieron|resolveram
+Resolveu meu problema|Solved my problem|Resolvió mi problema|Resolveu o meu problema
+Que bom! Nenhum chamado foi aberto.|Great! No ticket was opened.|¡Estupendo! No se ha abierto ninguna solicitud.|Ótimo! Não foi aberto nenhum pedido.
+Erro conhecido (problema)|Known error (problem)|Error conocido (problema)|Erro conhecido (problema)
+Publicado (aparece no portal)|Published (visible in portal)|Publicado (visible en el portal)|Publicado (visível no portal)
+Artigo salvo|Article saved|Artículo guardado|Artigo guardado
+Servidor|Server|Servidor|Servidor
+Banco de dados|Database|Base de datos|Base de dados
+Rede|Network|Red|Rede
+Nuvem|Cloud|Nube|Nuvem
+depende de|depends on|depende de|depende de
+roda em|runs on|se ejecuta en|é executado em
+Agente (servidor ou VM)|Agent (server or VM)|Agente (servidor o VM)|Agente (servidor ou VM)
+Site / API (HTTP)|Website / API (HTTP)|Sitio / API (HTTP)|Site / API (HTTP)
+No ar|Up|Operativo|Operacional
+Degradado|Degraded|Degradado|Degradado
+Fora do ar|Down|Fuera de servicio|Indisponível
+Aguardando 1º sinal|Awaiting first signal|Esperando la primera señal|A aguardar o primeiro sinal
+Piloto gratuito:|Free pilot:|Piloto gratuito:|Piloto gratuito:
+monitores nesta central (|monitors in this centre (|monitores en esta central (|monitores nesta central (
+HTTP) · agente a cada|HTTP) · agent every|HTTP) · agente cada|HTTP) · agente a cada
+min ou mais · HTTP a cada|min or more · HTTP every|min o más · HTTP cada|min ou mais · HTTP a cada
+· IC|· CI|· EC|· IC
+Ainda sem sinal|No signal yet|Aún sin señal|Ainda sem sinal
+aberto|open|abierto|aberto
+Eventos recentes|Recent events|Eventos recientes|Eventos recentes
+Monitor removido|Monitor removed|Monitor eliminado|Monitor removido
+Nenhum evento ainda.|No events yet.|Aún no hay eventos.|Ainda não há eventos.
+· agente|· agent|· agente|· agente
+Item do CMDB|CMDB item|Elemento de la CMDB|Item da CMDB
+Instalar / novo token|Install / new token|Instalar / nuevo token|Instalar / novo token
+Limite do piloto:|Pilot limit:|Límite del piloto:|Limite do piloto:
+Monitor salvo|Monitor saved|Monitor guardado|Monitor guardado
+Gerar novo token|Generate new token|Generar nuevo token|Gerar novo token
+Linux (Ubuntu, Debian, RHEL, Amazon Linux) – como root|Linux (Ubuntu, Debian, RHEL, Amazon Linux) – as root|Linux (Ubuntu, Debian, RHEL, Amazon Linux): como root|Linux (Ubuntu, Debian, RHEL, Amazon Linux) — como root
+Windows Server – PowerShell como Administrador|Windows Server – PowerShell as Administrator|Windows Server: PowerShell como administrador|Windows Server — PowerShell como Administrador
+URI do webhook no Action Group (marque “Habilitar o esquema de alerta comum”)|Webhook URI in the Action Group (enable “Common alert schema”)|URI del webhook en Action Group (activa «Esquema de alerta común»)|URI do webhook no Action Group (ative «Esquema de alertas comum»)
+Monitor criado|Monitor created|Monitor creado|Monitor criado
+Instalar –|Install –|Instalar –|Instalar —
+O notificador da plataforma vai testar|The platform notifier will test|El notificador de la plataforma comprobará|O notificador da plataforma irá testar
+a cada|every|cada|a cada
+Copie agora:|Copy now:|Copia ahora:|Copie agora:
+Passo a passo completo, requisitos e como remover:|Full steps, requirements and removal instructions:|Pasos completos, requisitos e instrucciones de eliminación:|Passos completos, requisitos e instruções de remoção:
+Relacionamento|Relationship|Relación|Relação
+Relacionamentos|Relationships|Relaciones|Relações
+Registros abertos|Open records|Registros abiertos|Registos abertos
+dependem dele)|depend on it)|dependen de él)|dependem dele)
+Criticidade|Criticality|Criticidad|Criticidade
+Alta (P2)|High (P2)|Alta (P2)|Alta (P2)
+Baixa (P4)|Low (P4)|Baja (P4)|Baixa (P4)
+Se este item parar, afeta:|If this item stops, it affects:|Si este elemento falla, afecta a:|Se este item parar, afeta:
+Nenhum item depende dele.|No items depend on it.|Ningún elemento depende de él.|Nenhum item depende dele.
+Registros ligados|Linked records|Registros vinculados|Registos associados
+Escolha itens diferentes.|Choose different items.|Elige elementos distintos.|Escolha itens diferentes.
+abertos|open|abiertos|abertos
+SLA de 1ª resposta cumprido|First response SLA met|SLA de primera respuesta cumplido|SLA de primeira resposta cumprido
+MTTR (incidentes)|MTTR (incidents)|MTTR (incidentes)|MTTR (incidentes)
+respostas|responses|respuestas|respostas
+Resolvidos pela base|Resolved through knowledge base|Resueltos mediante la base|Resolvidos pela base
+desvios do portal|portal deflections|desvíos del portal|resoluções pelo portal
+Por status|By status|Por estado|Por estado
+Por prioridade|By priority|Por prioridad|Por prioridade
+Backlog envelhecido (abertos)|Ageing backlog (open)|Backlog envejecido (abiertos)|Backlog antigo (abertos)
+Top problemas|Top problems|Principales problemas|Principais problemas
+incidentes|incidents|incidentes|incidentes
+Resolvido em|Resolved on|Resuelto el|Resolvido em
+Atendido conforme solicitado|Fulfilled as requested|Atendido según lo solicitado|Executado conforme solicitado
+Duplicado|Duplicate|Duplicado|Duplicado
+Registrar erro conhecido|Register known error|Registrar error conocido|Registar erro conhecido
+Resolver incidentes ligados?|Resolve linked incidents?|¿Resolver incidentes vinculados?|Resolver incidentes associados?
+Resposta do solicitante|Requester reply|Respuesta del solicitante|Resposta do requerente
+Severidade|Severity|Gravedad|Gravidade
+Resultado de SLA|SLA result|Resultado del SLA|Resultado de SLA
+Indicador do painel|Dashboard indicator|Indicador del panel|Indicador do painel
+· nota interna|· internal note|· nota interna|· nota interna
+Resolvido.|Resolved.|Resuelto.|Resolvido.
+Como foi o atendimento?|How was the support?|¿Cómo fue la atención?|Como foi o atendimento?
+Conversa|Conversation|Conversación|Conversa
+Mensagem enviada|Message sent|Mensaje enviado|Mensagem enviada
+Reaberto pelo solicitante|Reopened by requester|Reabierto por el solicitante|Reaberto pelo requerente
+Chamado encerrado. Obrigado!|Ticket closed. Thank you!|Solicitud cerrada. ¡Gracias!|Pedido fechado. Obrigado!
+Chamado reaberto|Ticket reopened|Solicitud reabierta|Pedido reaberto
+(atual)|(current)|(actual)|(atual)
+Solicitante:|Requester:|Solicitante:|Requerente:
+· aberto|· open|· abierto|· aberto
+IA: sugerir categoria e prioridade|AI: suggest category and priority|IA: sugerir categoría y prioridad|IA: sugerir categoria e prioridade
+Atividade|Activity|Actividad|Atividade
+Responder ao solicitante ou registrar uma nota interna|Reply to requester or add an internal note|Responder al solicitante o añadir una nota interna|Responder ao requerente ou registar uma nota interna
+IA: sugerir resposta|AI: suggest reply|IA: sugerir respuesta|IA: sugerir resposta
+Sistema|System|Sistema|Sistema
+grupo|group|grupo|grupo
+prioridade|priority|prioridad|prioridade
+registro criado|record created|registro creado|registo criado
+escalonamento|escalation|escalado|escalonamento
+incidente grave|major incident|incidente grave|incidente grave
+Escalonar (funcional)|Escalate (functional)|Escalar (funcional)|Escalar (funcional)
+Escalonado hierarquicamente|Escalated to management|Escalado a la dirección|Escalado para a gestão
+Problema:|Problem:|Problema:|Problema:
+Ligar a um problema|Link to a problem|Vincular a un problema|Associar a um problema
+Controle de problema|Problem control|Control de problemas|Controlo de problemas
+Artigo:|Article:|Artículo:|Artigo:
+Publicar erro conhecido na base|Publish known error in knowledge base|Publicar error conocido en la base|Publicar erro conhecido na base
+Incidentes ligados (|Linked incidents (|Incidentes vinculados (|Incidentes associados (
+Ligar incidentes|Link incidents|Vincular incidentes|Associar incidentes
+Registrar melhoria|Register improvement|Registrar mejora|Registar melhoria
+Plano de teste|Test plan|Plan de pruebas|Plano de teste
+Plano de retorno (backout)|Backout plan|Plan de reversión|Plano de retorno (backout)
+Bem-sucedida|Successful|Correcta|Bem-sucedida
+Parcial|Partial|Parcial|Parcial
+Falhou (retornada)|Failed (rolled back)|Fallido (revertido)|Falhou (revertida)
+(vencido)|(overdue)|(vencido)|(vencido)
+dia)|day)|día)|dia)
+SIEM / alerta|SIEM / alert|SIEM / alerta|SIEM / alerta
+Gateway de e-mail|Email gateway|Pasarela de correo|Gateway de e-mail
+Terceiro / fornecedor|Third party / supplier|Tercero / proveedor|Terceiro / fornecedor
+Indicadores de comprometimento (IoCs)|Indicators of compromise (IoCs)|Indicadores de compromiso (IoC)|Indicadores de comprometimento (IoCs)
+Comunicar ANPD e titulares|Notify ANPD and data subjects|Notificar a la ANPD y a los titulares|Comunicar à ANPD e aos titulares
+Complemento|Supplement|Información complementaria|Complemento
+Titulares comunicados|Data subjects notified|Titulares notificados|Titulares informados
+aprovou|approved|aprobó|aprovou
+rejeitou|rejected|rechazó|rejeitou
+pendente|pending|pendiente|pendente
+Regra:|Rule:|Regla:|Regra:
+todos aprovam|all must approve|todos deben aprobar|todos têm de aprovar
+maioria aprova|majority must approve|debe aprobar la mayoría|a maioria tem de aprovar
+Nenhum aprovador definido.|No approver set.|No hay aprobadores definidos.|Nenhum aprovador definido.
+Definir aprovadores|Set approvers|Definir aprobadores|Definir aprovadores
+Aprovar|Approve|Aprobar|Aprovar
+Rejeitar|Reject|Rechazar|Rejeitar
+Marco no roadmap ·|Roadmap milestone ·|Hito del roadmap ·|Marco no roadmap ·
+Erro conhecido:|Known error:|Error conocido:|Erro conhecido:
+Sintoma|Symptom|Síntoma|Sintoma
+Causa|Cause|Causa|Causa
+Melhoria –|Improvement –|Mejora –|Melhoria —
+Ligar|Link|Vincular|Associar
+Escalonamento funcional|Functional escalation|Escalado funcional|Escalonamento funcional
+Escalonar|Escalate|Escalar|Escalar
+Funcional:|Functional:|Funcional:|Funcional:
+Publicar|Publish|Publicar|Publicar
+item removido ou sem acesso|item removed or inaccessible|elemento eliminado o sin acceso|item removido ou sem acesso
+Levar|Send|Llevar|Levar
+Dentro de (opcional)|Parent (optional)|Dentro de (opcional)|Dentro de (opcional)
+O item leva o selo|The item receives the label|El elemento recibe la etiqueta|O item recebe o selo
+Item criado no planejamento|Item created in planning|Elemento creado en la planificación|Item criado no planeamento
+Categorias:|Categories:|Categorías:|Categorias:
+Artigos:|Articles:|Artículos:|Artigos:
+Chamado:|Ticket:|Solicitud:|Pedido:
+Artigos|Articles|Artículos|Artigos
+Aplicar|Apply|Aplicar|Aplicar
+Conversa:|Conversation:|Conversación:|Conversa:
+Linha do tempo:|Timeline:|Línea de tiempo:|Linha do tempo:
+Triagem (min)|Triage (min)|Triaje (min)|Triagem (min)
+Baixe o nosso modelo, preencha as abas que quiser e importe. Abas lidas:|Download the template, fill in the sheets you need and import it. Supported sheets:|Descarga la plantilla, completa las hojas necesarias e impórtala. Hojas admitidas:|Transfira o modelo, preencha os separadores necessários e importe-o. Separadores lidos:
+Baixar modelo (Excel)|Download template (Excel)|Descargar plantilla (Excel)|Transferir modelo (Excel)
+Modelo CSV de SLAs|SLA CSV template|Plantilla CSV de SLA|Modelo CSV de SLAs
+Importar planilha|Import spreadsheet|Importar hoja de cálculo|Importar folha de cálculo
+Modelo|Template|Plantilla|Modelo
+Registros|Records|Registros|Registos
+Geral:|General:|General:|Geral:
+Qualquer remetente (fica marcado como externo)|Any sender (marked as external)|Cualquier remitente (marcado como externo)|Qualquer remetente (assinalado como externo)
+e-mail(s) processado(s)|emails processed|correos procesados|e-mails processados
+SLAs do SOC salvos|SOC SLAs saved|SLA del SOC guardados|SLAs do SOC guardados
+registro(s) continuam guardados e passam a aparecer em “Geral”.|records are kept and will appear in “General”.|registros se conservan y pasan a «General».|registos são mantidos e passam a aparecer em «Geral».
+Lendo a planilha…|Reading spreadsheet…|Leyendo hoja de cálculo…|A ler a folha de cálculo…
+Planilha maior que 5 MB. Use o modelo sem dados extras.|Spreadsheet exceeds 5 MB. Use the template without extra data.|La hoja supera 5 MB. Usa la plantilla sin datos adicionales.|Folha de cálculo superior a 5 MB. Use o modelo sem dados adicionais.
+O que vai mudar|What will change|Qué cambiará|O que vai mudar
+Planilha importada|Spreadsheet imported|Hoja de cálculo importada|Folha de cálculo importada
+dono do workspace|workspace owner|propietario del espacio|proprietário do espaço de trabalho
+editor do workspace|workspace editor|editor del espacio|editor do espaço de trabalho
+leitor do workspace|workspace viewer|lector del espacio|leitor do espaço de trabalho
+workspace conectado|connected workspace|espacio conectado|espaço de trabalho ligado
+convidado na central|centre guest|invitado en la central|convidado na central
+Importar Excel|Import Excel|Importar Excel|Importar Excel
+E-mail de entrada|Incoming email|Correo de entrada|E-mail de entrada
+ITIL 4 e ITIL 5|ITIL 4 and ITIL 5|ITIL 4 e ITIL 5|ITIL 4 e ITIL 5
+Maioria|Majority|Mayoría|Maioria
+Basta um|One is enough|Basta uno|Basta um
+Grupos de suporte|Support groups|Grupos de soporte|Grupos de suporte
+Agentes do grupo|Group agents|Agentes del grupo|Agentes do grupo
+1ª resposta (min)|First response (min)|Primera respuesta (min)|Primeira resposta (min)
+1ª resposta / triagem|First response / triage|Primera respuesta / triaje|Primeira resposta / triagem
+Ou carregue uma planilha simples:|Or upload a simple spreadsheet:|O carga una hoja de cálculo sencilla:|Ou carregue uma folha de cálculo simples:
+Exportar SLAs atuais (CSV)|Export current SLAs (CSV)|Exportar SLA actuales (CSV)|Exportar SLAs atuais (CSV)
+Autoridade emergencial (ECAB)|Emergency authority (ECAB)|Autoridad de emergencia (ECAB)|Autoridade de emergência (ECAB)
+Workspaces conectados|Connected workspaces|Espacios de trabajo conectados|Espaços de trabalho ligados
+Planejamentos conectados|Connected plans|Planificaciones conectadas|Planeamentos ligados
+Papel atualizado|Role updated|Rol actualizado|Função atualizada
+Sincronizar pessoas dos workspaces conectados|Synchronise people from connected workspaces|Sincronizar personas de espacios conectados|Sincronizar pessoas dos espaços ligados
+Planejamento desconectado|Planning disconnected|Planificación desconectada|Planeamento desligado
+Workspace conectado|Workspace connected|Espacio de trabajo conectado|Espaço de trabalho ligado
+Workspace desconectado|Workspace disconnected|Espacio de trabajo desconectado|Espaço de trabalho desligado
+e o|and|y|e o
+ITIL 4 · cadeia de valor|ITIL 4 · value chain|ITIL 4 · cadena de valor|ITIL 4 · cadeia de valor
+ITIL 5 · ciclo de vida|ITIL 5 · lifecycle|ITIL 5 · ciclo de vida|ITIL 5 · ciclo de vida
+Incidente:|Incident:|Incidente:|Incidente:
+registro de melhorias ligado aos planejamentos conectados.|improvement records linked to connected plans.|registros de mejora vinculados a las planificaciones conectadas.|registos de melhoria associados aos planeamentos ligados.
+Primeiros passos|Getting started|Primeros pasos|Primeiros passos
+Poucos (equipe)|A few (team)|Pocos (equipo)|Poucos (equipa)
+Toda a empresa ou clientes|Whole company or customers|Toda la empresa o clientes|Toda a empresa ou clientes
+Uma vez ou parecida|Once or similar|Una vez o algo similar|Uma vez ou semelhante
+Nunca|Never|Nunca|Nunca
+Existe plano de retorno (backout) testado?|Is there a tested backout plan?|¿Hay un plan de reversión probado?|Existe um plano de retorno testado?
+Exige indisponibilidade?|Does it require downtime?|¿Requiere indisponibilidad?|Exige indisponibilidade?
+Emergencial|Emergency|De emergencia|De emergência
+Infraestrutura|Infrastructure|Infraestructura|Infraestrutura
+Rede e internet|Network and internet|Red e internet|Rede e Internet
+Notebooks, monitores e softwares.|Laptops, monitors and software.|Portátiles, monitores y software.|Portáteis, monitores e software.
+Relatar um problema de TI|Report an IT issue|Informar de un problema de TI|Comunicar um problema de TI
+Redefinir senha|Reset password|Restablecer contraseña|Redefinir palavra-passe
+sd: Redefinir a senha e avisar o solicitante|sd: Reset password and notify requester|sd: Restablecer contraseña y avisar al solicitante|sd: Redefinir a palavra-passe e avisar o requerente
+sd: Validar o perfil|sd: Validate profile|sd: Validar el perfil|sd: Validar o perfil
+n2: Conceder o acesso|n2: Grant access|n2: Conceder el acceso|n2: Conceder o acesso
+infra: Separar o equipamento|infra: Prepare equipment|infra: Preparar el equipo|infra: Preparar o equipamento
+SOC N1 – Monitoramento e triagem|SOC L1 – Monitoring and triage|SOC N1 – Monitorización y triaje|SOC N1 — Monitorização e triagem
+SOC N2 – Resposta a incidentes|SOC L2 – Incident response|SOC N2 – Respuesta a incidentes|SOC N2 — Resposta a incidentes
+Vulnerabilidade|Vulnerability|Vulnerabilidad|Vulnerabilidade
+Reportar e-mail suspeito (phishing)|Report suspicious email (phishing)|Informar de correo sospechoso (phishing)|Comunicar e-mail suspeito (phishing)
+Infraestrutura (NOC)|Infrastructure (NOC)|Infraestructura (NOC)|Infraestrutura (NOC)
+Servidores e nuvem|Servers and cloud|Servidores y nube|Servidores e nuvem
+Redes e telecom|Networks and telecoms|Redes y telecomunicaciones|Redes e telecomunicações
+Servidores|Servers|Servidores|Servidores
+Datacenter e servidores|Data centre and servers|Centro de datos y servidores|Centro de dados e servidores
+Rede e telecom|Network and telecoms|Red y telecomunicaciones|Rede e telecomunicações
+LAN, Wi-Fi, links, VPN e firewall.|LAN, Wi-Fi, links, VPN and firewall.|LAN, wifi, enlaces, VPN y cortafuegos.|LAN, Wi-Fi, ligações, VPN e firewall.
+Contas, assinaturas e recursos em nuvem.|Accounts, subscriptions and cloud resources.|Cuentas, suscripciones y recursos en la nube.|Contas, subscrições e recursos na nuvem.
+Relatar indisponibilidade de sistema ou rede|Report a system or network outage|Informar de una caída de sistema o red|Comunicar indisponibilidade de sistema ou rede
+Servidor, link, VPN ou sistema fora do ar.|Server, link, VPN or system down.|Servidor, enlace, VPN o sistema fuera de servicio.|Servidor, ligação, VPN ou sistema indisponível.
+Liberar regra de firewall|Allow a firewall rule|Autorizar regla de cortafuegos|Autorizar regra de firewall
+Abertura de porta ou acesso entre redes.|Open a port or allow access between networks.|Abrir un puerto o permitir acceso entre redes.|Abrir porta ou permitir acesso entre redes.
+rede: Analisar o risco|rede: Assess risk|rede: Analizar el riesgo|rede: Analisar o risco
+rede: Aplicar a regra|rede: Apply rule|rede: Aplicar la regla|rede: Aplicar a regra
+Restaurar arquivo ou sistema do backup|Restore a file or system from backup|Restaurar un archivo o sistema desde una copia|Restaurar ficheiro ou sistema da cópia de segurança
+Recuperar dados de uma data anterior.|Recover data from an earlier date.|Recuperar datos de una fecha anterior.|Recuperar dados de uma data anterior.
+srv: Restaurar e conferir|srv: Restore and verify|srv: Restaurar y verificar|srv: Restaurar e verificar
+Atendimento de RH|HR support|Atención de RR. HH.|Atendimento de RH
+Departamento pessoal|Personnel department|Departamento de personal|Departamento de pessoal
+Documentos|Documents|Documentos|Documentos
+rh1: Emitir e enviar|rh1: Issue and send|rh1: Emitir y enviar|rh1: Emitir e enviar
+Preparar a entrada de uma pessoa.|Prepare a new starter.|Preparar la incorporación de una persona.|Preparar a entrada de uma pessoa.
+Ar-condicionado|Air conditioning|Aire acondicionado|Ar condicionado
+Limpeza|Cleaning|Limpieza|Limpeza
+Luz, vazamento, ar-condicionado.|Lighting, leaks, air conditioning.|Luz, fugas, aire acondicionado.|Iluminação, fugas e ar condicionado.
+serv: Planejar|serv: Plan|serv: Planificar|serv: Planear
+manut: Executar|manut: Execute|manut: Ejecutar|manut: Executar
+Contas a pagar|Accounts payable|Cuentas por pagar|Contas a pagar
+Contas a receber|Accounts receivable|Cuentas por cobrar|Contas a receber
+Pagamentos|Payments|Pagos|Pagamentos
+Reembolsos|Reimbursements|Reembolsos|Reembolsos
+Notas fiscais|Invoices|Facturas|Faturas
+Cadastro de fornecedor|Supplier registration|Registro de proveedor|Registo de fornecedor
+Pagamentos e reembolsos.|Payments and reimbursements.|Pagos y reembolsos.|Pagamentos e reembolsos.
+Solicitar reembolso|Request reimbursement|Solicitar reembolso|Pedir reembolso
+Despesas de viagem e outras.|Travel and other expenses.|Gastos de viaje y otros.|Despesas de deslocação e outras.
+cp: Conferir comprovantes|cp: Check receipts|cp: Verificar justificantes|cp: Verificar comprovativos
+cp: Programar pagamento|cp: Schedule payment|cp: Programar pago|cp: Agendar pagamento
+Cadastrar fornecedor|Register supplier|Registrar proveedor|Registar fornecedor
+cp: Validar documentos|cp: Validate documents|cp: Validar documentos|cp: Validar documentos
+Pagamento atrasado ou divergente.|Late or incorrect payment.|Pago atrasado o incorrecto.|Pagamento atrasado ou incorreto.
+Contratos|Contracts|Contratos|Contratos
+Consultas|Queries|Consultas|Consultas
+jur: Revisar o contrato|jur: Review contract|jur: Revisar contrato|jur: Rever o contrato
+jur: Responder a consulta|jur: Answer query|jur: Responder a la consulta|jur: Responder à consulta
+Central do zero|Start from scratch|Central desde cero|Central de raiz
+Service desk de TI|IT service desk|Centro de atención de TI|Central de serviço de TI
+TI, Infraestrutura e SOC|IT, Infrastructure and SOC|TI, Infraestructura y SOC|TI, Infraestrutura e SOC
+Incidentes|Incidents|Incidentes|Incidentes
+Tarefas|Tasks|Tareas|Tarefas
+Problemas|Problems|Problemas|Problemas
+Melhorias|Improvements|Mejoras|Melhorias
+Solicitante|Requester|Solicitante|Requerente
+Descrição|Description|Descripción|Descrição
+Comentários|Comments|Comentarios|Comentários
+Comentário|Comment|Comentario|Comentário
+Histórico|History|Historial|Histórico
+Incidente|Incident|Incidente|Incidente
+Requisição|Request|Solicitud|Pedido
+Mudança|Change|Cambio|Alteração
+Tarefa|Task|Tarea|Tarefa
+Problema|Problem|Problema|Problema
+Melhoria|Improvement|Mejora|Melhoria
+Gerenciamento de incidente|Incident management|Gestión de incidentes|Gestão de incidentes
+Gerenciamento de problema|Problem management|Gestión de problemas|Gestão de problemas
+Quadros|Boards|Tableros|Quadros
+Novo incidente|New incident|Nuevo incidente|Novo incidente
+Nova requisição|New request|Nueva solicitud|Novo pedido
+Nova tarefa|New task|Nueva tarea|Nova tarefa
+Novo problema|New problem|Nuevo problema|Novo problema
+Nova mudança|New change|Nuevo cambio|Nova alteração
+Nova melhoria|New improvement|Nueva mejora|Nova melhoria
+Novo incidente de segurança|New security incident|Nuevo incidente de seguridad|Novo incidente de segurança
+Chamados|Tickets|Solicitudes|Pedidos
+Meus chamados|My tickets|Mis solicitudes|Os meus pedidos
+Relatar um problema|Report a problem|Informar de un problema|Comunicar um problema
+Pessoas|People|Personas|Pessoas
+Nenhuma|None|Ninguna|Nenhuma
+Nome|Name|Nombre|Nome
+Título|Title|Título|Título
+Tipo|Type|Tipo|Tipo
+Grupo|Group|Grupo|Grupo
+Grupos|Groups|Grupos|Grupos
+Responsável|Assignee|Responsable|Responsável
+Status|Status|Estado|Estado
+Prioridade|Priority|Prioridad|Prioridade
+Impacto|Impact|Impacto|Impacto
+Conhecimento|Knowledge|Conocimiento|Conhecimento
+Monitoramento|Monitoring|Monitorización|Monitorização
+Painel|Dashboard|Panel|Painel
+Administração|Administration|Administración|Administração
+Cancelar|Cancel|Cancelar|Cancelar
+Salvar|Save|Guardar|Guardar
+Fechar|Close|Cerrar|Fechar
+Adicionar|Add|Añadir|Adicionar
+Remover|Remove|Quitar|Remover
+Excluir|Delete|Eliminar|Eliminar
+Editar|Edit|Editar|Editar
+Atualizar|Update|Actualizar|Atualizar
+Criar|Create|Crear|Criar
+Buscar|Search|Buscar|Pesquisar
+Enviar|Send|Enviar|Enviar
+Voltar|Back|Volver|Voltar
+Entendi|Got it|Entendido|Compreendi
+Sem responsável|Unassigned|Sin responsable|Sem responsável
+Nenhum|None|Ninguno|Nenhum
+Geral|General|General|Geral
+Todos|All|Todos|Todos
+SLA em risco ou violado|SLA at risk or breached|SLA en riesgo o incumplido|SLA em risco ou violado
+Sem mensagens|No messages|Sin mensajes|Sem mensagens
+Aguardando cliente|Waiting for customer|Pendiente del cliente|A aguardar o cliente
+Em atendimento|In progress|En atención|Em atendimento
+Em cumprimento|Being fulfilled|En cumplimiento|Em execução
+Concluída|Completed|Completada|Concluída
+Concluído|Completed|Completado|Concluído
+Resolvido|Resolved|Resuelto|Resolvido
+Fechado|Closed|Cerrado|Fechado
+Fechada|Closed|Cerrada|Fechada
+Cancelado|Cancelled|Cancelado|Cancelado
+Cancelada|Cancelled|Cancelada|Cancelada
+Rejeitada|Rejected|Rechazada|Rejeitada
+Erro conhecido|Known error|Error conocido|Erro conhecido
+Rascunho|Draft|Borrador|Rascunho
+Aprovada|Approved|Aprobada|Aprovada
+Agendada|Scheduled|Programada|Agendada
+Implementada|Implemented|Implementada|Implementada
+Falhou / retornada|Failed / rolled back|Fallido / revertido|Falhou / revertida
+Revisada|Reviewed|Revisada|Revista
+Identificada|Identified|Identificada|Identificada
+Avaliada|Assessed|Evaluada|Avaliada
+Em execução|In progress|En ejecución|Em execução
+Descartada|Discarded|Descartada|Descartada
+Triagem|Triage|Triaje|Triagem
+Lições aprendidas|Lessons learned|Lecciones aprendidas|Lições aprendidas
+Falso positivo|False positive|Falso positivo|Falso positivo
+Planejar|Plan|Planificar|Planear
+Melhorar|Improve|Mejorar|Melhorar
+Engajar|Engage|Involucrar|Envolver
+Obter/construir|Obtain/build|Obtener/construir|Obter/construir
+Entregar e suportar|Deliver and support|Entregar y dar soporte|Entregar e prestar suporte
+Descobrir|Discover|Descubrir|Descobrir
+Desenhar|Design|Diseñar|Desenhar
+Adquirir|Acquire|Adquirir|Adquirir
+Construir|Build|Construir|Construir
+Transicionar|Transition|Transicionar|Transitar
+Operar|Operate|Operar|Operar
+Entregar|Deliver|Entregar|Entregar
+Suportar|Support|Dar soporte|Prestar suporte
+Foco no valor|Focus on value|Céntrate en el valor|Foco no valor
+Colabore e promova visibilidade|Collaborate and promote visibility|Colabora y promueve la visibilidad|Colabore e promova a visibilidade
+Otimize e automatize|Optimise and automate|Optimiza y automatiza|Otimize e automatize
+Primeiro otimize, depois automatize o que se repete.|Optimise first, then automate repetitive work.|Primero optimiza y después automatiza lo repetitivo.|Primeiro otimize, depois automatize o que se repete.
+Alto|High|Alto|Alto
+Alta|High|Alta|Alta
+Baixa|Low|Baja|Baixa
+P2 · Alta|P2 · High|P2 · Alta|P2 · Alta
+P4 · Baixa|P4 · Low|P4 · Baja|P4 · Baixa
+Vazamento de dados|Data leak|Filtración de datos|Fuga de dados
+Vulnerabilidade explorada|Exploited vulnerability|Vulnerabilidad explotada|Vulnerabilidade explorada
+Outro|Other|Otro|Outro
+Reconhecimento|Reconnaissance|Reconocimiento|Reconhecimento
+Desenvolvimento de recursos|Resource development|Desarrollo de recursos|Desenvolvimento de recursos
+Execução|Execution|Ejecución|Execução
+Descoberta|Discovery|Descubrimiento|Descoberta
+Coleta|Collection|Recopilación|Recolha
+Comando e controle|Command and control|Mando y control|Comando e controlo
+SLA: pausado|SLA: paused|SLA: pausado|SLA: em pausa
+pausado|paused|pausado|em pausa
+cumprido|met|cumplido|cumprido
+violado|breached|incumplido|violado
+em risco|at risk|en riesgo|em risco
+hoje|today|hoy|hoje
+ontem|yesterday|ayer|ontem
+dias|days|días|dias
+dia|day|día|dia
+Gestor|Manager|Gestor|Gestor
+Agente|Agent|Agente|Agente
+Ajuda|Help|Ayuda|Ajuda
+Incidentes graves|Major incidents|Incidentes graves|Incidentes graves
+Todas as pessoas|All people|Todas las personas|Todas as pessoas
+Atualizado|Updated|Actualizado|Atualizado
+Chave|Key|Clave|Chave
+Informações|Information|Información|Informações
+Configurações|Settings|Configuración|Definições
+Conteúdo do artigo|Article content|Contenido del artículo|Conteúdo do artigo
+SLA 24×7|24×7 SLA|SLA 24×7|SLA 24×7
+Admin da empresa|Company administrator|Administrador de la empresa|Administrador da empresa
+Admin de cobrança|Billing administrator|Administrador de facturación|Administrador de faturação
+Administradora|Primary|Principal|Principal
+Filha|Linked|Asociado|Associado
+Sim|Yes|Sí|Sim
+Não|No|No|Não
+Gerenciamento de requisição de serviço|Service request management|Gestión de solicitudes de servicio|Gestão de pedidos de serviço
+Cumprimento de requisição|Request fulfilment|Cumplimiento de solicitudes|Execução de pedidos
+Melhoria contínua|Continual improvement|Mejora continua|Melhoria contínua
+Incidente de segurança|Security incident|Incidente de seguridad|Incidente de segurança
+Incidentes de segurança (SOC)|Security incidents (SOC)|Incidentes de seguridad (SOC)|Incidentes de segurança (SOC)
+Gerenciamento de segurança da informação|Information security management|Gestión de la seguridad de la información|Gestão da segurança da informação
+Aguardando aprovação|Waiting for approval|Pendiente de aprobación|A aguardar aprovação
+Em análise|Under analysis|En análisis|Em análise
+Em avaliação|Under assessment|En evaluación|Em avaliação
+Desenho e transição|Design and transition|Diseño y transición|Desenho e transição
+Tudo o que a central faz deve gerar valor para quem usa o serviço.|Everything the centre does should create value for service users.|Todo lo que hace la central debe generar valor para quienes usan el servicio.|Tudo o que a central faz deve gerar valor para quem utiliza o serviço.
+Comece de onde está|Start where you are|Empieza donde estás|Comece onde está
+Aproveite o que já funciona antes de criar do zero.|Use what already works before starting from scratch.|Aprovecha lo que ya funciona antes de empezar desde cero.|Aproveite o que já funciona antes de começar do zero.
+Progrida iterativamente com feedback|Progress iteratively with feedback|Avanza de forma iterativa con feedback|Progrida iterativamente com feedback
+Entregue em pequenos passos e ajuste com o retorno de quem usa.|Deliver in small steps and adjust based on user feedback.|Entrega en pequeños pasos y ajusta según los comentarios de los usuarios.|Entregue em pequenos passos e ajuste com o feedback dos utilizadores.
+Trabalho visível, decisões compartilhadas.|Visible work, shared decisions.|Trabajo visible, decisiones compartidas.|Trabalho visível, decisões partilhadas.
+Pense e trabalhe de forma holística|Think and work holistically|Piensa y trabaja de forma integral|Pense e trabalhe de forma holística
+Serviço, pessoas, processos e tecnologia juntos.|Service, people, processes and technology together.|Servicio, personas, procesos y tecnología unidos.|Serviço, pessoas, processos e tecnologia em conjunto.
+Mantenha simples e prático|Keep it simple and practical|Mantén la sencillez y el sentido práctico|Mantenha a simplicidade e a eficácia
+Elimine etapas que não geram valor.|Remove steps that do not create value.|Elimina pasos que no generan valor.|Elimine etapas que não geram valor.
+Médio|Medium|Medio|Médio
+Baixo|Low|Bajo|Baixo
+Média|Medium|Media|Média
+P1 · Crítica|P1 · Critical|P1 · Crítica|P1 · Crítica
+P3 · Média|P3 · Medium|P3 · Media|P3 · Média
+Crítica|Critical|Crítica|Crítica
+Acesso indevido|Unauthorised access|Acceso no autorizado|Acesso indevido
+Negação de serviço (DDoS)|Denial of service (DDoS)|Denegación de servicio (DDoS)|Negação de serviço (DDoS)
+Ameaça interna|Insider threat|Amenaza interna|Ameaça interna
+Acesso inicial|Initial access|Acceso inicial|Acesso inicial
+Persistência|Persistence|Persistencia|Persistência
+Escalonamento de privilégios|Privilege escalation|Escalada de privilegios|Elevação de privilégios
+Evasão de defesa|Defence evasion|Evasión de defensas|Evasão de defesas
+Acesso a credenciais|Credential access|Acceso a credenciales|Acesso a credenciais
+Movimentação lateral|Lateral movement|Movimiento lateral|Movimentação lateral
+Exfiltração|Exfiltration|Exfiltración|Exfiltração
+Quantos usuários podem ser afetados?|How many users could be affected?|¿Cuántos usuarios pueden verse afectados?|Quantos utilizadores podem ser afetados?
+Uma área|One area|Un área|Uma área
+Qual a criticidade do serviço afetado?|How critical is the affected service?|¿Qué criticidad tiene el servicio afectado?|Qual é a criticidade do serviço afetado?
+Alta (serviço essencial)|High (essential service)|Alta (servicio esencial)|Alta (serviço essencial)
+Já foi feita antes com sucesso?|Has it been done successfully before?|¿Se ha realizado antes con éxito?|Já foi realizada com sucesso?
+Sim, várias vezes|Yes, several times|Sí, varias veces|Sim, várias vezes
+Sim, testado|Yes, tested|Sí, probado|Sim, testado
+Sim, não testado|Yes, untested|Sí, sin probar|Sim, não testado
+Sim, curta e fora do horário|Yes, short and outside working hours|Sí, breve y fuera del horario laboral|Sim, curta e fora do horário
+Sim, no horário de uso|Yes, during operating hours|Sí, durante el horario de uso|Sim, no horário de utilização
+Padrão (pré-aprovada)|Standard (pre-approved)|Estándar (preaprobado)|Padrão (pré-aprovada)
+Normal|Normal|Normal|Normal
+0–2 dias|0–2 days|0–2 días|0–2 dias
+3–7 dias|3–7 days|3–7 días|3–7 dias
+8–30 dias|8–30 days|8–30 días|8–30 dias
+30+ dias|30+ days|30+ días|30+ dias
+Central de serviço (N1)|Service desk (L1)|Centro de atención (N1)|Central de serviço (N1)
+Suporte técnico (N2)|Technical support (L2)|Soporte técnico (N2)|Suporte técnico (N2)
+Acesso e senha|Access and password|Acceso y contraseña|Acesso e palavra-passe
+E-mail e colaboração|Email and collaboration|Correo y colaboración|E-mail e colaboração
+Correio, agenda e reuniões on-line.|Email, calendar and online meetings.|Correo, agenda y reuniones en línea.|Correio, agenda e reuniões em linha.
+Acesso e identidade|Access and identity|Acceso e identidad|Acesso e identidade
+Contas, senhas e permissões.|Accounts, passwords and permissions.|Cuentas, contraseñas y permisos.|Contas, palavras-passe e permissões.
+Estações de trabalho|Workstations|Estaciones de trabajo|Estações de trabalho
+Algo parou de funcionar ou está com erro.|Something stopped working or has an error.|Algo ha dejado de funcionar o muestra un error.|Algo deixou de funcionar ou apresenta um erro.
+Nova senha para um sistema.|New password for a system.|Nueva contraseña para un sistema.|Nova palavra-passe para um sistema.
+Novo acesso a sistema|New system access|Nuevo acceso a un sistema|Novo acesso a sistema
+Permissão para usar um sistema.|Permission to use a system.|Permiso para usar un sistema.|Permissão para utilizar um sistema.
+Novo equipamento|New equipment|Nuevo equipo|Novo equipamento
+Notebook, monitor ou periférico.|Laptop, monitor or peripheral.|Portátil, monitor o periférico.|Portátil, monitor ou periférico.
+SOC – Cibersegurança|SOC – Cybersecurity|SOC – Ciberseguridad|SOC — Cibersegurança
+Monitoramento de segurança (SOC)|Security monitoring (SOC)|Monitorización de seguridad (SOC)|Monitorização de segurança (SOC)
+Detecção e resposta a incidentes 24×7.|24×7 incident detection and response.|Detección y respuesta a incidentes 24×7.|Deteção e resposta a incidentes 24×7.
+Gestão de vulnerabilidades|Vulnerability management|Gestión de vulnerabilidades|Gestão de vulnerabilidades
+Varreduras, correções e exceções.|Scans, fixes and exceptions.|Análisis, correcciones y excepciones.|Análises, correções e exceções.
+Recebeu um e-mail estranho? Encaminhe para análise.|Received a suspicious email? Forward it for analysis.|¿Has recibido un correo sospechoso? Reenvíalo para analizarlo.|Recebeu um e-mail suspeito? Encaminhe-o para análise.
+Reportar incidente de segurança|Report a security incident|Informar de un incidente de seguridad|Comunicar incidente de segurança
+Suspeita de vírus, invasão, vazamento ou acesso indevido.|Suspected virus, intrusion, data leak or unauthorised access.|Sospecha de virus, intrusión, filtración o acceso no autorizado.|Suspeita de vírus, intrusão, fuga de dados ou acesso indevido.
+Solicitar exceção de segurança|Request a security exception|Solicitar una excepción de seguridad|Pedir exceção de segurança
+Liberação de site, porta ou software bloqueado.|Unblock a website, port or software.|Desbloqueo de un sitio, puerto o software.|Desbloqueio de site, porta ou software.
+soc2: Avaliar o risco|soc2: Assess risk|soc2: Evaluar el riesgo|soc2: Avaliar o risco
+soc2: Aplicar a exceção|soc2: Apply exception|soc2: Aplicar la excepción|soc2: Aplicar a exceção
+NOC – Monitoramento 24×7|NOC – 24×7 monitoring|NOC – Monitorización 24×7|NOC — Monitorização 24×7
+Servidores físicos e virtuais, armazenamento.|Physical and virtual servers, storage.|Servidores físicos y virtuales, almacenamiento.|Servidores físicos e virtuais, armazenamento.
+Backup e recuperação|Backup and recovery|Copias de seguridad y recuperación|Cópias de segurança e recuperação
+Rotinas de backup e restauração.|Backup and restore routines.|Rutinas de copia de seguridad y restauración.|Rotinas de cópia de segurança e restauro.
+Solicitar servidor ou máquina virtual|Request a server or virtual machine|Solicitar un servidor o máquina virtual|Pedir servidor ou máquina virtual
+Novo servidor, VM ou ambiente.|New server, VM or environment.|Nuevo servidor, VM o entorno.|Novo servidor, VM ou ambiente.
+srv: Provisionar a máquina|srv: Provision machine|srv: Aprovisionar la máquina|srv: Provisionar a máquina
+noc: Incluir no monitoramento|noc: Add to monitoring|noc: Incluir en la monitorización|noc: Incluir na monitorização
+Folha e benefícios|Payroll and benefits|Nómina y prestaciones|Processamento salarial e benefícios
+Férias|Leave|Vacaciones|Férias
+Admissão e desligamento|Onboarding and offboarding|Altas y bajas|Admissão e cessação
+Holerite, vale, plano de saúde.|Payslips, allowances and health plans.|Recibos de nómina, ayudas y seguro médico.|Recibo de vencimento, subsídios e seguro de saúde.
+Entrada e saída de colaboradores.|Employee onboarding and offboarding.|Incorporación y salida de empleados.|Entrada e saída de colaboradores.
+Dúvida sobre folha ou benefícios|Payroll or benefits question|Consulta sobre nómina o prestaciones|Dúvida sobre remuneração ou benefícios
+Erro ou dúvida no holerite ou benefício.|Payslip or benefit error or question.|Error o consulta sobre la nómina o prestación.|Erro ou dúvida no recibo de vencimento ou benefício.
+Solicitar férias|Request leave|Solicitar vacaciones|Pedir férias
+Agendamento de férias.|Leave scheduling.|Planificación de vacaciones.|Marcação de férias.
+dp: Registrar as férias|dp: Register leave|dp: Registrar las vacaciones|dp: Registar as férias
+Declaração ou documento|Statement or document|Declaración o documento|Declaração ou documento
+Declaração de vínculo, informe de rendimentos.|Employment statement or income report.|Certificado laboral o informe de ingresos.|Declaração de vínculo ou rendimentos.
+Admissão de colaborador|Employee onboarding|Incorporación de empleado|Admissão de colaborador
+rh1: Documentação|rh1: Documents|rh1: Documentación|rh1: Documentação
+dp: Cadastro na folha|dp: Payroll registration|dp: Alta en nómina|dp: Registo no processamento salarial
+Manutenção predial|Building maintenance|Mantenimiento del edificio|Manutenção do edifício
+Serviços gerais|General services|Servicios generales|Serviços gerais
+Elétrica|Electrical|Electricidad|Eletricidade
+Hidráulica|Plumbing|Fontanería|Canalização
+Mobiliário|Furniture|Mobiliario|Mobiliário
+Elétrica, hidráulica e climatização.|Electrical, plumbing and HVAC.|Electricidad, fontanería y climatización.|Eletricidade, canalização e climatização.
+Limpeza, copa e mobiliário.|Cleaning, kitchen and furniture.|Limpieza, cocina y mobiliario.|Limpeza, copa e mobiliário.
+Relatar problema no prédio|Report a building issue|Informar de un problema en el edificio|Comunicar problema no edifício
+Reservar sala ou espaço|Book a room or space|Reservar sala o espacio|Reservar sala ou espaço
+Sala de reunião ou auditório.|Meeting room or auditorium.|Sala de reuniones o auditorio.|Sala de reuniões ou auditório.
+serv: Confirmar a reserva|serv: Confirm booking|serv: Confirmar la reserva|serv: Confirmar a reserva
+Mudança de layout|Layout change|Cambio de distribución|Alteração de disposição
+Mover estações ou mobiliário.|Move workstations or furniture.|Mover estaciones de trabajo o mobiliario.|Mover estações de trabalho ou mobiliário.
+Faturamento e cobrança.|Invoicing and billing.|Facturación y cobro.|Faturação e cobrança.
+Novo fornecedor para pagamento.|New supplier for payment.|Nuevo proveedor para pagos.|Novo fornecedor para pagamento.
+Problema com pagamento|Payment issue|Problema con un pago|Problema com pagamento
+Jurídico|Legal|Jurídico|Jurídico
+Elaboração e revisão de contratos.|Contract drafting and review.|Redacción y revisión de contratos.|Elaboração e revisão de contratos.
+Revisão de contrato|Contract review|Revisión de contrato|Revisão de contrato
+Contrato com cliente ou fornecedor.|Customer or supplier contract.|Contrato con cliente o proveedor.|Contrato com cliente ou fornecedor.
+Consulta jurídica|Legal query|Consulta jurídica|Consulta jurídica
+Dúvida jurídica da área de negócio.|Business legal question.|Consulta jurídica del área de negocio.|Dúvida jurídica da área de negócio.
+Sem áreas nem catálogo: você monta tudo na Administração ou pelo Excel/CSV.|No areas or catalogue: set up everything in Administration or with Excel/CSV.|Sin áreas ni catálogo: configura todo en Administración o con Excel/CSV.|Sem áreas nem catálogo: configure tudo na Administração ou através de Excel/CSV.
+Portal, incidentes, requisições de acesso, senha e equipamentos.|Portal, incidents and access, password and equipment requests.|Portal, incidentes y solicitudes de acceso, contraseña y equipos.|Portal, incidentes e pedidos de acesso, palavra-passe e equipamentos.
+Servidores, redes, backup e nuvem, atendimento 24×7.|Servers, networks, backup and cloud, 24×7 support.|Servidores, redes, copias de seguridad y nube, atención 24×7.|Servidores, redes, cópias de segurança e nuvem, atendimento 24×7.
+Incidentes de segurança, contenção, MITRE ATT&CK e prazos LGPD.|Security incidents, containment, MITRE ATT&CK and LGPD deadlines.|Incidentes de seguridad, contención, MITRE ATT&CK y plazos LGPD.|Incidentes de segurança, contenção, MITRE ATT&CK e prazos LGPD.
+Central completa de tecnologia com segurança integrada.|Complete technology service centre with integrated security.|Central tecnológica completa con seguridad integrada.|Central tecnológica completa com segurança integrada.
+Serviços compartilhados|Shared services|Servicios compartidos|Serviços partilhados
+RH, Facilities, Financeiro e Jurídico no mesmo portal.|HR, Facilities, Finance and Legal in one portal.|RR. HH., Facilities, Finanzas y Jurídico en un portal.|RH, Facilities, Finanças e Jurídico no mesmo portal.
+Área de atuação|Area of work|Área de actividad|Área de atividade
+Área de atuação…|Area of work…|Área de actividad…|Área de atividade…
+Acesso prorrogado|Access extended|Acceso ampliado|Acesso prolongado
+Acesso sem prazo concedido|Unlimited-period access granted|Acceso sin plazo concedido|Acesso sem prazo concedido
+Acesso encerrado|Access ended|Acceso finalizado|Acesso terminado
+Preferência de renovação salva|Renewal preference saved|Preferencia de renovación guardada|Preferência de renovação guardada
+vence em 7 dias|expires in 7 days|vence en 7 días|expira em 7 dias
+Área atualizada|Area updated|Área actualizada|Área atualizada
+média|average|media|média
+· SLA 24×7|· 24×7 SLA|· SLA 24×7|· SLA 24×7
+Status:|Status:|Estado:|Estado:
+dias antes|days before|días antes|dias antes
+· até|· until|· hasta|· até
+Requisições|Requests|Solicitudes|Pedidos
+Mudanças|Changes|Cambios|Alterações
+Habilitação de mudança|Change enablement|Habilitación de cambios|Capacitação de alterações
+Novo|New|Nuevo|Novo
+Nova|New|Nueva|Nova
+Contenção|Containment|Contención|Contenção
+Erradicação|Eradication|Erradicación|Erradicação
+Recuperação|Recovery|Recuperación|Recuperação
+há|ago|hace|há
+Confirmar|Confirm|Confirmar|Confirmar
+Todas as áreas|All areas|Todas las áreas|Todas as áreas
+Cadeia de valor de serviço (ITIL 4)|Service value chain (ITIL 4)|Cadena de valor del servicio (ITIL 4)|Cadeia de valor do serviço (ITIL 4)
+Ciclo de vida de produtos e serviços (ITIL 5)|Product and service lifecycle (ITIL 5)|Ciclo de vida de productos y servicios (ITIL 5)|Ciclo de vida de produtos e serviços (ITIL 5)
+Resolução|Resolution|Resolución|Resolução
+Gestão de serviços (ITSM) ·|Service management (ITSM) ·|Gestión de servicios (ITSM) ·|Gestão de serviços (ITSM) ·
+ITSM · ITIL 4 e ITIL 5 · módulo adicional|ITSM · ITIL 4 and ITIL 5 · add-on module|ITSM · ITIL 4 e ITIL 5 · módulo adicional|ITSM · ITIL 4 e ITIL 5 · módulo adicional
+Nova central de serviços|New service centre|Nueva central de servicios|Nova central de serviços
+Central de serviços com ITIL 4 e ITIL 5|Service centre with ITIL 4 and ITIL 5|Central de servicios con ITIL 4 e ITIL 5|Central de serviços com ITIL 4 e ITIL 5
+Portal do solicitante, incidentes, requisições, problemas, mudanças, SLAs, catálogo, base de conhecimento e CMDB, conectados aos seus workspaces e planejamentos.|Requester portal, incidents, requests, problems, changes, SLAs, catalogue, knowledge base and CMDB, connected to your workspaces and plans.|Portal del solicitante, incidentes, solicitudes, problemas, cambios, SLA, catálogo, base de conocimiento y CMDB, conectados con tus espacios y planificaciones.|Portal do requerente, incidentes, pedidos, problemas, alterações, SLAs, catálogo, base de conhecimento e CMDB, ligados aos seus espaços de trabalho e planeamentos.
+Criar a partir de um modelo|Create from a template|Crear desde una plantilla|Criar a partir de um modelo
+Minhas centrais|My service centres|Mis centrales|As minhas centrais
+Nenhuma central ainda. Crie a primeira e comece pelo catálogo de serviços de exemplo.|No service centres yet. Create one and start with the example service catalogue.|Aún no hay centrales. Crea una y empieza con el catálogo de ejemplo.|Ainda não há centrais. Crie a primeira e comece pelo catálogo de exemplo.
+Você ainda não participa de nenhuma central de serviços.|You do not belong to a service centre yet.|Aún no perteneces a ninguna central de servicios.|Ainda não pertence a nenhuma central de serviços.
+O ITSM é um módulo adicional.|ITSM is an add-on module.|ITSM es un módulo adicional.|O ITSM é um módulo adicional.
+Ele não está incluído na licença dos seus workspaces. Solicite o acesso e a equipe da Digital Agile Technology entra em contato (há acesso de teste).|It is not included in your workspace licences. Request access and the Digital Agile Technology team will contact you (trial access is available).|No está incluido en las licencias de tus espacios. Solicita acceso y el equipo de Digital Agile Technology contactará contigo (hay acceso de prueba).|Não está incluído na licença dos seus espaços de trabalho. Peça acesso e a equipa da Digital Agile Technology entrará em contacto (há acesso de avaliação).
+Alguns dos seus workspaces não têm o módulo ITSM na licença:|Some of your workspaces do not have an ITSM licence:|Algunos espacios no tienen licencia ITSM:|Alguns dos seus espaços de trabalho não têm licença ITSM:
+A central pertence a um workspace (licença do módulo) e pode ser conectada depois a outros workspaces e planejamentos.|The centre belongs to a workspace (module licence) and can later connect to other workspaces and plans.|La central pertenece a un espacio (licencia del módulo) y puede conectarse a otros espacios y planificaciones.|A central pertence a um espaço de trabalho (licença do módulo) e pode ser ligada a outros espaços e planeamentos.
+Workspace (dono da licença)|Workspace (licence holder)|Espacio de trabajo (titular de la licencia)|Espaço de trabalho (titular da licença)
+Referência ITIL exibida|Displayed ITIL reference|Referencia ITIL mostrada|Referência ITIL apresentada
+Só ITIL 4|ITIL 4 only|Solo ITIL 4|Apenas ITIL 4
+Só ITIL 5|ITIL 5 only|Solo ITIL 5|Apenas ITIL 5
+Áreas de atendimento (modelos – dá para mudar depois em Administração)|Service areas (templates – editable later in Administration)|Áreas de atención (plantillas editables en Administración)|Áreas de atendimento (modelos editáveis na Administração)
+Criar central|Create service centre|Crear central|Criar central
+Central de serviços –|Service centre –|Central de servicios –|Central de serviços –
+Central de serviço|Service desk|Centro de atención|Central de serviço
+Como redefinir sua senha|How to reset your password|Cómo restablecer tu contraseña|Como redefinir a sua palavra-passe
+Diretório de usuários (SSO)|User directory (SSO)|Directorio de usuarios (SSO)|Diretório de utilizadores (SSO)
+Rede Wi-Fi do escritório|Office Wi-Fi network|Red wifi de la oficina|Rede Wi-Fi do escritório
+Seu acesso a esta central de serviços pode ter terminado, ou a licença do módulo ITSM expirou.|Your access to this service centre or its ITSM licence may have expired.|Puede que haya caducado tu acceso a esta central o su licencia ITSM.|O seu acesso a esta central ou a licença ITSM podem ter expirado.
+Seu e-mail não participa desta central de serviços, ou o acesso terminou.|Your email is not registered with this centre, or access has expired.|Tu correo no pertenece a esta central o el acceso ha caducado.|O seu e-mail não está registado nesta central ou o acesso expirou.
+Central de serviços da sua empresa|Your company's service centre|Central de servicios de tu empresa|Central de serviços da sua empresa
+O seu domínio @|Your domain @|Tu dominio @|O seu domínio @
+está liberado nesta central. Entre como solicitante para abrir e acompanhar chamados.|is allowed in this centre. Join as a requester to open and track tickets.|está autorizado en esta central. Entra como solicitante para abrir y seguir solicitudes.|está autorizado nesta central. Entre como requerente para abrir e acompanhar pedidos.
+Entrar na central|Join service centre|Entrar en la central|Entrar na central
+Não foi possível ler a central. A licença do módulo ITSM pode ter expirado ou seu acesso terminou.|Unable to load the centre. Its ITSM licence or your access may have expired.|No se pudo cargar la central. Puede que haya caducado su licencia ITSM o tu acceso.|Não foi possível carregar a central. A licença ITSM ou o seu acesso podem ter expirado.
+Fechamento automático após|Automatic closure after|Cierre automático después de|Fecho automático após
+Fila|Queue|Cola|Fila
+Catálogo|Catalogue|Catálogo|Catálogo
+Filtrar por área|Filter by area|Filtrar por área|Filtrar por área
+Seções|Sections|Secciones|Secções
+Descreva o que você precisa ou o que aconteceu|Describe what you need or what happened|Describe qué necesitas o qué ha ocurrido|Descreva o que precisa ou o que aconteceu
+Catálogo de serviços|Service catalogue|Catálogo de servicios|Catálogo de serviços
+· exige aprovação|· approval required|· requiere aprobación|· requer aprovação
+O catálogo ainda está vazio.|The catalogue is empty.|El catálogo está vacío.|O catálogo ainda está vazio.
+Cadastre serviços e ofertas na aba Catálogo.|Add services and offerings in the Catalogue tab.|Añade servicios y ofertas en la pestaña Catálogo.|Registe serviços e ofertas no separador Catálogo.
+Confirme a solução|Confirm the resolution|Confirma la solución|Confirme a solução
+Aguardando você|Waiting for you|Pendiente de tu respuesta|A aguardar a sua resposta
+Você ainda não abriu chamados. Escolha um item do catálogo ao lado.|You have not opened any tickets. Choose an item from the catalogue.|Aún no has abierto solicitudes. Elige un elemento del catálogo.|Ainda não abriu pedidos. Escolha um item do catálogo.
+Nenhum artigo encontrado. Escolha “Relatar um problema” ou um item do catálogo.|No articles found. Choose “Report a problem” or an item from the catalogue.|No se encontraron artículos. Elige «Informar de un problema» o un elemento del catálogo.|Não foram encontrados artigos. Escolha «Comunicar um problema» ou um item do catálogo.
+Desde quando, o que você tentou, mensagem de erro…|When it started, what you tried, error message…|Desde cuándo, qué has intentado, mensaje de error…|Desde quando, o que tentou, mensagem de erro…
+Informações que ajudam a atender|Information that helps us assist you|Información que nos ayuda a atenderte|Informações que ajudam a prestar assistência
+Não apague o e-mail ou arquivo suspeito e não clique em mais nada. A equipe de segurança vai analisar.|Do not delete the suspicious email or file or click anything else. The security team will investigate.|No borres el correo o archivo sospechoso ni hagas más clics. El equipo de seguridad lo analizará.|Não elimine o e-mail ou ficheiro suspeito nem clique em mais nada. A equipa de segurança irá analisar.
+Só a mim|Just me|Solo a mí|Apenas a mim
+Minha equipe ou área|My team or area|Mi equipo o área|A minha equipa ou área
+Qual a urgência?|How urgent is it?|¿Qué urgencia tiene?|Qual é a urgência?
+Serviço ou produto afetado|Affected service or product|Servicio o producto afectado|Serviço ou produto afetado
+Não sei|I don't know|No lo sé|Não sei
+Atribuídos a mim|Assigned to me|Asignados a mí|Atribuídos a mim
+Aguardando minha aprovação|Waiting for my approval|Pendientes de mi aprobación|A aguardar a minha aprovação
+Todos abertos|All open|Todos abiertos|Todos abertos
+Serviço:|Service:|Servicio:|Serviço:
+Identificação por tendência: nenhum grupo com|Trend detection: no group with|Detección de tendencias: ningún grupo con|Deteção de tendências: nenhum grupo com
+ou mais incidentes sem problema ligado nos últimos|or more incidents without a linked problem in the last|o más incidentes sin problema vinculado en los últimos|ou mais incidentes sem problema associado nos últimos
+dias.|days.|días.|dias.
+Tendência de incidentes recorrentes|Recurring incident trends|Tendencias de incidentes recurrentes|Tendência de incidentes recorrentes
+dias, sem problema ligado):|days, without a linked problem):|días, sin problema vinculado):|dias, sem problema associado):
+Identificado por tendência:|Identified by trend:|Identificado por tendencia:|Identificado por tendência:
+Mês anterior|Previous month|Mes anterior|Mês anterior
+Próximo mês|Next month|Mes siguiente|Mês seguinte
+sáb|Sat|sáb|sáb
+Sem grupo|No group|Sin grupo|Sem grupo
+Opções do quadro|Board options|Opciones del tablero|Opções do quadro
+Transição não permitida:|Transition not allowed:|Transición no permitida:|Transição não permitida:
+serviço|service|servicio|serviço
+aprovação|approval|aprobación|aprovação
+Gerenciamento de catálogo de serviço|Service catalogue management|Gestión del catálogo de servicios|Gestão do catálogo de serviços
+Serviços e produtos digitais (ITIL 5) com suas ofertas: o que o solicitante pode pedir ou relatar no portal, com formulário, aprovação, tarefas de cumprimento e grupo de suporte.|Services and digital products (ITIL 5) and their offerings: what requesters can ask for or report in the portal, with forms, approvals, fulfilment tasks and support groups.|Servicios y productos digitales (ITIL 5) con sus ofertas: qué puede pedir o comunicar el solicitante, con formularios, aprobaciones, tareas de cumplimiento y grupos de soporte.|Serviços e produtos digitais (ITIL 5) com as suas ofertas: o que o requerente pode pedir ou comunicar no portal, com formulário, aprovação, tarefas de execução e grupo de suporte.
+Nova categoria|New category|Nueva categoría|Nova categoria
+Grupo de suporte|Support group|Grupo de soporte|Grupo de suporte
+Em operação|Operational|En funcionamiento|Em operação
+As ofertas ligadas continuam e passam para “Ofertas gerais”.|Linked offerings are kept and moved to “General offerings”.|Las ofertas vinculadas se conservan y pasan a «Ofertas generales».|As ofertas associadas são mantidas e passam para «Ofertas gerais».
+Oferta do catálogo|Catalogue offering|Oferta del catálogo|Oferta do catálogo
+Requisição de serviço|Service request|Solicitud de servicio|Pedido de serviço
+Serviço ou produto|Service or product|Servicio o producto|Serviço ou produto
+Sem aprovadores, aprova quem for gestor da central.|If no approvers are set, a centre manager can approve.|Si no hay aprobadores, puede aprobar un gestor de la central.|Sem aprovadores definidos, um gestor da central pode aprovar.
+Campos do formulário|Form fields|Campos del formulario|Campos do formulário
+(uma por linha: id-do-grupo: título · grupos:|(one per line: group-id: title · groups:|(una por línea: id-del-grupo: título · grupos:|(uma por linha: id-do-grupo: título · grupos:
+Buscar artigos|Search articles|Buscar artículos|Pesquisar artigos
+visualizações ·|views ·|visualizaciones ·|visualizações ·
+Nenhum artigo. Publique soluções de contorno e respostas frequentes para o portal sugerir ao abrir chamado.|No articles yet. Publish workarounds and FAQs for suggestions when opening tickets.|Aún no hay artículos. Publica soluciones alternativas y preguntas frecuentes para sugerirlas al abrir solicitudes.|Ainda não há artigos. Publique soluções temporárias e respostas frequentes para sugerir ao abrir pedidos.
+Não resolveu|Not resolved|No resuelto|Não resolveu
+Editar artigo|Edit article|Editar artículo|Editar artigo
+Novo artigo|New article|Nuevo artículo|Novo artigo
+Conteúdo|Content|Contenido|Conteúdo
+Serviço/produto|Service/product|Servicio/producto|Serviço/produto
+Aplicação|Application|Aplicación|Aplicação
+conecta com|connects to|se conecta con|liga a
+Sem sinal|No signal|Sin señal|Sem sinal
+CMDB ligado a servidores, bancos e serviços (AWS, Azure e on-premise)|CMDB connected to servers, databases and services (AWS, Azure and on-premises)|CMDB conectada a servidores, bases de datos y servicios (AWS, Azure y locales)|CMDB ligada a servidores, bases de dados e serviços (AWS, Azure e locais)
+Novo monitor|New monitor|Nuevo monitor|Novo monitor
+min ou mais · e-mails dentro do limite diário da central.|min or more · emails within the centre's daily limit.|min o más · correos dentro del límite diario de la central.|min ou mais · e-mails dentro do limite diário da central.
+Último sinal|Last signal|Última señal|Último sinal
+Ligue um item do CMDB a um monitor. Quando ele cair ou passar do limite, a central abre o incidente sozinha, liga o SLA e avisa o grupo responsável.|Connect a configuration item to a monitor. If it goes down or exceeds a threshold, the centre opens an incident, starts the SLA and alerts the assigned group.|Conecta un elemento de configuración a un monitor. Si falla o supera un umbral, la central abre un incidente, inicia el SLA y avisa al grupo responsable.|Ligue um item de configuração a um monitor. Se falhar ou ultrapassar um limite, a central abre um incidente, inicia o SLA e avisa o grupo responsável.
+Guia de instalação do agente e das integrações com AWS e Azure|Agent installation and AWS/Azure integration guide|Guía de instalación del agente e integración con AWS y Azure|Guia de instalação do agente e das integrações com AWS e Azure
+Cadastre primeiro o item de configuração no CMDB.|Register the configuration item in the CMDB first.|Registra primero el elemento de configuración en la CMDB.|Registe primeiro o item de configuração na CMDB.
+· último sinal|· last signal|· última señal|· último sinal
+Grupo que recebe o incidente|Group receiving the incident|Grupo que recibe el incidente|Grupo que recebe o incidente
+Central de serviço (padrão)|Service desk (default)|Centro de atención (predeterminado)|Central de serviço (predefinida)
+Limites que geram alerta (%)|Alert thresholds (%)|Umbrales de alerta (%)|Limites que geram alertas (%)
+Criar e instalar|Create and install|Crear e instalar|Criar e instalar
+monitores por central.|monitors per centre.|monitores por central.|monitores por central.
+monitores HTTP por central.|HTTP monitors per centre.|monitores HTTP por central.|monitores HTTP por central.
+Informe uma URL que comece com http:// ou https://|Enter a URL starting with http:// or https://|Introduce una URL que empiece por http:// o https://|Introduza um URL que comece por http:// ou https://
+Excluir monitor|Delete monitor|Eliminar monitor|Eliminar monitor
+O monitor para de receber sinais (o agente instalado passa a ser recusado). Os incidentes já abertos continuam na fila.|The monitor stops receiving signals (the installed agent is rejected). Existing incidents stay in the queue.|El monitor deja de recibir señales (se rechaza el agente instalado). Los incidentes existentes permanecen en la cola.|O monitor deixa de receber sinais (o agente instalado é recusado). Os incidentes já abertos mantêm-se na fila.
+O token atual deixa de valer: o agente ou o webhook já instalado precisa ser atualizado com o novo comando.|The current token becomes invalid: update the installed agent or webhook with the new command.|El token actual deja de ser válido: actualiza el agente o webhook instalado con el nuevo comando.|O token atual deixa de ser válido: atualize o agente ou webhook instalado com o novo comando.
+Endpoint HTTPS para a assinatura do SNS (o tópico do alarme do CloudWatch)|HTTPS endpoint for the SNS subscription (CloudWatch alarm topic)|Endpoint HTTPS para la suscripción SNS (tema de alarma de CloudWatch)|Endpoint HTTPS para a subscrição SNS (tópico de alarme do CloudWatch)
+min (status, tempo de resposta e certificado SSL). Não precisa instalar nada.|min (status, response time and SSL certificate). No installation required.|min (estado, tiempo de respuesta y certificado SSL). No requiere instalación.|min (estado, tempo de resposta e certificado SSL). Não requer instalação.
+por segurança, o token aparece só desta vez (guardamos apenas o código de verificação). Se perder, gere um novo.|for security, the token is shown only once (we keep only its verification code). If lost, generate a new one.|por seguridad, el token solo se muestra una vez (solo conservamos su código de verificación). Si lo pierdes, genera otro.|por segurança, o token só é apresentado uma vez (guardamos apenas o código de verificação). Se o perder, gere outro.
+guia de instalação|installation guide|guía de instalación|guia de instalação
+Selecione o texto e copie com Ctrl+C|Select the text and copy with Ctrl+C|Selecciona el texto y copia con Ctrl+C|Selecione o texto e copie com Ctrl+C
+Gerenciamento de configuração de serviço|Service configuration management|Gestión de la configuración del servicio|Gestão da configuração do serviço
+Item de configuração|Configuration item|Elemento de configuración|Item de configuração
+Cadastre os itens de configuração (sistemas, servidores, equipamentos) e ligue-os a incidentes, problemas e mudanças.|Register configuration items (systems, servers, equipment) and link them to incidents, problems and changes.|Registra elementos de configuración (sistemas, servidores, equipos) y vincúlalos a incidentes, problemas y cambios.|Registe os itens de configuração (sistemas, servidores, equipamentos) e associe-os a incidentes, problemas e alterações.
+Novo item de configuração|New configuration item|Nuevo elemento de configuración|Novo item de configuração
+Crítica (P1)|Critical (P1)|Crítica (P1)|Crítica (P1)
+Média (P3)|Medium (P3)|Media (P3)|Média (P3)
+Observações|Notes|Observaciones|Observações
+Cadastre pelo menos dois itens de configuração.|Register at least two configuration items.|Registra al menos dos elementos de configuración.|Registe pelo menos dois itens de configuração.
+Novo relacionamento|New relationship|Nueva relación|Nova relação
+Relação|Relationship|Relación|Relação
+Sem serviço|No service|Sin servicio|Sem serviço
+Chamados no período|Tickets in period|Solicitudes del período|Pedidos no período
+SLA de resolução cumprido|Resolution SLA met|SLA de resolución cumplido|SLA de resolução cumprido
+tempo médio de resolução|mean resolution time|tiempo medio de resolución|tempo médio de resolução
+Satisfação (experiência)|Satisfaction (experience)|Satisfacción (experiencia)|Satisfação (experiência)
+Sugestões da IA aceitas|Accepted AI suggestions|Sugerencias de IA aceptadas|Sugestões da IA aceites
+sugestões|suggestions|sugerencias|sugestões
+Por serviço|By service|Por servicio|Por serviço
+Nenhum problema com incidentes ligados.|No problems with linked incidents.|No hay problemas con incidentes vinculados.|Não há problemas com incidentes associados.
+Aberto em|Opened on|Abierto el|Aberto em
+SLA resolução|Resolution SLA|SLA de resolución|SLA de resolução
+Código de encerramento|Closure code|Código de cierre|Código de fecho
+Resolvido com solução definitiva|Resolved with a permanent fix|Resuelto con solución definitiva|Resolvido com solução definitiva
+Resolvido com solução de contorno|Resolved with a workaround|Resuelto con solución alternativa|Resolvido com solução temporária
+Resolvido pelo próprio solicitante|Resolved by the requester|Resuelto por el solicitante|Resolvido pelo próprio requerente
+Sem reprodução / não confirmado|Not reproduced / unconfirmed|No reproducido / sin confirmar|Não reproduzido / não confirmado
+Solução (o solicitante recebe este texto)|Resolution (the requester receives this text)|Solución (el solicitante recibe este texto)|Solução (o requerente recebe este texto)
+ITIL: um erro conhecido é um problema com causa identificada e solução de contorno documentada.|ITIL: a known error is a problem with an identified cause and a documented workaround.|ITIL: un error conocido es un problema con causa identificada y solución alternativa documentada.|ITIL: um erro conhecido é um problema com causa identificada e solução temporária documentada.
+Solução de contorno|Workaround|Solución alternativa|Solução temporária
+Transição não permitida|Transition not allowed|Transición no permitida|Transição não permitida
+Faltam aprovações da autoridade de mudança (|Missing change authority approvals (|Faltan aprobaciones de la autoridad de cambios (|Faltam aprovações da autoridade de alterações (
+Defina os aprovadores (CAB) ou peça a um gestor.|Set the approvers (CAB) or ask a manager.|Define los aprobadores (CAB) o consulta a un gestor.|Defina os aprovadores (CAB) ou peça a um gestor.
+Defina a janela de implementação antes de agendar.|Set the implementation window before scheduling.|Define la ventana de implementación antes de programar.|Defina a janela de implementação antes de agendar.
+Preencha a revisão pós-implementação (PIR) na ficha.|Complete the post-implementation review (PIR) in the record.|Completa la revisión posterior a la implementación (PIR) en la ficha.|Preencha a revisão pós-implementação (PIR) na ficha.
+Mudança padrão é pré-aprovada: vá direto para Agendada.|A standard change is pre-approved: go straight to Scheduled.|Un cambio estándar está preaprobado: pasa directamente a Programado.|Uma alteração padrão está pré-aprovada: avance para Agendada.
+Solução:|Resolution:|Solución:|Solução:
+Todas as tarefas de cumprimento foram concluídas.|All fulfilment tasks are complete.|Se han completado todas las tareas de cumplimiento.|Todas as tarefas de execução estão concluídas.
+incidente(s) ligado(s) a este problema ainda estão abertos. Resolver todos com a solução definitiva?|incident(s) linked to this problem are still open. Resolve them all with the permanent fix?|incidentes vinculados a este problema siguen abiertos. ¿Resolverlos todos con la solución definitiva?|incidentes associados a este problema ainda estão abertos. Resolver todos com a solução definitiva?
+Resolvido pela solução definitiva do problema|Resolved by the problem's permanent fix|Resuelto mediante la solución definitiva del problema|Resolvido pela solução definitiva do problema
+Tipo de mudança|Change type|Tipo de cambio|Tipo de alteração
+Urgência|Urgency|Urgencia|Urgência
+Ideia ou sugestão|Idea or suggestion|Idea o sugerencia|Ideia ou sugestão
+Pesquisa de satisfação|Satisfaction survey|Encuesta de satisfacción|Inquérito de satisfação
+Sem mensagens ainda.|No messages yet.|Aún no hay mensajes.|Ainda não há mensagens.
+A equipe precisa de uma informação sua. Responda abaixo para o atendimento continuar.|The team needs more information. Reply below to continue.|El equipo necesita más información. Responde para continuar la atención.|A equipa precisa de mais informação. Responda abaixo para continuar o atendimento.
+Seu pedido está aguardando aprovação.|Your request is waiting for approval.|Tu solicitud está pendiente de aprobación.|O seu pedido aguarda aprovação.
+Confirmar solução|Confirm resolution|Confirmar solución|Confirmar solução
+Ainda não resolveu|Still not resolved|Aún no se ha resuelto|Ainda não está resolvido
+Sua avaliação:|Your rating:|Tu valoración:|A sua avaliação:
+Item do catálogo|Catalogue item|Elemento del catálogo|Item do catálogo
+Escreva uma mensagem para a equipe|Write a message to the team|Escribe un mensaje al equipo|Escreva uma mensagem à equipa
+Solicitante confirmou a solução|Requester confirmed the resolution|El solicitante confirmó la solución|O requerente confirmou a solução
+Conte o que ainda não funciona e clique de novo.|Describe what still fails and click again.|Describe qué sigue fallando y vuelve a pulsar.|Descreva o que ainda não funciona e clique novamente.
+Obrigado pela avaliação!|Thank you for your feedback!|¡Gracias por tu valoración!|Obrigado pela sua avaliação!
+por e-mail|by email|por correo|por e-mail
+Impacto × urgência|Impact × urgency|Impacto × urgencia|Impacto × urgência
+Solução|Resolution|Solución|Solução
+responsável|assignee|responsable|responsável
+vínculo|link|vínculo|ligação
+Escalonar (hierárquico)|Escalate to management|Escalar a la dirección|Escalar para a gestão
+por|by|por|por
+Solução de contorno:|Workaround:|Solución alternativa:|Solução temporária:
+Criar problema|Create problem|Crear problema|Criar problema
+Comunicação do incidente grave|Major incident communication|Comunicación del incidente grave|Comunicação do incidente grave
+Atualizações para partes interessadas (mostradas ao solicitante e enviadas por e-mail).|Stakeholder updates (shown to the requester and sent by email).|Actualizaciones para las partes interesadas (visibles al solicitante y enviadas por correo).|Atualizações para as partes interessadas (apresentadas ao requerente e enviadas por e-mail).
+Nova atualização|New update|Nueva actualización|Nova atualização
+IA: resumir para comunicação|AI: summarise for communication|IA: resumir para comunicación|IA: resumir para comunicação
+Cumprimento da requisição|Request fulfilment|Cumplimiento de la solicitud|Execução do pedido
+Sem tarefas. Elas são criadas a partir da oferta quando o cumprimento começa.|No tasks. They are created from the offering when fulfilment starts.|No hay tareas. Se crean desde la oferta al comenzar su cumplimiento.|Sem tarefas. São criadas a partir da oferta quando começa a execução.
+Nova tarefa|New task|Nueva tarea|Nova tarefa
+Identificado por tendência de incidentes.|Identified from incident trends.|Identificado por una tendencia de incidentes.|Identificado por uma tendência de incidentes.
+Mudanças para a solução definitiva|Changes for the permanent fix|Cambios para la solución definitiva|Alterações para a solução definitiva
+Criar mudança|Create change|Crear cambio|Criar alteração
+Responda a avaliação|Complete the assessment|Completa la evaluación|Responda à avaliação
+Avaliação de risco|Risk assessment|Evaluación de riesgos|Avaliação de risco
+Plano de implementação|Implementation plan|Plan de implementación|Plano de implementação
+Revisão pós-implementação (PIR)|Post-implementation review (PIR)|Revisión posterior a la implementación (PIR)|Revisão pós-implementação (PIR)
+dias)|days)|días)|dias)
+Resposta a incidente de segurança (SOC)|Security incident response (SOC)|Respuesta a incidentes de seguridad (SOC)|Resposta a incidentes de segurança (SOC)
+Tática (MITRE ATT&CK)|Tactic (MITRE ATT&CK)|Táctica (MITRE ATT&CK)|Tática (MITRE ATT&CK)
+Origem da detecção|Detection source|Origen de la detección|Origem da deteção
+EDR / antivírus|EDR / antivirus|EDR / antivirus|EDR / antivírus
+Inteligência de ameaças|Threat intelligence|Inteligencia de amenazas|Informação sobre ameaças
+IPs, domínios, hashes, remetentes…|IPs, domains, hashes, senders…|IP, dominios, hashes, remitentes…|IPs, domínios, hashes, remetentes…
+Ações de contenção e erradicação|Containment and eradication actions|Acciones de contención y erradicación|Ações de contenção e erradicação
+Comunicação à ANPD enviada|ANPD notification sent|Notificación a la ANPD enviada|Comunicação à ANPD enviada
+Complemento enviado à ANPD|Supplement sent to ANPD|Información complementaria enviada a la ANPD|Complemento enviado à ANPD
+Resolução CD/ANPD nº 15/2024: 3 dias úteis a partir da ciência (6 para agente de pequeno porte); complemento em até 20 dias úteis. Feriados não são descontados.|CD/ANPD Resolution 15/2024: 3 working days from awareness (6 for small entities); supplement within 20 working days. Public holidays are not deducted.|Resolución CD/ANPD 15/2024: 3 días laborables desde que se tiene conocimiento (6 para entidades pequeñas); información complementaria en 20 días laborables. No se descuentan festivos.|Resolução CD/ANPD n.º 15/2024: 3 dias úteis a partir do conhecimento (6 para agentes de pequena dimensão); complemento em até 20 dias úteis. Os feriados não são descontados.
+Criar problema (causa raiz)|Create problem (root cause)|Crear problema (causa raíz)|Criar problema (causa raiz)
+Registro de melhoria (melhoria contínua)|Improvement record (continual improvement)|Registro de mejora (mejora continua)|Registo de melhoria (melhoria contínua)
+Benefício esperado|Expected benefit|Beneficio esperado|Benefício esperado
+Mudança padrão: pré-aprovada pelo modelo, não passa pela autoridade de mudança.|Standard change: pre-approved by the template; no change authority approval required.|Cambio estándar: preaprobado por la plantilla; no requiere aprobación de la autoridad de cambios.|Alteração padrão: pré-aprovada pelo modelo; não requer aprovação da autoridade de alterações.
+Autoridade de mudança emergencial|Emergency change authority|Autoridad de cambios de emergencia|Autoridade de alterações de emergência
+Autoridade de mudança (CAB)|Change authority (CAB)|Autoridad de cambios (CAB)|Autoridade de alterações (CAB)
+Aprovação|Approval|Aprobación|Aprovação
+basta uma aprovação|one approval is enough|basta una aprobación|basta uma aprovação
+Comentário (opcional)|Comment (optional)|Comentario (opcional)|Comentário (opcional)
+Rejeitado na aprovação|Rejected during approval|Rechazado en la aprobación|Rejeitado na aprovação
+Ainda não está em nenhum planejamento.|Not in any planning yet.|Aún no está en ninguna planificación.|Ainda não está em nenhum planeamento.
+Nenhum planejamento conectado. Um gestor conecta em Configurações.|No connected plans. A manager can connect one in Settings.|No hay planificaciones conectadas. Un gestor puede conectarlas en Configuración.|Não há planeamentos ligados. Um gestor pode ligá-los nas Definições.
+Levar para o planejamento|Send to planning|Llevar a la planificación|Levar para o planeamento
+Aberto a partir de|Opened from|Abierto desde|Aberto a partir de
+Solução definitiva –|Permanent fix –|Solución definitiva –|Solução definitiva –
+Mudança para eliminar a causa do problema|Change to remove the problem's cause|Cambio para eliminar la causa del problema|Alteração para eliminar a causa do problema
+O fim da janela não pode ser antes do início.|The window must not end before it starts.|El final de la ventana no puede ser anterior al inicio.|O fim da janela não pode ser anterior ao início.
+O registro, a conversa e o histórico serão apagados. Prefira encerrar ou cancelar para manter o histórico.|The record, conversation and history will be deleted. Close or cancel instead to keep the history.|Se eliminarán el registro, la conversación y el historial. Es preferible cerrar o cancelar para conservar el historial.|O registo, a conversa e o histórico serão eliminados. Prefira fechar ou cancelar para manter o histórico.
+aberto disponível.|open and available.|abierto disponible.|aberto disponível.
+Passa o registro para um grupo com mais conhecimento técnico.|Passes the record to a group with more technical expertise.|Transfiere el registro a un grupo con más conocimientos técnicos.|Transfere o registo para um grupo com mais conhecimento técnico.
+Novo grupo|New group|Nuevo grupo|Novo grupo
+Escalonamento funcional para|Functional escalation to|Escalado funcional a|Escalonamento funcional para
+Escalonado para|Escalated to|Escalado a|Escalado para
+Escalonamento hierárquico|Hierarchical escalation|Escalado jerárquico|Escalonamento hierárquico
+Avisa a gestão (líder do grupo|Notifies management (group leader|Avisa a la dirección (responsable del grupo|Avisa a gestão (líder do grupo
+e gestores da central) para decidir prioridade, recursos ou comunicação.|and centre managers) to decide priority, resources or communication.|y gestores de la central) para decidir la prioridad, los recursos o la comunicación.|e gestores da central) para decidir a prioridade, os recursos ou a comunicação.
+gestão|management|gestión|gestão
+Hierárquico:|Hierarchical:|Jerárquico:|Hierárquico:
+Escalonamento hierárquico:|Hierarchical escalation:|Escalado jerárquico:|Escalonamento hierárquico:
+Gestão avisada|Management notified|Dirección informada|Gestão avisada
+Atualização do incidente grave|Major incident update|Actualización del incidente grave|Atualização do incidente grave
+Texto para as partes interessadas|Text for stakeholders|Texto para las partes interesadas|Texto para as partes interessadas
+Mostrar também na conversa com o solicitante|Also show in the requester conversation|Mostrar también en la conversación con el solicitante|Mostrar também na conversa com o requerente
+Atualização:|Update:|Actualización:|Atualização:
+· concluído no planejamento|· completed in planning|· completado en la planificación|· concluído no planeamento
+Sem acesso aos planejamentos conectados.|No access to the connected plans.|Sin acceso a las planificaciones conectadas.|Sem acesso aos planeamentos ligados.
+para o planejamento|to planning|a la planificación|para o planeamento
+Tipo de item|Item type|Tipo de elemento|Tipo de item
+com o status do ITSM e um link de volta para este registro.|with the ITSM status and a link back to this record.|con el estado ITSM y un enlace de regreso a este registro.|com o estado do ITSM e uma ligação para este registo.
+A IA está desligada nesta central (Configurações).|AI is disabled in this centre (Settings).|La IA está desactivada en esta central (Configuración).|A IA está desativada nesta central (Definições).
+Serviços:|Services:|Servicios:|Serviços:
+Sugerido por IA – a decisão é sua e fica registrada.|Suggested by AI – the decision is yours and is recorded.|Sugerido por IA: tú decides y la decisión queda registrada.|Sugerido por IA — a decisão é sua e fica registada.
+Por quê|Why|Por qué|Porquê
+Solução de contorno conhecida:|Known workaround:|Solución alternativa conocida:|Solução temporária conhecida:
+A IA não devolveu sugestão.|AI did not return a suggestion.|La IA no devolvió ninguna sugerencia.|A IA não devolveu uma sugestão.
+Sugerido por IA – revise antes de enviar|Suggested by AI – review before sending|Sugerido por IA: revisa antes de enviar|Sugerido por IA — reveja antes de enviar
+A IA não devolveu resumo.|AI did not return a summary.|La IA no devolvió ningún resumen.|A IA não devolveu um resumo.
+SLAs do SOC – incidentes de segurança|SOC SLAs – security incidents|SLA del SOC: incidentes de seguridad|SLAs do SOC — incidentes de segurança
+Por severidade, em minutos. A área SOC usa calendário 24×7 por padrão.|By severity, in minutes. The SOC area uses a 24×7 calendar by default.|Por gravedad, en minutos. El área SOC utiliza un calendario 24×7 por defecto.|Por gravidade, em minutos. A área SOC usa um calendário 24×7 por predefinição.
+Contenção (min)|Containment (min)|Contención (min)|Contenção (min)
+Resolução (min)|Resolution (min)|Resolución (min)|Resolução (min)
+Salvar SLAs do SOC|Save SOC SLAs|Guardar SLA del SOC|Guardar SLAs do SOC
+Carregar parametrização pelo Excel|Load configuration from Excel|Cargar configuración desde Excel|Carregar parametrização a partir do Excel
+Calendários|Calendars|Calendarios|Calendários
+Áreas de atendimento|Service areas|Áreas de atención|Áreas de atendimento
+Cada área vem de um modelo com grupos, categorias, serviços, ofertas do portal, calendário e SLAs. Depois de criada, tudo pode ser editado no Catálogo, em Grupos e em SLAs.|Each area starts from a template with groups, categories, services, portal offerings, a calendar and SLAs. After creation, edit them in Catalogue, Groups and SLAs.|Cada área parte de una plantilla con grupos, categorías, servicios, ofertas, calendario y SLA. Después se pueden editar en Catálogo, Grupos y SLA.|Cada área parte de um modelo com grupos, categorias, serviços, ofertas, calendário e SLAs. Após a criação, pode editá-los no Catálogo, em Grupos e em SLAs.
+Calendário|Calendar|Calendario|Calendário
+E-mail para abrir chamados|Email for opening tickets|Correo para abrir solicitudes|E-mail para abrir pedidos
+Horário comercial|Business hours|Horario laboral|Horário de expediente
+Nenhuma área ainda: os registros ficam em “Geral”.|No areas yet: records go into “General”.|Aún no hay áreas: los registros quedan en «General».|Ainda não há áreas: os registos ficam em «Geral».
+Nome (opcional, ex.: TI – Filial Sul)|Name (optional, e.g. IT – South branch)|Nombre (opcional, p. ej., TI – Sucursal Sur)|Nome (opcional, p. ex., TI — Delegação Sul)
+Adicionar área|Add area|Añadir área|Adicionar área
+Domínios da empresa e Office 365|Company domains and Office 365|Dominios de la empresa y Office 365|Domínios da empresa e Office 365
+Quem entrar com e-mail de um domínio cadastrado pode se juntar à central como solicitante, sem convite individual. Combine com o login da Microsoft para os usuários do Office 365.|Anyone signing in with a registered domain can join as a requester without an individual invitation. Combine with Microsoft sign-in for Office 365 users.|Quien entre con un dominio registrado puede unirse como solicitante sin invitación individual. Combínalo con el acceso Microsoft para usuarios de Office 365.|Quem entrar com um domínio registado pode aderir como requerente sem convite individual. Combine com o início de sessão Microsoft para utilizadores do Office 365.
+Adicionar domínio|Add domain|Añadir dominio|Adicionar domínio
+Login com Microsoft ativo.|Microsoft sign-in enabled.|Inicio de sesión con Microsoft activado.|Início de sessão com Microsoft ativo.
+Os usuários do Office 365 entram com “Entrar com Microsoft” e confirmam o e-mail uma única vez.|Office 365 users choose “Sign in with Microsoft” and verify their email once.|Los usuarios de Office 365 eligen «Entrar con Microsoft» y verifican su correo una vez.|Os utilizadores do Office 365 escolhem «Entrar com Microsoft» e confirmam o e-mail uma única vez.
+Login com Microsoft (Office 365): aguardando configuração.|Microsoft sign-in (Office 365): awaiting setup.|Inicio con Microsoft (Office 365): pendiente de configuración.|Início de sessão Microsoft (Office 365): a aguardar configuração.
+Passos: 1) registrar o aplicativo no Microsoft Entra (portal.azure.com) com a URL de retorno do Firebase; 2) ativar o provedor Microsoft no Firebase Authentication com o ID e o segredo do aplicativo; 3) ligar|Steps: 1) register the app in Microsoft Entra (portal.azure.com) with the Firebase callback URL; 2) enable the Microsoft provider in Firebase Authentication with the app ID and secret; 3) enable|Pasos: 1) registra la aplicación en Microsoft Entra (portal.azure.com) con la URL de retorno Firebase; 2) activa el proveedor Microsoft en Firebase Authentication con el ID y secreto; 3) activa|Passos: 1) registar a aplicação no Microsoft Entra (portal.azure.com) com o URL de retorno Firebase; 2) ativar o fornecedor Microsoft no Firebase Authentication com o ID e o segredo; 3) ativar
+em config.js (e, se quiser só uma empresa, o tenant em|in config.js (and, to restrict to one company, the tenant in|en config.js (y, para limitar a una empresa, el tenant en|em config.js (e, para limitar a uma empresa, o tenant em
+Receber chamados por e-mail|Receive tickets by email|Recibir solicitudes por correo|Receber pedidos por e-mail
+Cada e-mail novo vira um chamado (na área SOC, incidente de segurança) e recebe uma confirmação com o número. Respostas com [INC-0001] no assunto viram comentários. No Office 365, crie uma regra que redireciona a caixa de suporte (ex.: suporte@empresa.com.br) para o endereço da área.|Each new email becomes a ticket (a security incident in SOC) and receives a numbered confirmation. Replies with [INC-0001] in the subject become comments. In Office 365, redirect the support mailbox to the area's address.|Cada correo nuevo crea una solicitud (incidente de seguridad en SOC) y recibe una confirmación con número. Las respuestas con [INC-0001] en el asunto crean comentarios. En Office 365, redirige el buzón de soporte a la dirección del área.|Cada novo e-mail cria um pedido (incidente de segurança no SOC) e recebe uma confirmação numerada. Respostas com [INC-0001] no assunto criam comentários. No Office 365, redirecione a caixa de suporte para o endereço da área.
+Quem pode abrir chamado por e-mail|Who can open tickets by email|Quién puede abrir solicitudes por correo|Quem pode abrir pedidos por e-mail
+Só pessoas da central|Centre members only|Solo miembros de la central|Apenas membros da central
+Pessoas da central e dos domínios cadastrados|Centre members and registered domains|Miembros de la central y dominios registrados|Membros da central e domínios registados
+Última leitura da caixa:|Last mailbox check:|Última lectura del buzón:|Última leitura da caixa:
+ainda não houve (o leitor de e-mails precisa ser ativado no notificador da plataforma)|not checked yet (enable the email reader in the platform notifier)|aún no se ha realizado (activa el lector en el notificador de la plataforma)|ainda não ocorreu (ative o leitor de e-mails no notificador da plataforma)
+Área criada com grupos, catálogo e calendário do modelo|Area created with the template's groups, catalogue and calendar|Área creada con los grupos, catálogo y calendario de la plantilla|Área criada com os grupos, catálogo e calendário do modelo
+Calendário da área atualizado|Area calendar updated|Calendario del área actualizado|Calendário da área atualizado
+Remover área|Remove area|Eliminar área|Remover área
+A área sai da lista e das ofertas do portal.|The area is removed from the list and portal offerings.|Se elimina el área de la lista y de las ofertas del portal.|A área é removida da lista e das ofertas do portal.
+Grupos, serviços e categorias da área são mantidos.|The area's groups, services and categories are kept.|Se conservan los grupos, servicios y categorías del área.|Os grupos, serviços e categorias da área são mantidos.
+Domínio inválido|Invalid domain|Dominio no válido|Domínio inválido
+Use o domínio da empresa, não um provedor de e-mail público.|Use the company domain, not a public email provider.|Usa el dominio de la empresa, no un proveedor público de correo.|Use o domínio da empresa, não um fornecedor público de e-mail.
+Recebimento por e-mail salvo|Email intake saved|Recepción por correo guardada|Receção por e-mail guardada
+CSV fora do modelo: faltam as colunas Prioridade e Resolução. Baixe o modelo CSV de SLAs.|Invalid CSV format: missing Prioridade and Resolução columns. Download the SLA CSV template.|Formato CSV incorrecto: faltan las columnas Prioridade y Resolução. Descarga la plantilla CSV de SLA.|CSV fora do modelo: faltam as colunas Prioridade e Resolução. Transfira o modelo CSV de SLAs.
+Digital Agile Technology. Todos os direitos reservados. Uso exclusivo de clientes do|Digital Agile Technology. All rights reserved. For the exclusive use of customers of|Digital Agile Technology. Todos los derechos reservados. Uso exclusivo de clientes de|Digital Agile Technology. Todos os direitos reservados. Uso exclusivo de clientes de
+Padrão|Default|Predeterminado|Predefinição
+: Tipo deve ser Incidente ou SOC.|: Type must be Incidente or SOC.|: el tipo debe ser Incidente o SOC.|: o tipo deve ser Incidente ou SOC.
+Áreas, linha|Áreas, row|Áreas, fila|Áreas, linha
+” não existe (use TI, Infraestrutura, SOC, RH, Facilities, Financeiro ou Jurídico).|” does not exist (use TI, Infraestrutura, SOC, RH, Facilities, Financeiro or Jurídico).|» no existe (usa TI, Infraestrutura, SOC, RH, Facilities, Financeiro o Jurídico).|» não existe (use TI, Infraestrutura, SOC, RH, Facilities, Financeiro ou Jurídico).
+Nova área:|New area:|Nueva área:|Nova área:
+: área “|: area “|: área «|: área «
+” não encontrada (cadastre na aba Áreas).|” not found (register it in the Areas tab).|» no encontrada (regístrala en la pestaña Áreas).|» não encontrada (registe-a no separador Áreas).
+: prioridade/severidade inválida.|: invalid priority/severity.|: prioridad/gravedad no válida.|: prioridade/gravidade inválida.
+: prazos precisam ser números maiores que zero.|: deadlines must be numbers greater than zero.|: los plazos deben ser números mayores que cero.|: os prazos devem ser números superiores a zero.
+: 1ª resposta maior que a resolução.|: first response exceeds resolution.|: la primera respuesta supera la resolución.|: a primeira resposta excede a resolução.
+: serviço “|: service “|: servicio «|: serviço «
+” não está no catálogo.|” is not in the catalogue.|» no está en el catálogo.|» não está no catálogo.
+SLA de incidentes e requisições|Incident and request SLA|SLA de incidentes y solicitudes|SLA de incidentes e pedidos
+padrão(ões) e|default(s) and|predeterminados y|predefinições e
+política(s) por área ou serviço|policies by area or service|políticas por área o servicio|políticas por área ou serviço
+Usuários, linha|Usuários, row|Usuários, fila|Usuários, linha
+: e-mail inválido.|: invalid email.|: correo no válido.|: e-mail inválido.
+” não existe.|” does not exist.|» no existe.|» não existe.
+usuário(s) cadastrados ou atualizados|users registered or updated|usuarios registrados o actualizados|utilizadores registados ou atualizados
+Nenhuma aba reconhecida. Use o modelo (abas Áreas, SLA Incidentes, SLA SOC, Calendários, Usuários).|No recognised sheet. Use the template (Áreas, SLA Incidentes, SLA SOC, Calendários, Usuários sheets).|No se reconoce ninguna hoja. Usa la plantilla (Áreas, SLA Incidentes, SLA SOC, Calendários, Usuários).|Nenhum separador reconhecido. Use o modelo (Áreas, SLA Incidentes, SLA SOC, Calendários, Usuários).
+problema(s) – essas linhas serão ignoradas:|issue(s) – these rows will be ignored:|problemas: se ignorarán estas filas:|problemas — estas linhas serão ignoradas:
+Parametrização aplicada.|Configuration applied.|Configuración aplicada.|Parametrização aplicada.
+Só gestores da central alteram as configurações.|Only centre managers can change settings.|Solo los gestores de la central pueden cambiar la configuración.|Apenas os gestores da central podem alterar as definições.
+Usuários e acesso|Users and access|Usuarios y acceso|Utilizadores e acesso
+SLAs e calendários|SLAs and calendars|SLA y calendarios|SLAs e calendários
+Mudanças (CAB)|Changes (CAB)|Cambios (CAB)|Alterações (CAB)
+Conexões|Connections|Conexiones|Ligações
+Só ITIL 4 (cadeia de valor de serviço)|ITIL 4 only (service value chain)|Solo ITIL 4 (cadena de valor del servicio)|Apenas ITIL 4 (cadeia de valor do serviço)
+Só ITIL 5 (ciclo de vida de produtos e serviços)|ITIL 5 only (product and service lifecycle)|Solo ITIL 5 (ciclo de vida de productos y servicios)|Apenas ITIL 5 (ciclo de vida de produtos e serviços)
+Regra de aprovação|Approval rule|Regla de aprobación|Regra de aprovação
+Todos os aprovadores|All approvers|Todos los aprobadores|Todos os aprovadores
+Pessoas e papéis|People and roles|Personas y roles|Pessoas e funções
+Agentes atendem e veem tudo; solicitantes só abrem e acompanham os próprios chamados. Membros dos workspaces conectados entram como solicitantes.|Agents handle and view everything; requesters open and track only their own tickets. Connected workspace members join as requesters.|Los agentes atienden y ven todo; los solicitantes solo abren y siguen sus propias solicitudes. Los miembros de espacios conectados entran como solicitantes.|Os agentes atendem e veem tudo; os requerentes só abrem e acompanham os seus próprios pedidos. Os membros dos espaços ligados entram como requerentes.
+Usados na atribuição, nas raias do quadro, no escalonamento funcional e nos OLAs (prazos internos por grupo).|Used for assignment, board swimlanes, functional escalation and OLAs (internal deadlines per group).|Se usan en la asignación, carriles del tablero, escalado funcional y OLA (plazos internos por grupo).|Usados na atribuição, nas faixas do quadro, no escalonamento funcional e nos OLAs (prazos internos por grupo).
+Líder|Leader|Responsable|Líder
+Novo grupo (ex.: Redes)|New group (e.g. Networks)|Nuevo grupo (p. ej., Redes)|Novo grupo (p. ex., Redes)
+Adicionar grupo|Add group|Añadir grupo|Adicionar grupo
+Prioridade: impacto × urgência|Priority: impact × urgency|Prioridad: impacto × urgencia|Prioridade: impacto × urgência
+Impacto ↓ / Urgência →|Impact ↓ / Urgency →|Impacto ↓ / Urgencia →|Impacto ↓ / Urgência →
+Salvar matriz|Save matrix|Guardar matriz|Guardar matriz
+Níveis de serviço (SLA) – incidentes e requisições|Service levels (SLA) – incidents and requests|Niveles de servicio (SLA): incidentes y solicitudes|Níveis de serviço (SLA) — incidentes e pedidos
+Fuso: Brasília (UTC−3). O relógio pausa em “Aguardando cliente” e “Aguardando aprovação”.|Time zone: Brasília (UTC−3). The clock pauses in “Waiting for customer” and “Waiting for approval”.|Zona horaria: Brasilia (UTC−3). El reloj se pausa en «Pendiente del cliente» y «Pendiente de aprobación».|Fuso: Brasília (UTC−3). O relógio pausa em «A aguardar o cliente» e «A aguardar aprovação».
+Salvar SLAs|Save SLAs|Guardar SLA|Guardar SLAs
+Política|Policy|Política|Política
+todos os serviços|all services|todos los servicios|todos os serviços
+· área|· area|· área|· área
+· contenção|· containment|· contención|· contenção
+· resolução|· resolution|· resolución|· resolução
+Nome (ex.: Ouro)|Name (e.g. Gold)|Nombre (p. ej., Oro)|Nome (p. ex., Ouro)
+Incidente / requisição|Incident / request|Incidente / solicitud|Incidente / pedido
+SOC (segurança)|SOC (security)|SOC (seguridad)|SOC (segurança)
+contenção (SOC)|containment (SOC)|contención (SOC)|contenção (SOC)
+resolução|resolution|resolución|resolução
+Autoridade de mudança|Change authority|Autoridad de cambios|Autoridade de alterações
+CAB (mudanças normais)|CAB (normal changes)|CAB (cambios normales)|CAB (alterações normais)
+Membros dos workspaces conectados podem abrir chamados como solicitantes, e a central aparece como atalho no workspace. Conectar exige ser dono do workspace.|Members of connected workspaces can open tickets as requesters; the centre appears as a workspace shortcut. Connecting requires workspace ownership.|Los miembros de espacios conectados pueden abrir solicitudes; la central aparece como acceso directo. Para conectar debes ser propietario del espacio.|Os membros dos espaços ligados podem abrir pedidos; a central surge como atalho. A ligação requer ser proprietário do espaço.
+Problemas, mudanças e melhorias podem virar itens destes planejamentos; mudanças aprovadas aparecem como marcos no roadmap.|Problems, changes and improvements can become planning items; approved changes appear as roadmap milestones.|Los problemas, cambios y mejoras pueden convertirse en elementos de planificación; los cambios aprobados aparecen como hitos del roadmap.|Problemas, alterações e melhorias podem tornar-se itens de planeamento; alterações aprovadas aparecem como marcos no roadmap.
+Excluir central|Delete service centre|Eliminar central|Eliminar central
+Apaga todos os registros, catálogo, base de conhecimento e CMDB desta central.|Deletes all records, catalogue, knowledge base and CMDB in this centre.|Elimina todos los registros, el catálogo, la base de conocimiento y la CMDB de esta central.|Elimina todos os registos, catálogo, base de conhecimento e CMDB desta central.
+Pessoa adicionada. Ela entra pelo link da central com este e-mail.|Person added. They sign in using the centre's link and this email.|Persona añadida. Entra con el enlace de la central y este correo.|Pessoa adicionada. Entra pela ligação da central com este e-mail.
+Grupo salvo|Group saved|Grupo guardado|Grupo guardado
+Matriz salva|Matrix saved|Matriz guardada|Matriz guardada
+SLAs salvos (valem para os novos chamados e mudanças de prioridade)|SLAs saved (apply to new tickets and priority changes)|SLA guardados (se aplican a nuevas solicitudes y cambios de prioridad)|SLAs guardados (aplicam-se a novos pedidos e alterações de prioridade)
+A 1ª resposta precisa ser menor que a resolução.|First response must be shorter than resolution.|La primera respuesta debe ser menor que la resolución.|A primeira resposta deve ser inferior à resolução.
+Informe o prazo de contenção da política do SOC.|Enter the SOC policy's containment deadline.|Introduce el plazo de contención de la política SOC.|Introduza o prazo de contenção da política SOC.
+Política adicionada|Policy added|Política añadida|Política adicionada
+Autoridade de mudança salva|Change authority saved|Autoridad de cambios guardada|Autoridade de alterações guardada
+workspace da licença|licence workspace|espacio de la licencia|espaço de trabalho da licença
+conectado por outro dono|connected by another owner|conectado por otro propietario|ligado por outro proprietário
+Nenhum planejamento nos workspaces da central. Crie um em Meus quadros → Novo planejamento (há modelos de Service management).|No plans in this centre's workspaces. Create one in My boards → New plan (Service management templates available).|No hay planificaciones en los espacios de la central. Crea una en Mis tableros → Nueva planificación (hay plantillas de gestión de servicios).|Não há planeamentos nos espaços da central. Crie um em Os meus quadros → Novo planeamento (há modelos de gestão de serviços).
+Nada para sincronizar|Nothing to synchronise|No hay nada que sincronizar|Nada para sincronizar
+Pessoas sincronizadas|People synchronised|Personas sincronizadas|Pessoas sincronizadas
+Excluir central de serviços|Delete service centre|Eliminar central de servicios|Eliminar central de serviços
+Digite o nome da central para confirmar:|Type the centre name to confirm:|Escribe el nombre de la central para confirmar:|Introduza o nome da central para confirmar:
+Excluir definitivamente|Delete permanently|Eliminar definitivamente|Eliminar definitivamente
+Como funciona a central de serviços|How the service centre works|Cómo funciona la central de servicios|Como funciona a central de serviços
+O módulo segue o|The module follows|El módulo sigue|O módulo segue o
+ITIL (Versão 5)|ITIL (Version 5)|ITIL (versión 5)|ITIL (Versão 5)
+Princípios orientadores|Guiding principles|Principios orientadores|Princípios orientadores
+Práticas nesta versão|Practices in this version|Prácticas en esta versión|Práticas nesta versão
+Central de serviço:|Service desk:|Centro de atención:|Central de serviço:
+portal do solicitante (catálogo, “Meus chamados”) e console do agente (filas, quadros).|requester portal (catalogue, “My tickets”) and agent console (queues, boards).|portal del solicitante (catálogo, «Mis solicitudes») y consola del agente (colas, tableros).|portal do requerente (catálogo, «Os meus pedidos») e consola do agente (filas, quadros).
+prioridade por impacto × urgência (P1–P4), grupos, escalonamento funcional e hierárquico, incidente grave com comunicação.|priority by impact × urgency (P1–P4), groups, functional and hierarchical escalation, major incident communications.|prioridad por impacto × urgencia (P1–P4), grupos, escalado funcional y jerárquico y comunicación de incidentes graves.|prioridade por impacto × urgência (P1–P4), grupos, escalonamento funcional e hierárquico e comunicação de incidentes graves.
+Requisição de serviço:|Service request:|Solicitud de servicio:|Pedido de serviço:
+ofertas do catálogo com formulário, aprovação e tarefas de cumprimento.|catalogue offerings with forms, approval and fulfilment tasks.|ofertas del catálogo con formulario, aprobación y tareas de cumplimiento.|ofertas do catálogo com formulário, aprovação e tarefas de execução.
+abertura manual ou por tendência, controle de problema, erro conhecido e solução de contorno.|manual or trend-based creation, problem control, known errors and workarounds.|creación manual o por tendencias, control de problemas, errores conocidos y soluciones alternativas.|abertura manual ou por tendência, controlo de problemas, erros conhecidos e soluções temporárias.
+Habilitação de mudança:|Change enablement:|Habilitación de cambios:|Capacitação de alterações:
+padrão, normal e emergencial; avaliação de risco, CAB, calendário e revisão pós-implementação.|standard, normal and emergency; risk assessment, CAB, calendar and post-implementation review.|estándar, normal y de emergencia; evaluación de riesgos, CAB, calendario y revisión posterior.|padrão, normal e de emergência; avaliação de risco, CAB, calendário e revisão pós-implementação.
+Nível de serviço:|Service level:|Nivel de servicio:|Nível de serviço:
+SLAs de 1ª resposta e resolução, pausa em “Aguardando cliente”, verde/amarelo/vermelho e OLAs por grupo.|first response and resolution SLAs, pause in “Waiting for customer”, green/amber/red and OLAs per group.|SLA de primera respuesta y resolución, pausa en «Pendiente del cliente», verde/amarillo/rojo y OLA por grupo.|SLAs de primeira resposta e resolução, pausa em «A aguardar o cliente», verde/amarelo/vermelho e OLAs por grupo.
+Catálogo, conhecimento e CMDB:|Catalogue, knowledge and CMDB:|Catálogo, conocimiento y CMDB:|Catálogo, conhecimento e CMDB:
+serviços e produtos digitais, artigos sugeridos ao abrir chamado, itens de configuração e impacto.|services and digital products, articles suggested when opening tickets, configuration items and impact.|servicios y productos digitales, artículos sugeridos al abrir solicitudes, elementos de configuración e impacto.|serviços e produtos digitais, artigos sugeridos ao abrir pedidos, itens de configuração e impacto.
+Melhoria contínua:|Continual improvement:|Mejora continua:|Melhoria contínua:
+Revise o catálogo e os grupos de suporte.|Review the catalogue and support groups.|Revisa el catálogo y los grupos de soporte.|Reveja o catálogo e os grupos de suporte.
+Ajuste matriz de prioridade, SLAs e calendário em Configurações.|Adjust the priority matrix, SLAs and calendar in Settings.|Ajusta la matriz de prioridad, los SLA y el calendario en Configuración.|Ajuste a matriz de prioridade, os SLAs e o calendário nas Definições.
+Conecte workspaces (solicitantes) e planejamentos (problemas, mudanças e melhorias viram itens).|Connect workspaces (requesters) and plans (problems, changes and improvements become items).|Conecta espacios de trabajo (solicitantes) y planificaciones (problemas, cambios y mejoras se convierten en elementos).|Ligue espaços de trabalho (requerentes) e planeamentos (problemas, alterações e melhorias tornam-se itens).
+Compartilhe o link da central: quem não é agente vê o portal.|Share the centre link: non-agents see the portal.|Comparte el enlace de la central: quienes no son agentes ven el portal.|Partilhe a ligação da central: quem não é agente vê o portal.
