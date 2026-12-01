@@ -145,7 +145,7 @@
   /* chips */
   function prioChip(p) { const x = I.PRIO[p] || I.PRIO.P3; return p ? '<span class="it-prio" style="--c:' + x.color + '">' + esc(p) + "</span>" : ""; }
   function kindChip(k) { const x = KN[k] || KN.incident; return '<span class="it-kind" style="--c:' + x.color + '">' + IC(x.icon, 13) + " " + esc(x.name) + "</span>"; }
-  function stChip(r) { const s = I.status(r.kind, r.status); return '<span class="it-st c-' + s.cat + '">' + esc(s.name) + "</span>"; }
+  function stChip(r) { const s = I.status(r.kind, r.status); return '<span class="it-st c-' + s.cat + '">' + esc(UI(s.name)) + "</span>"; }
   function vcChips(r) {
     const v = I.valueChain(r), f = fw(), out = [];
     if (f !== "itil5") out.push(UI('<span class="it-vc" title="Cadeia de valor de serviço (ITIL 4)">ITIL 4 · ') + esc(v.n4) + "</span>");
@@ -590,7 +590,7 @@
     const majors = open.filter(function (r) { return r.major; });
     el.innerHTML = (majors.length ? '<div class="it-banner red">' + IC("alert", 16) + " <b>" + majors.length + (majors.length === 1 ? UI(" incidente grave em andamento") : UI(" incidentes graves em andamento")) + ":</b> " + majors.map(function (r) { return '<button class="link" data-open="' + esc(r.id) + '">' + esc(r.key + " " + r.title) + "</button>"; }).join(" · ") + "</div>" : "") +
       '<div class="it-bar"><div class="it-chips" role="tablist">' + Object.keys(Qs).map(function (k) { const n = open.filter(Qs[k][1]).length; return '<button class="it-chipf' + (k === cur ? " on" : "") + '" data-q="' + k + '">' + esc(Qs[k][0]) + ' <span class="it-count">' + n + "</span></button>"; }).join("") + "</div>" +
-      '<input class="it-q" type="search" placeholder="Buscar por chave, título ou solicitante" value="' + esc(filter.q) + '"></div>' + table(rows, UI("Nada nesta fila."));
+      UI('<input class="it-q" type="search" placeholder="Buscar por chave, título ou solicitante" value="') + esc(filter.q) + '"></div>' + table(rows, UI("Nada nesta fila."));
     el.querySelectorAll("[data-q]").forEach(function (b) { b.onclick = function () { filter.queue = b.dataset.q; renderView(); }; });
     const q = el.querySelector(".it-q"); q.oninput = function () { filter.q = q.value; const p = q.selectionStart; renderView(); const n = document.querySelector(".it-q"); n.focus(); n.setSelectionRange(p, p); };
     bindRows(el);

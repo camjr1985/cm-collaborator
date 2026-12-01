@@ -6,7 +6,7 @@ const PW=process.env.PW||'playwright';
 const {chromium,devices}=await import(PW.endsWith('.mjs')?PW:PW+'/index.mjs');
 const BASE=process.env.BASE||'http://localhost:8766';
 const MOCK=fs.readFileSync(new URL('./mock-firebase.js',import.meta.url),'utf8');
-const catalogueSource=fs.readFileSync(new URL('../assets/js/i18n-ui.js',import.meta.url),'utf8');
+const catalogueSource=fs.readFileSync(new URL('../assets/js/i18n-ui.js',import.meta.url),'utf8').replace(/\r\n/g,'\n');
 const catalogue=JSON.parse(catalogueSource.split('  const C = ')[1].split(';\n  window.CM_PTPT = ')[0]);
 const unchangedTokens=new Set(['Salvar','Nova mudança','SLA Incidentes','SLA SOC','Áreas','Calendários','Usuários']); // fixtures + documented import schema
 async function assertNoKnownMixedText(page,lang){
@@ -32,6 +32,7 @@ try{for(const lang of Object.keys(langNames)){
  // Help may be shown on a fresh context. Dismiss without altering test data.
  const help=p.getByRole('dialog');if(await help.count()){const buttons=help.getByRole('button');await buttons.last().click();}
  await p.getByRole('button',{name:names.queue,exact:true}).waitFor();
+ if(lang==='es')await p.getByRole('searchbox',{name:'Buscar por clave, título o solicitante',exact:true}).waitFor();
  assert.equal(await p.locator('h1').innerText(),'Salvar','user title must not be translated');
  assert.equal(await p.locator('[data-lang-switch] button').count(),4,'language picker must be reachable inside ITSM');
  const sections=await p.locator('nav.it-tabs button').count();

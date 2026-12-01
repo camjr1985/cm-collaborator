@@ -2,6 +2,8 @@
 
 Data: **01/12/2026**. Base de implementação: arquitetura documentada em `dafc730`.
 
+Verificação pós-publicação do PR #1: acrescentada a tradução do placeholder da pesquisa e tradução do rótulo de estado no momento da apresentação, sem alterar o identificador do estado ou o conteúdo do chamado. A regeneração dos catálogos também normaliza CRLF/LF para funcionar após checkout no Windows.
+
 ## Verificações locais realizadas
 
 | Verificação | Evidência / resultado |
