@@ -6497,6 +6497,11 @@
     "Deadline",
     "Plazo",
     "Prazo"
+  ],
+  "Buscar por chave, título ou solicitante": [
+    "Search by key, title or requester",
+    "Buscar por clave, título o solicitante",
+    "Pesquisar por chave, título ou requerente"
   ]
 };
   window.CM_PTPT = {
@@ -7709,7 +7714,8 @@
   "Prazo": "Prazo",
   "Papel": "Função",
   "Origem": "Origem",
-  "Pessoa": "Pessoa"
+  "Pessoa": "Pessoa",
+  "Buscar por chave, título ou solicitante": "Pesquisar por chave, título ou requerente"
 };
   window.MB_ES = Object.assign(window.MB_ES || {}, {
   "For teams that deliver projects and also run the service: the planning shows the centre's incidents, SLA, problems and changes.": "Para equipos que entregan proyectos y también gestionan el servicio: la planificación muestra los incidentes, SLA, problemas y cambios de la central.",
