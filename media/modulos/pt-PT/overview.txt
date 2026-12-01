@@ -1,0 +1,19 @@
+Colaboração visual
+
+Uma reunião só é útil quando a equipa percebe o que ficou decidido. No quadro do CM Collaborator, organize ideias com notas, formas e ligações. Use os modelos para dar estrutura à conversa e agrupar contributos. Quando chegar a altura de executar, abra o planeamento a partir do quadro. Comece por uma decisão concreta que a equipa precise de acompanhar.
+
+Planeamento e execução
+
+Ter muitas tarefas não significa saber o que fazer a seguir. No planeamento do CM Collaborator, consulte o trabalho no backlog, no quadro, na lista ou no cronograma. A informação ganha contexto quando cada tarefa tem um responsável, uma prioridade e um prazo. Use os relatórios para rever o progresso e preparar a próxima conversa da equipa. Comece pelas entregas que exigem atenção.
+
+Gestão de serviços · ITSM
+
+Um pedido de suporte precisa de um caminho claro até à resolução. No módulo de gestão de serviços do CM Collaborator, consulte a fila e os espaços para incidentes, pedidos e alterações. O catálogo e a base de conhecimento ajudam a organizar o atendimento. Na administração, reveja as prioridades e os níveis de serviço. Configure primeiro um processo simples antes de o alargar à equipa.
+
+Saúde e segurança no trabalho
+
+Na saúde e segurança no trabalho, os prazos precisam de acompanhamento regular. No módulo Saúde do CM Collaborator, consulte o painel, os colaboradores, os vencimentos e os indicadores. A jornada guiada ajuda a encontrar as etapas de configuração. Use os registos e os planos para organizar o trabalho administrativo. Estes exemplos usam dados fictícios. Registe apenas a informação necessária e respeite as regras aplicáveis à sua organização.
+
+Business Game · aprendizagem
+
+Uma simulação ganha valor quando os participantes explicam as suas decisões. No Business Game do CM Collaborator, consulte as decisões, os resultados e a estratégia de cada equipa. O professor tem uma área própria para acompanhar a atividade. Use os resultados como ponto de partida para discutir escolhas e consequências. Antes da primeira ronda, explique o cenário, as regras e o que será avaliado.

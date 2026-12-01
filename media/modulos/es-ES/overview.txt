@@ -1,0 +1,19 @@
+Colaboración visual
+
+Una reunión resulta útil cuando el equipo entiende qué se ha decidido. En el tablero de CM Collaborator, organizad las ideas con notas, formas y conexiones. Las plantillas os ayudan a estructurar la conversación y agrupar aportaciones. Cuando llegue el momento de ejecutar, abrid la planificación desde el tablero. Empezad por una decisión concreta cuyo seguimiento necesite el equipo.
+
+Planificación y ejecución
+
+Tener muchas tareas no significa saber qué hacer después. En la planificación de CM Collaborator, podéis consultar el trabajo en el backlog, el tablero, la lista o el cronograma. Cada tarea cobra sentido cuando tiene una persona responsable, una prioridad y una fecha límite. Utilizad los informes para revisar el progreso y preparar la siguiente reunión. Empezad por las entregas que necesitan atención.
+
+Gestión de servicios · ITSM
+
+Una solicitud de soporte necesita un recorrido claro hasta su resolución. En la gestión de servicios de CM Collaborator, podéis consultar la cola y las secciones de incidencias, solicitudes y cambios. El catálogo y la base de conocimiento ayudan a organizar la atención. En administración, revisad las prioridades y los niveles de servicio. Configurad primero un proceso sencillo antes de ampliarlo al equipo.
+
+Seguridad y salud en el trabajo
+
+En seguridad y salud laboral, los plazos necesitan un seguimiento periódico. En el módulo Salud de CM Collaborator, podéis consultar el panel, las personas, los vencimientos y los indicadores. El recorrido guiado ayuda a encontrar los pasos de configuración. Utilizad los registros y los planes para organizar el trabajo administrativo. Estos ejemplos usan datos ficticios. Registrad solo la información necesaria y respetad las normas aplicables a vuestra organización.
+
+Business Game · aprendizaje
+
+Una simulación aporta valor cuando los participantes explican sus decisiones. En Business Game de CM Collaborator, podéis consultar las decisiones, los resultados y la estrategia de cada equipo. El profesor dispone de una sección propia para seguir la actividad. Utilizad los resultados para debatir las elecciones y sus consecuencias. Antes de la primera ronda, explicad el escenario, las reglas y qué se va a evaluar.

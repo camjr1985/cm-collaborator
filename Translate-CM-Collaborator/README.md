@@ -4,6 +4,8 @@ Regras de tradução da interface, implementadas em **01/12/2026**. Esta pasta f
 
 Revisão após a nova varredura: [REVISAO-UX-IDIOMAS.md](REVISAO-UX-IDIOMAS.md). Inclui correções de rótulos ITSM, catálogo de modelos, inglês comercial, acessibilidade do feedback, jornada SST e contexto de Administração. O cache desta revisão é `cmcollab-v63-ux-language`; as referências v61 abaixo descrevem a primeira entrega.
 
+Vídeos localizados e seleção pela língua da página inicial: [VIDEOS.md](VIDEOS.md). Esta entrega acrescenta 15 apresentações de módulos e três apresentações gerais, com áudio PT-PT/ES-ES/EN-GB, legendas e transcrições; preserva os vídeos PT-BR. Cache desta entrega: `cmcollab-v64-localized-videos`.
+
 ## Idiomas e responsabilidade
 
 | Interface | Código interno | Formatação |

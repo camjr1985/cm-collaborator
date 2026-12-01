@@ -1,0 +1,3 @@
+Gestión de servicios · ITSM
+
+Una solicitud de soporte necesita un recorrido claro hasta su resolución. En la gestión de servicios de CM Collaborator, podéis consultar la cola y las secciones de incidencias, solicitudes y cambios. El catálogo y la base de conocimiento ayudan a organizar la atención. En administración, revisad las prioridades y los niveles de servicio. Configurad primero un proceso sencillo antes de ampliarlo al equipo.

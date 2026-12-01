@@ -1,0 +1,152 @@
+{
+  "pt-PT": {
+    "colab": {
+      "src": "media/modulos/pt-PT/colab.mp4",
+      "poster": "media/modulos/pt-PT/colab.jpg",
+      "vtt": "media/modulos/pt-PT/colab.vtt",
+      "srt": "media/modulos/pt-PT/colab.srt",
+      "title": "Colaboração visual",
+      "transcript": "Uma reunião só é útil quando a equipa percebe o que ficou decidido. No quadro do CM Collaborator, organize ideias com notas, formas e ligações. Use os modelos para dar estrutura à conversa e agrupar contributos. Quando chegar a altura de executar, abra o planeamento a partir do quadro. Comece por uma decisão concreta que a equipa precise de acompanhar."
+    },
+    "planning": {
+      "src": "media/modulos/pt-PT/planning.mp4",
+      "poster": "media/modulos/pt-PT/planning.jpg",
+      "vtt": "media/modulos/pt-PT/planning.vtt",
+      "srt": "media/modulos/pt-PT/planning.srt",
+      "title": "Planeamento e execução",
+      "transcript": "Ter muitas tarefas não significa saber o que fazer a seguir. No planeamento do CM Collaborator, consulte o trabalho no backlog, no quadro, na lista ou no cronograma. A informação ganha contexto quando cada tarefa tem um responsável, uma prioridade e um prazo. Use os relatórios para rever o progresso e preparar a próxima conversa da equipa. Comece pelas entregas que exigem atenção."
+    },
+    "itsm": {
+      "src": "media/modulos/pt-PT/itsm.mp4",
+      "poster": "media/modulos/pt-PT/itsm.jpg",
+      "vtt": "media/modulos/pt-PT/itsm.vtt",
+      "srt": "media/modulos/pt-PT/itsm.srt",
+      "title": "Gestão de serviços · ITSM",
+      "transcript": "Um pedido de suporte precisa de um caminho claro até à resolução. No módulo de gestão de serviços do CM Collaborator, consulte a fila e os espaços para incidentes, pedidos e alterações. O catálogo e a base de conhecimento ajudam a organizar o atendimento. Na administração, reveja as prioridades e os níveis de serviço. Configure primeiro um processo simples antes de o alargar à equipa."
+    },
+    "sst": {
+      "src": "media/modulos/pt-PT/sst.mp4",
+      "poster": "media/modulos/pt-PT/sst.jpg",
+      "vtt": "media/modulos/pt-PT/sst.vtt",
+      "srt": "media/modulos/pt-PT/sst.srt",
+      "title": "Saúde e segurança no trabalho",
+      "transcript": "Na saúde e segurança no trabalho, os prazos precisam de acompanhamento regular. No módulo Saúde do CM Collaborator, consulte o painel, os colaboradores, os vencimentos e os indicadores. A jornada guiada ajuda a encontrar as etapas de configuração. Use os registos e os planos para organizar o trabalho administrativo. Estes exemplos usam dados fictícios. Registe apenas a informação necessária e respeite as regras aplicáveis à sua organização."
+    },
+    "game": {
+      "src": "media/modulos/pt-PT/game.mp4",
+      "poster": "media/modulos/pt-PT/game.jpg",
+      "vtt": "media/modulos/pt-PT/game.vtt",
+      "srt": "media/modulos/pt-PT/game.srt",
+      "title": "Business Game · aprendizagem",
+      "transcript": "Uma simulação ganha valor quando os participantes explicam as suas decisões. No Business Game do CM Collaborator, consulte as decisões, os resultados e a estratégia de cada equipa. O professor tem uma área própria para acompanhar a atividade. Use os resultados como ponto de partida para discutir escolhas e consequências. Antes da primeira ronda, explique o cenário, as regras e o que será avaliado."
+    },
+    "overview": {
+      "src": "media/modulos/pt-PT/overview.mp4",
+      "poster": "media/modulos/pt-PT/overview.jpg",
+      "vtt": "media/modulos/pt-PT/overview.vtt",
+      "srt": "media/modulos/pt-PT/overview.srt",
+      "title": "Visão geral dos cinco módulos",
+      "transcript": "Colaboração visual\n\nUma reunião só é útil quando a equipa percebe o que ficou decidido. No quadro do CM Collaborator, organize ideias com notas, formas e ligações. Use os modelos para dar estrutura à conversa e agrupar contributos. Quando chegar a altura de executar, abra o planeamento a partir do quadro. Comece por uma decisão concreta que a equipa precise de acompanhar.\n\nPlaneamento e execução\n\nTer muitas tarefas não significa saber o que fazer a seguir. No planeamento do CM Collaborator, consulte o trabalho no backlog, no quadro, na lista ou no cronograma. A informação ganha contexto quando cada tarefa tem um responsável, uma prioridade e um prazo. Use os relatórios para rever o progresso e preparar a próxima conversa da equipa. Comece pelas entregas que exigem atenção.\n\nGestão de serviços · ITSM\n\nUm pedido de suporte precisa de um caminho claro até à resolução. No módulo de gestão de serviços do CM Collaborator, consulte a fila e os espaços para incidentes, pedidos e alterações. O catálogo e a base de conhecimento ajudam a organizar o atendimento. Na administração, reveja as prioridades e os níveis de serviço. Configure primeiro um processo simples antes de o alargar à equipa.\n\nSaúde e segurança no trabalho\n\nNa saúde e segurança no trabalho, os prazos precisam de acompanhamento regular. No módulo Saúde do CM Collaborator, consulte o painel, os colaboradores, os vencimentos e os indicadores. A jornada guiada ajuda a encontrar as etapas de configuração. Use os registos e os planos para organizar o trabalho administrativo. Estes exemplos usam dados fictícios. Registe apenas a informação necessária e respeite as regras aplicáveis à sua organização.\n\nBusiness Game · aprendizagem\n\nUma simulação ganha valor quando os participantes explicam as suas decisões. No Business Game do CM Collaborator, consulte as decisões, os resultados e a estratégia de cada equipa. O professor tem uma área própria para acompanhar a atividade. Use os resultados como ponto de partida para discutir escolhas e consequências. Antes da primeira ronda, explique o cenário, as regras e o que será avaliado."
+    }
+  },
+  "es-ES": {
+    "colab": {
+      "src": "media/modulos/es-ES/colab.mp4",
+      "poster": "media/modulos/es-ES/colab.jpg",
+      "vtt": "media/modulos/es-ES/colab.vtt",
+      "srt": "media/modulos/es-ES/colab.srt",
+      "title": "Colaboración visual",
+      "transcript": "Una reunión resulta útil cuando el equipo entiende qué se ha decidido. En el tablero de CM Collaborator, organizad las ideas con notas, formas y conexiones. Las plantillas os ayudan a estructurar la conversación y agrupar aportaciones. Cuando llegue el momento de ejecutar, abrid la planificación desde el tablero. Empezad por una decisión concreta cuyo seguimiento necesite el equipo."
+    },
+    "planning": {
+      "src": "media/modulos/es-ES/planning.mp4",
+      "poster": "media/modulos/es-ES/planning.jpg",
+      "vtt": "media/modulos/es-ES/planning.vtt",
+      "srt": "media/modulos/es-ES/planning.srt",
+      "title": "Planificación y ejecución",
+      "transcript": "Tener muchas tareas no significa saber qué hacer después. En la planificación de CM Collaborator, podéis consultar el trabajo en el backlog, el tablero, la lista o el cronograma. Cada tarea cobra sentido cuando tiene una persona responsable, una prioridad y una fecha límite. Utilizad los informes para revisar el progreso y preparar la siguiente reunión. Empezad por las entregas que necesitan atención."
+    },
+    "itsm": {
+      "src": "media/modulos/es-ES/itsm.mp4",
+      "poster": "media/modulos/es-ES/itsm.jpg",
+      "vtt": "media/modulos/es-ES/itsm.vtt",
+      "srt": "media/modulos/es-ES/itsm.srt",
+      "title": "Gestión de servicios · ITSM",
+      "transcript": "Una solicitud de soporte necesita un recorrido claro hasta su resolución. En la gestión de servicios de CM Collaborator, podéis consultar la cola y las secciones de incidencias, solicitudes y cambios. El catálogo y la base de conocimiento ayudan a organizar la atención. En administración, revisad las prioridades y los niveles de servicio. Configurad primero un proceso sencillo antes de ampliarlo al equipo."
+    },
+    "sst": {
+      "src": "media/modulos/es-ES/sst.mp4",
+      "poster": "media/modulos/es-ES/sst.jpg",
+      "vtt": "media/modulos/es-ES/sst.vtt",
+      "srt": "media/modulos/es-ES/sst.srt",
+      "title": "Seguridad y salud en el trabajo",
+      "transcript": "En seguridad y salud laboral, los plazos necesitan un seguimiento periódico. En el módulo Salud de CM Collaborator, podéis consultar el panel, las personas, los vencimientos y los indicadores. El recorrido guiado ayuda a encontrar los pasos de configuración. Utilizad los registros y los planes para organizar el trabajo administrativo. Estos ejemplos usan datos ficticios. Registrad solo la información necesaria y respetad las normas aplicables a vuestra organización."
+    },
+    "game": {
+      "src": "media/modulos/es-ES/game.mp4",
+      "poster": "media/modulos/es-ES/game.jpg",
+      "vtt": "media/modulos/es-ES/game.vtt",
+      "srt": "media/modulos/es-ES/game.srt",
+      "title": "Business Game · aprendizaje",
+      "transcript": "Una simulación aporta valor cuando los participantes explican sus decisiones. En Business Game de CM Collaborator, podéis consultar las decisiones, los resultados y la estrategia de cada equipo. El profesor dispone de una sección propia para seguir la actividad. Utilizad los resultados para debatir las elecciones y sus consecuencias. Antes de la primera ronda, explicad el escenario, las reglas y qué se va a evaluar."
+    },
+    "overview": {
+      "src": "media/modulos/es-ES/overview.mp4",
+      "poster": "media/modulos/es-ES/overview.jpg",
+      "vtt": "media/modulos/es-ES/overview.vtt",
+      "srt": "media/modulos/es-ES/overview.srt",
+      "title": "Visión general de los cinco módulos",
+      "transcript": "Colaboración visual\n\nUna reunión resulta útil cuando el equipo entiende qué se ha decidido. En el tablero de CM Collaborator, organizad las ideas con notas, formas y conexiones. Las plantillas os ayudan a estructurar la conversación y agrupar aportaciones. Cuando llegue el momento de ejecutar, abrid la planificación desde el tablero. Empezad por una decisión concreta cuyo seguimiento necesite el equipo.\n\nPlanificación y ejecución\n\nTener muchas tareas no significa saber qué hacer después. En la planificación de CM Collaborator, podéis consultar el trabajo en el backlog, el tablero, la lista o el cronograma. Cada tarea cobra sentido cuando tiene una persona responsable, una prioridad y una fecha límite. Utilizad los informes para revisar el progreso y preparar la siguiente reunión. Empezad por las entregas que necesitan atención.\n\nGestión de servicios · ITSM\n\nUna solicitud de soporte necesita un recorrido claro hasta su resolución. En la gestión de servicios de CM Collaborator, podéis consultar la cola y las secciones de incidencias, solicitudes y cambios. El catálogo y la base de conocimiento ayudan a organizar la atención. En administración, revisad las prioridades y los niveles de servicio. Configurad primero un proceso sencillo antes de ampliarlo al equipo.\n\nSeguridad y salud en el trabajo\n\nEn seguridad y salud laboral, los plazos necesitan un seguimiento periódico. En el módulo Salud de CM Collaborator, podéis consultar el panel, las personas, los vencimientos y los indicadores. El recorrido guiado ayuda a encontrar los pasos de configuración. Utilizad los registros y los planes para organizar el trabajo administrativo. Estos ejemplos usan datos ficticios. Registrad solo la información necesaria y respetad las normas aplicables a vuestra organización.\n\nBusiness Game · aprendizaje\n\nUna simulación aporta valor cuando los participantes explican sus decisiones. En Business Game de CM Collaborator, podéis consultar las decisiones, los resultados y la estrategia de cada equipo. El profesor dispone de una sección propia para seguir la actividad. Utilizad los resultados para debatir las elecciones y sus consecuencias. Antes de la primera ronda, explicad el escenario, las reglas y qué se va a evaluar."
+    }
+  },
+  "en-GB": {
+    "colab": {
+      "src": "media/modulos/en-GB/colab.mp4",
+      "poster": "media/modulos/en-GB/colab.jpg",
+      "vtt": "media/modulos/en-GB/colab.vtt",
+      "srt": "media/modulos/en-GB/colab.srt",
+      "title": "Visual collaboration",
+      "transcript": "A meeting becomes useful when the team understands what has been decided. On the CM Collaborator board, organise ideas with sticky notes, shapes and connectors. Use templates to structure the conversation and group contributions. When it is time to act, open planning from the board. Start with one clear decision that your team needs to follow through."
+    },
+    "planning": {
+      "src": "media/modulos/en-GB/planning.mp4",
+      "poster": "media/modulos/en-GB/planning.jpg",
+      "vtt": "media/modulos/en-GB/planning.vtt",
+      "srt": "media/modulos/en-GB/planning.srt",
+      "title": "Planning and delivery",
+      "transcript": "A long task list does not tell you what to do next. In CM Collaborator planning, view the work in the backlog, on a board, in a list or on a timeline. Each task needs an owner, a priority and a due date to give it context. Use reports to review progress and prepare the team's next conversation. Start with the deliveries that need attention."
+    },
+    "itsm": {
+      "src": "media/modulos/en-GB/itsm.mp4",
+      "poster": "media/modulos/en-GB/itsm.jpg",
+      "vtt": "media/modulos/en-GB/itsm.vtt",
+      "srt": "media/modulos/en-GB/itsm.srt",
+      "title": "Service management · ITSM",
+      "transcript": "A support request needs a clear path towards resolution. In CM Collaborator service management, review the queue and the sections for incidents, requests and changes. The catalogue and knowledge base help organise support. In administration, review priorities and service levels. Set up one simple process before extending it across the team. This gives everyone a shared starting point for the work."
+    },
+    "sst": {
+      "src": "media/modulos/en-GB/sst.mp4",
+      "poster": "media/modulos/en-GB/sst.jpg",
+      "vtt": "media/modulos/en-GB/sst.vtt",
+      "srt": "media/modulos/en-GB/sst.srt",
+      "title": "Occupational health and safety",
+      "transcript": "Occupational health and safety deadlines need regular follow-up. In the CM Collaborator Health module, review the dashboard, employees, due dates and indicators. The guided journey helps you find the setup steps. Use records and plans to organise administrative work. These examples use fictional data. Record only the information you need and follow the requirements that apply to your organisation."
+    },
+    "game": {
+      "src": "media/modulos/en-GB/game.mp4",
+      "poster": "media/modulos/en-GB/game.jpg",
+      "vtt": "media/modulos/en-GB/game.vtt",
+      "srt": "media/modulos/en-GB/game.srt",
+      "title": "Business Game · learning",
+      "transcript": "A simulation becomes valuable when participants can explain their decisions. In the CM Collaborator Business Game, review each team's decisions, results and strategy. Teachers have their own section to follow the activity. Use the results to discuss the choices and their consequences. Before the first round, explain the scenario, the rules and what will be assessed."
+    },
+    "overview": {
+      "src": "media/modulos/en-GB/overview.mp4",
+      "poster": "media/modulos/en-GB/overview.jpg",
+      "vtt": "media/modulos/en-GB/overview.vtt",
+      "srt": "media/modulos/en-GB/overview.srt",
+      "title": "Overview of the five modules",
+      "transcript": "Visual collaboration\n\nA meeting becomes useful when the team understands what has been decided. On the CM Collaborator board, organise ideas with sticky notes, shapes and connectors. Use templates to structure the conversation and group contributions. When it is time to act, open planning from the board. Start with one clear decision that your team needs to follow through.\n\nPlanning and delivery\n\nA long task list does not tell you what to do next. In CM Collaborator planning, view the work in the backlog, on a board, in a list or on a timeline. Each task needs an owner, a priority and a due date to give it context. Use reports to review progress and prepare the team's next conversation. Start with the deliveries that need attention.\n\nService management · ITSM\n\nA support request needs a clear path towards resolution. In CM Collaborator service management, review the queue and the sections for incidents, requests and changes. The catalogue and knowledge base help organise support. In administration, review priorities and service levels. Set up one simple process before extending it across the team. This gives everyone a shared starting point for the work.\n\nOccupational health and safety\n\nOccupational health and safety deadlines need regular follow-up. In the CM Collaborator Health module, review the dashboard, employees, due dates and indicators. The guided journey helps you find the setup steps. Use records and plans to organise administrative work. These examples use fictional data. Record only the information you need and follow the requirements that apply to your organisation.\n\nBusiness Game · learning\n\nA simulation becomes valuable when participants can explain their decisions. In the CM Collaborator Business Game, review each team's decisions, results and strategy. Teachers have their own section to follow the activity. Use the results to discuss the choices and their consequences. Before the first round, explain the scenario, the rules and what will be assessed."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+1
+00:00:00,180 --> 00:00:03,311
+Tener muchas tareas no significa saber qué hacer después.
+
+2
+00:00:03,411 --> 00:00:06,910
+En la planificación de CM Collaborator, podéis consultar el
+
+3
+00:00:06,910 --> 00:00:10,980
+trabajo en el backlog, el tablero, la lista o el cronograma.
+
+4
+00:00:11,080 --> 00:00:13,427
+Cada tarea cobra sentido cuando tiene una persona
+
+5
+00:00:13,427 --> 00:00:16,649
+responsable, una prioridad y una fecha límite.
+
+6
+00:00:16,755 --> 00:00:18,547
+Utilizad los informes para revisar el
+
+7
+00:00:18,547 --> 00:00:20,883
+progreso y preparar la siguiente reunión.
+
+8
+00:00:21,000 --> 00:00:23,426
+Empezad por las entregas que necesitan atención.

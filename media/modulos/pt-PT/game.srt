@@ -1,0 +1,35 @@
+1
+00:00:00,180 --> 00:00:01,887
+Uma simulação ganha valor quando os
+
+2
+00:00:01,887 --> 00:00:04,206
+participantes explicam as suas decisões.
+
+3
+00:00:04,305 --> 00:00:08,188
+No Business Game do CM Collaborator, consulte as decisões,
+
+4
+00:00:08,188 --> 00:00:10,877
+os resultados e a estratégia de cada equipa.
+
+5
+00:00:10,919 --> 00:00:14,279
+O professor tem uma área própria para acompanhar a atividade.
+
+6
+00:00:14,438 --> 00:00:16,401
+Use os resultados como ponto de partida
+
+7
+00:00:16,401 --> 00:00:18,556
+para discutir escolhas e consequências.
+
+8
+00:00:18,662 --> 00:00:20,966
+Antes da primeira ronda, explique o cenário,
+
+9
+00:00:20,966 --> 00:00:23,153
+as regras e o que será avaliado.
