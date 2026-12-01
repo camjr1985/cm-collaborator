@@ -218,7 +218,9 @@
     const neg = mins < 0, m = Math.abs(Math.round(mins));
     const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
     const s = d ? d + UI("d ") + h + "h" : h ? h + "h " + String(mm).padStart(2, "0") + "min" : mm + "min";
-    return neg ? UI("há ") + s : s;
+    if (!neg) return s;
+    const lg = typeof window !== "undefined" ? (window.MB_LANG || "pt") : "pt";
+    return lg === "en" ? s + " overdue" : lg === "es" ? "vencido hace " + s : "há " + s;
   }
 
   /* ---------- change risk (questionnaire → score → level) ---------- */
