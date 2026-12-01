@@ -1,0 +1,23 @@
+1
+00:00:00,180 --> 00:00:04,234
+A meeting becomes useful when the team understands what has been decided.
+
+2
+00:00:04,361 --> 00:00:07,498
+On the CM Collaborator board, organise ideas
+
+3
+00:00:07,689 --> 00:00:10,506
+with sticky notes, shapes and connectors.
+
+4
+00:00:10,633 --> 00:00:14,548
+Use templates to structure the conversation and group contributions.
+
+5
+00:00:14,707 --> 00:00:17,950
+When it is time to act, open planning from the board.
+
+6
+00:00:18,077 --> 00:00:21,868
+Start with one clear decision that your team needs to follow through.

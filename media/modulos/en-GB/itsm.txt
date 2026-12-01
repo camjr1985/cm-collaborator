@@ -1,0 +1,3 @@
+Service management · ITSM
+
+A support request needs a clear path towards resolution. In CM Collaborator service management, review the queue and the sections for incidents, requests and changes. The catalogue and knowledge base help organise support. In administration, review priorities and service levels. Set up one simple process before extending it across the team. This gives everyone a shared starting point for the work.

@@ -1,0 +1,23 @@
+1
+00:00:00,180 --> 00:00:04,165
+Una solicitud de soporte necesita un recorrido claro hasta su resolución.
+
+2
+00:00:04,266 --> 00:00:07,594
+En la gestión de servicios de CM Collaborator, podéis consultar
+
+3
+00:00:07,594 --> 00:00:11,605
+la cola y las secciones de incidencias, solicitudes y cambios.
+
+4
+00:00:11,733 --> 00:00:15,241
+El catálogo y la base de conocimiento ayudan a organizar la atención.
+
+5
+00:00:15,336 --> 00:00:19,325
+En administración, revisad las prioridades y los niveles de servicio.
+
+6
+00:00:19,431 --> 00:00:22,992
+Configurad primero un proceso sencillo antes de ampliarlo al equipo.

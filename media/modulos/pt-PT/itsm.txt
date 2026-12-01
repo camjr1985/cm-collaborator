@@ -1,0 +1,3 @@
+Gestão de serviços · ITSM
+
+Um pedido de suporte precisa de um caminho claro até à resolução. No módulo de gestão de serviços do CM Collaborator, consulte a fila e os espaços para incidentes, pedidos e alterações. O catálogo e a base de conhecimento ajudam a organizar o atendimento. Na administração, reveja as prioridades e os níveis de serviço. Configure primeiro um processo simples antes de o alargar à equipa.

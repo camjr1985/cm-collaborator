@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/type.css?v=58">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=64">
 </head>
 <body class="mkt">
   <header class="nav">
@@ -69,10 +69,13 @@
       <div class="wrap">
         <span class="eyebrow">See it working</span>
         <h2>See the platform in action</h2>
-        <p class="lead">A real flow: a workshop on the board becomes initiatives, epics and stories in Planning, followed on Kanban boards and reports.</p>
-        <div class="vid-row">
-          <div class="vid wide"><iframe src="https://www.youtube-nocookie.com/embed/9JWIf2etSHw?rel=0" title="CM Collaborator – presentation" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <div class="vid short"><iframe src="https://www.youtube-nocookie.com/embed/Y4bRXl71DQ8?rel=0" title="CM Collaborator – short video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <p class="lead" data-demo-description>A real flow: a workshop on the board becomes initiatives, epics and stories in Planning, followed on Kanban boards and reports.</p>
+        <div class="vid-row no-i18n" data-video-legacy hidden>
+          <div class="vid wide"><iframe data-src="https://www.youtube-nocookie.com/embed/9JWIf2etSHw?rel=0" title="CM Collaborator – presentation" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <div class="vid short"><iframe data-src="https://www.youtube-nocookie.com/embed/Y4bRXl71DQ8?rel=0" title="CM Collaborator – short video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        </div>
+        <div class="home-overview no-i18n" data-video-localized hidden>
+          <video class="mod-vid" data-home-video="overview" controls playsinline preload="none"></video>
         </div>
       </div>
     </section>
@@ -109,28 +112,28 @@
         <p class="lead">Start with the boards, organise in Planning and add the modules your company needs. Each one has a short video.</p>
         <div class="grid2 mod-grid">
           <div class="card pillar mod-card" data-mod="colab">
-            <video class="mod-vid" controls playsinline preload="none" poster="media/modulos/colab.jpg"><source src="media/modulos/colab.mp4" type="video/mp4"></video>
+            <video class="mod-vid" controls playsinline preload="none" data-home-video="colab" poster="media/modulos/colab.jpg"><source src="media/modulos/colab.mp4" type="video/mp4"></video>
             <span class="mod-tag inc">Included</span>
             <h3>Collaboration</h3><p class="muted">AI whiteboards for workshops, ideas and processes, with the whole team in real time.</p>
             <ul class="ticks"><li>50 templates by category: retrospective, brainstorming, risk matrix, story map, OKR and more</li><li>The AI builds the workshop, organises the steps and times the session</li><li>Sticky notes, connectors and processes with live cursors</li><li>A process step becomes a Planning item in one click</li></ul>
             <a class="btn" href="workspaces/">Start for free</a>
           </div>
           <div class="card pillar mod-card" data-mod="planning">
-            <video class="mod-vid" controls playsinline preload="none" poster="media/modulos/planning.jpg"><source src="media/modulos/planning.mp4" type="video/mp4"></video>
+            <video class="mod-vid" controls playsinline preload="none" data-home-video="planning" poster="media/modulos/planning.jpg"><source src="media/modulos/planning.mp4" type="video/mp4"></video>
             <span class="mod-tag inc">Included</span>
             <h3>Planning</h3><p class="muted">From OKR to story, with roadmap, boards, budget and reports in one place.</p>
             <ul class="ticks"><li>Roadmap, Scrum, Kanban and Waterfall, with ready-made models per area</li><li>OKR → initiative → epic → story, with progress that rolls up</li><li>AI generates epics and stories with acceptance criteria and story points</li><li>Impediments and lead time, budget (CAPEX and OPEX), reports and e-mail alerts</li><li>Integration with Jira, Azure DevOps and Kanbanize</li></ul>
             <a class="btn" href="workspaces/">Start for free</a>
           </div>
           <div class="card pillar mod-card" data-mod="itsm">
-            <video class="mod-vid" controls playsinline preload="none" poster="media/modulos/itsm.jpg"><source src="media/modulos/itsm.mp4" type="video/mp4"></video>
+            <video class="mod-vid" controls playsinline preload="none" data-home-video="itsm" poster="media/modulos/itsm.jpg"><source src="media/modulos/itsm.mp4" type="video/mp4"></video>
             <span class="mod-tag">Add-on module</span>
             <h3>Service management – ITSM</h3><p class="muted">Service management based on ITIL 4 and ITIL 5, connected to Planning.</p>
             <ul class="ticks"><li>Requester portal, tickets by e-mail and an agent queue with AI triage</li><li>Incidents, requests, problems, known errors and changes with CAB and calendar</li><li>SLAs in green, amber and red, catalogue, knowledge base and CMDB</li><li>Problems, changes and improvements become Planning items; approved changes become roadmap milestones</li></ul>
             <a class="btn" href="mailto:digitalagiletechnology@gmail.com?subject=CM%20Collaborator%20%E2%80%93%20ITSM">Talk about my team</a>
           </div>
           <div class="card pillar mod-card" data-mod="sst">
-            <video class="mod-vid" controls playsinline preload="none" poster="media/modulos/sst.jpg"><source src="media/modulos/sst.mp4" type="video/mp4"></video>
+            <video class="mod-vid" controls playsinline preload="none" data-home-video="sst" poster="media/modulos/sst.jpg"><source src="media/modulos/sst.mp4" type="video/mp4"></video>
             <span class="mod-tag">Add-on module</span>
             <h3>Health</h3><p class="muted">Work health and safety centre for the safety team and HR, separate from the IT service desk.</p>
             <ul class="ticks"><li>Accidents and near misses, with the CAT deadline and the eSocial S-2210 reminder</li><li>Employees with occupational exams (S-2220), NR training courses and PPE with CA</li><li>Expiry dates and a call list (CSV) before anything expires</li><li>Panel with days without accidents, FR and SR, plus SST and SHE planning templates</li></ul>
@@ -138,7 +141,7 @@
             <a class="btn" href="mailto:digitalagiletechnology@gmail.com?subject=CM%20Collaborator%20%E2%80%93%20Sa%C3%BAde">Talk about health and safety</a>
           </div>
           <div class="card pillar mod-card" data-mod="game">
-            <video class="mod-vid" controls playsinline preload="none" poster="media/modulos/game.jpg"><source src="media/modulos/game.mp4" type="video/mp4"></video>
+            <video class="mod-vid" controls playsinline preload="none" data-home-video="game" poster="media/modulos/game.jpg"><source src="media/modulos/game.mp4" type="video/mp4"></video>
             <span class="mod-tag">Add-on module</span>
             <h3>Business Game</h3><p class="muted">Project management simulation for business schools, with market cases.</p>
             <ul class="ticks"><li>Cases: product launch, ERP implementation, construction or expansion and project portfolio (PMO)</li><li>Teams decide the approach, staffing, overtime, QA, risks and change requests</li><li>Earned value (CPI, SPI, EAC), S-curve and team ranking every round</li><li>Professor panel with deadlines and events, AI debriefing and a connected semester plan</li></ul>
@@ -189,6 +192,7 @@
   <script src="assets/js/i18n-es.js?v=63"></script>
   <script src="assets/js/i18n-ui.js?v=63"></script>
   <script src="assets/js/i18n.js?v=63"></script>
+  <script src="assets/js/home-videos.js?v=64"></script>
   <script>if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });</script>
 </body>
 </html>

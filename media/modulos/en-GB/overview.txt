@@ -1,0 +1,19 @@
+Visual collaboration
+
+A meeting becomes useful when the team understands what has been decided. On the CM Collaborator board, organise ideas with sticky notes, shapes and connectors. Use templates to structure the conversation and group contributions. When it is time to act, open planning from the board. Start with one clear decision that your team needs to follow through.
+
+Planning and delivery
+
+A long task list does not tell you what to do next. In CM Collaborator planning, view the work in the backlog, on a board, in a list or on a timeline. Each task needs an owner, a priority and a due date to give it context. Use reports to review progress and prepare the team's next conversation. Start with the deliveries that need attention.
+
+Service management · ITSM
+
+A support request needs a clear path towards resolution. In CM Collaborator service management, review the queue and the sections for incidents, requests and changes. The catalogue and knowledge base help organise support. In administration, review priorities and service levels. Set up one simple process before extending it across the team. This gives everyone a shared starting point for the work.
+
+Occupational health and safety
+
+Occupational health and safety deadlines need regular follow-up. In the CM Collaborator Health module, review the dashboard, employees, due dates and indicators. The guided journey helps you find the setup steps. Use records and plans to organise administrative work. These examples use fictional data. Record only the information you need and follow the requirements that apply to your organisation.
+
+Business Game · learning
+
+A simulation becomes valuable when participants can explain their decisions. In the CM Collaborator Business Game, review each team's decisions, results and strategy. Teachers have their own section to follow the activity. Use the results to discuss the choices and their consequences. Before the first round, explain the scenario, the rules and what will be assessed.

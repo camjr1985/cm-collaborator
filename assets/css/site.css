@@ -686,6 +686,14 @@ body.mkt h1, body.mkt h2, body.mkt h3 { font-weight: 700; }
 .ticks li::before { content: ""; position: absolute; left: 3px; top: 13px; width: 10px; height: 6px; border-left: 2px solid var(--teal, #2cc4b3); border-bottom: 2px solid var(--teal, #2cc4b3); transform: rotate(-45deg); }
 .uses .card h3 { font-size: var(--fs-16); }
 #demo .vid-row { margin-top: 24px; }
+.vid-row[hidden], .home-overview[hidden], video[data-home-video][hidden] { display: none; }
+.home-overview { max-width: 1080px; margin: 24px auto 0; }
+.home-overview video { width: 100%; aspect-ratio: 16 / 9; background: #0e1a33; border-radius: 12px; }
+.home-video-info { margin: 0 0 18px; font-size: var(--fs-13); overflow-wrap: anywhere; }
+.home-video-info p { margin: 8px 0; }
+.home-video-info summary { cursor: pointer; font-weight: 600; }
+.home-video-info details { margin-bottom: 8px; }
+.home-video-transcript { white-space: pre-line; max-height: 280px; overflow: auto; }
 .mod-price { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 18px; }
 .mod-price h3 { margin: 0 0 4px; }
 .plan .tag { font-variant-numeric: tabular-nums; }

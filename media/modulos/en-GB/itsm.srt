@@ -1,0 +1,27 @@
+1
+00:00:00,180 --> 00:00:03,523
+A support request needs a clear path towards resolution.
+
+2
+00:00:03,707 --> 00:00:06,972
+In CM Collaborator service management, review the queue
+
+3
+00:00:06,992 --> 00:00:10,364
+and the sections for incidents, requests and changes.
+
+4
+00:00:10,619 --> 00:00:13,521
+The catalogue and knowledge base help organise support.
+
+5
+00:00:13,648 --> 00:00:17,303
+In administration, review priorities and service levels.
+
+6
+00:00:17,458 --> 00:00:21,427
+Set up one simple process before extending it across the team.
+
+7
+00:00:21,640 --> 00:00:24,364
+This gives everyone a shared starting point for the work.

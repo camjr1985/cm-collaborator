@@ -1,0 +1,39 @@
+1
+00:00:00,180 --> 00:00:02,442
+En seguridad y salud laboral, los plazos
+
+2
+00:00:02,442 --> 00:00:04,405
+necesitan un seguimiento periódico.
+
+3
+00:00:04,447 --> 00:00:07,818
+En el módulo Salud de CM Collaborator, podéis consultar el
+
+4
+00:00:07,818 --> 00:00:11,326
+panel, las personas, los vencimientos y los indicadores.
+
+5
+00:00:11,420 --> 00:00:14,791
+El recorrido guiado ayuda a encontrar los pasos de configuración.
+
+6
+00:00:14,876 --> 00:00:16,967
+Utilizad los registros y los planes para
+
+7
+00:00:16,967 --> 00:00:18,887
+organizar el trabajo administrativo.
+
+8
+00:00:19,057 --> 00:00:21,161
+Estos ejemplos usan datos ficticios.
+
+9
+00:00:21,174 --> 00:00:24,246
+Registrad solo la información necesaria y respetad
+
+10
+00:00:24,246 --> 00:00:26,700
+las normas aplicables a vuestra organización.
