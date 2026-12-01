@@ -1,0 +1,11 @@
+# Cloudflare Pages headers. Short cache for the service worker and the HTML shells so releases show up at once.
+/sw.js
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+/*/
+  Cache-Control: no-cache
+/*/index.html
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache

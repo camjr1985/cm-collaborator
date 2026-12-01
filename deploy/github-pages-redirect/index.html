@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CM Collaborator mudou de endereço</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://cmcollaborator.com/">
+  <meta http-equiv="refresh" content="3; url=https://cmcollaborator.com/">
+  <script>
+    (function () {
+      var p = location.pathname.replace(/^\/cm-collaborator(?=\/|$)/, "") || "/";
+      if (/\/(?:index|404)\.html$/.test(p)) p = p.replace(/(?:index|404)\.html$/, "");
+      location.replace("https://cmcollaborator.com" + p + location.search + location.hash);
+    })();
+  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0e1a33; color: #e8edf7; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 16px; box-sizing: border-box; }
+    main { max-width: 460px; text-align: center; }
+    a { color: #2cc4b3; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 style="font-size:22px;margin:0 0 8px">O CM Collaborator mudou de endereço</h1>
+    <p>Agora estamos em <a id="go" href="https://cmcollaborator.com/">cmcollaborator.com</a>. Você será levado para lá em instantes.</p>
+  </main>
+  <script>
+    (function () {
+      var p = location.pathname.replace(/^\/cm-collaborator(?=\/|$)/, "") || "/";
+      document.getElementById("go").href = "https://cmcollaborator.com" + p + location.search + location.hash;
+    })();
+  </script>
+</body>
+</html>

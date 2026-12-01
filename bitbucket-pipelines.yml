@@ -1,0 +1,21 @@
+# CM Collaborator – deploy to Cloudflare Pages (free plan, Direct Upload with Wrangler).
+# Secured repository variables (Repository settings → Repository variables):
+#   CLOUDFLARE_ACCOUNT_ID  – Cloudflare account id
+#   CLOUDFLARE_API_TOKEN   – API token with only "Cloudflare Pages: Edit" (created by Carlos)
+# main → production (https://cmcollaborator.com) · other branches → preview (<branch>.cm-collaborator.pages.dev)
+image: node:20
+
+definitions:
+  steps:
+    - step: &deploy
+        name: Deploy to Cloudflare Pages
+        script:
+          - bash scripts/build-dist.sh dist
+          - npx --yes wrangler@latest pages deploy dist --project-name=cm-collaborator --branch="${BITBUCKET_BRANCH}" --commit-hash="${BITBUCKET_COMMIT}" --commit-dirty=true
+
+pipelines:
+  branches:
+    main:
+      - step: *deploy
+    '**':
+      - step: *deploy
