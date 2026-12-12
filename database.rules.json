@@ -25,14 +25,57 @@
     },
     "boards": {
       "$board": {
-        ".read": "auth != null && auth.token.email_verified == true && (root.child('admins').child(auth.token.email.toLowerCase().replace('.', ',')).val() == true || (data.child('info').child('ws').exists() && root.child('workspaces').child(data.child('info').child('ws').val()).child('info').child('owner').val() == auth.token.email.toLowerCase().replace('.', ',')) || (root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && (!root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).child('expires').exists() || root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).child('expires').val() > now)))",
+        ".read": "(auth != null && root.child('boardLinks').child($board).child('token').exists() && root.child('boardLinks').child($board).child('created').val() + 604800000 > now && root.child('boardGuests').child($board).child(auth.uid).child('token').val() == root.child('boardLinks').child($board).child('token').val()) || (auth != null && auth.token.email_verified == true && (root.child('admins').child(auth.token.email.toLowerCase().replace('.', ',')).val() == true || (data.child('info').child('ws').exists() && root.child('workspaces').child(data.child('info').child('ws').val()).child('info').child('owner').val() == auth.token.email.toLowerCase().replace('.', ',')) || (root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && (!root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).child('expires').exists() || root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).child('expires').val() > now))))",
         ".write": "auth != null && auth.token.email_verified == true && (root.child('admins').child(auth.token.email.toLowerCase().replace('.', ',')).val() == true || (newData.exists() && (newData.child('info').child('ws').exists() && newData.parent().parent().child('workspaces').child(newData.child('info').child('ws').val()).child('info').child('owner').val() == auth.token.email.toLowerCase().replace('.', ',') && (!data.exists() || data.child('info').child('ws').val() == newData.child('info').child('ws').val()))) || (!newData.exists() && (data.child('info').child('ws').exists() && root.child('workspaces').child(data.child('info').child('ws').val()).child('info').child('owner').val() == auth.token.email.toLowerCase().replace('.', ','))))",
         "data": {
-          ".write": "auth != null && auth.token.email_verified == true && (root.child('admins').child(auth.token.email.toLowerCase().replace('.', ',')).val() == true || root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('info').child('owner').val() == auth.token.email.toLowerCase().replace('.', ',') || ((root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && (!root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).child('expires').exists() || root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).child('expires').val() > now)) && root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).child('role').val() == 'editor'))"
+          ".write": "(auth != null && root.child('boardLinks').child($board).child('token').exists() && root.child('boardLinks').child($board).child('created').val() + 604800000 > now && root.child('boardGuests').child($board).child(auth.uid).child('token').val() == root.child('boardLinks').child($board).child('token').val() && newData.exists() && newData.child('meta').exists()) || (auth != null && auth.token.email_verified == true && (root.child('admins').child(auth.token.email.toLowerCase().replace('.', ',')).val() == true || root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('info').child('owner').val() == auth.token.email.toLowerCase().replace('.', ',') || ((root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && (!root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).child('expires').exists() || root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).child('expires').val() > now)) && root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).child('role').val() == 'editor')))"
         },
         "presence": {
           "$uid": {
-            ".write": "auth != null && auth.token.email_verified == true && auth.uid == $uid && (root.child('admins').child(auth.token.email.toLowerCase().replace('.', ',')).val() == true || (root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && (!root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).child('expires').exists() || root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).child('expires').val() > now)))"
+            ".write": "(auth != null && auth.uid == $uid && auth != null && root.child('boardLinks').child($board).child('token').exists() && root.child('boardLinks').child($board).child('created').val() + 604800000 > now && root.child('boardGuests').child($board).child(auth.uid).child('token').val() == root.child('boardLinks').child($board).child('token').val()) || (auth != null && auth.token.email_verified == true && auth.uid == $uid && (root.child('admins').child(auth.token.email.toLowerCase().replace('.', ',')).val() == true || (root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && (!root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).child('expires').exists() || root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('members').child(auth.token.email.toLowerCase().replace('.', ',')).child('expires').val() > now))))"
+          }
+        }
+      }
+    },
+    "boardLinks": {
+      "$board": {
+        ".read": "auth != null && auth.token.email_verified == true && (root.child('admins').child(auth.token.email.toLowerCase().replace('.', ',')).val() == true || (root.child('boards').child($board).child('info').child('ws').exists() && root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('info').child('owner').val() == auth.token.email.toLowerCase().replace('.', ',')))",
+        ".write": "auth != null && auth.token.email_verified == true && (root.child('admins').child(auth.token.email.toLowerCase().replace('.', ',')).val() == true || (root.child('boards').child($board).child('info').child('ws').exists() && root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('info').child('owner').val() == auth.token.email.toLowerCase().replace('.', ',')))",
+        ".validate": "newData.hasChildren(['token', 'created', 'by']) && root.child('boards').child($board).child('info').exists()",
+        "token": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{43}$/)"
+        },
+        "created": {
+          ".read": "auth != null && root.child('boardGuests').child($board).child(auth.uid).child('token').val() == data.parent().child('token').val()",
+          ".validate": "newData.val() == now"
+        },
+        "by": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "boardGuests": {
+      "$board": {
+        ".read": "auth != null && auth.token.email_verified == true && (root.child('admins').child(auth.token.email.toLowerCase().replace('.', ',')).val() == true || (root.child('boards').child($board).child('info').child('ws').exists() && root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('info').child('owner').val() == auth.token.email.toLowerCase().replace('.', ',')))",
+        ".write": "auth != null && auth.token.email_verified == true && (root.child('admins').child(auth.token.email.toLowerCase().replace('.', ',')).val() == true || (root.child('boards').child($board).child('info').child('ws').exists() && root.child('workspaces').child(root.child('boards').child($board).child('info').child('ws').val()).child('info').child('owner').val() == auth.token.email.toLowerCase().replace('.', ',')))",
+        "$uid": {
+          ".read": "auth != null && auth.uid == $uid",
+          ".write": "auth != null && auth.uid == $uid && newData.exists() && root.child('boardLinks').child($board).child('token').exists() && root.child('boardLinks').child($board).child('created').val() + 604800000 > now && newData.child('token').val() == root.child('boardLinks').child($board).child('token').val()",
+          ".validate": "newData.hasChildren(['token', 'name', 'joined'])",
+          "token": {
+            ".validate": "newData.isString()"
+          },
+          "name": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+          },
+          "joined": {
+            ".validate": "newData.val() == now"
+          },
+          "$other": {
+            ".validate": false
           }
         }
       }
