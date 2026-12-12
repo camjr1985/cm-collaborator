@@ -150,7 +150,7 @@
       '<div id="people" class="people" aria-label="People on this board"></div>' +
       '<div class="lang" data-lang-switch></div>' +
       (window.MBFeedback ? '<button id="btnFeedback" class="btn fb-top" title="Give feedback">' + ico("megaphone") + UI("<span>Feedback</span></button>") : "") +
-      '<button id="btnShare" class="btn primary">' + ico("share") + "<span>Share</span></button>" +
+      (CFG.guest ? "" : '<button id="btnShare" class="btn primary">' + ico("share") + "<span>Share</span></button>") +
       '<button id="btnPanel" class="icon-btn" title="Ranking & comments">' + ico("panel") + "</button>" +
       (CFG.isAdmin ? '<a class="icon-btn" href="' + ROOT + 'admin/" title="Administration">' + ico("lock") + "</a>" : "") +
       (CFG.signedIn ? '<button id="btnSignOut" class="icon-btn" title="Sign out">' + ico("logout") + "</button>" : "") +
@@ -1750,13 +1750,93 @@
       (live ? '<p class="muted">Only people with access to this workspace can open the link. Manage access in Administration.</p>'
         : '<p class="muted">Demo mode: changes are saved in this browser only. Configure Firebase to save online and collaborate.</p>') +
       '<div class="copy-row"><input readonly id="shareUrl" value="' + esc(location.href) + '"><button class="btn primary" id="copyUrl">Copy link</button></div>' +
+      (live && CFG.canManage ? guestLinkPane() : "") +
       '<div class="modal-actions">' + (CFG.isAdmin ? '<a class="btn ghost" href="' + ROOT + 'admin/">Administration</a>' : "") + '<button class="btn ghost" id="shClose">Close</button></div>', function (root) {
-      root.querySelector("#copyUrl").onclick = function () {
-        const inp = root.querySelector("#shareUrl"); inp.select();
-        (navigator.clipboard ? navigator.clipboard.writeText(inp.value) : Promise.reject()).then(function () { toast("Link copied"); }, function () { document.execCommand("copy"); toast("Link copied"); });
-      };
+      root.querySelector("#copyUrl").onclick = function () { copyField(root.querySelector("#shareUrl")); };
       root.querySelector("#shClose").onclick = closeModal;
+      if (live && CFG.canManage) bindGuestLink(root);
     });
+  }
+  function copyField(inp) {
+    inp.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(inp.value) : Promise.reject()).then(function () { toast("Link copied"); }, function () { document.execCommand("copy"); toast("Link copied"); });
+  }
+
+  /* ================= participation by link (7 days, no sign-up) =================
+     boardLinks/<board> = {token, created (server time), by} – only the workspace owner or an administrator
+     reads/writes it. A visitor proves the token by writing boardGuests/<board>/<uid>; the database rules
+     grant read/write of this board only while the token matches and created + 168 h > server now. */
+  const GUEST_MS = 168 * 3600 * 1000;
+  function newToken() {
+    const b = new Uint8Array(32); crypto.getRandomValues(b);
+    return btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function guestUrl(token) { return location.origin + location.pathname + "?id=" + encodeURIComponent(CFG.id) + "#k=" + token; }
+  function fmtWhen(ts) {
+    try { return new Date(ts).toLocaleString(window.MB_LOCALE || undefined, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }); }
+    catch (e) { return new Date(ts).toLocaleString(); }
+  }
+  function serverNow() {
+    return window.CMAuth.db().ref(".info/serverTimeOffset").once("value").then(function (s) { return Date.now() + (Number(s.val()) || 0); }, function () { return Date.now(); });
+  }
+  function guestLinkPane() {
+    return '<section class="guest-link" id="guestLink"><h3>' + t("Participation by link") + "</h3>" +
+      '<label class="gl-allow"><input type="checkbox" id="glAllow"> ' + t("Allow participation by link for 7 days") + "</label>" +
+      '<p class="muted small">' + t("Students open the link, type only a name and edit this board only – no sign-up, e-mail or login. Access ends 168 hours after activation (server time). Other boards, the workspace and the modules stay private.") + "</p>" +
+      '<div id="glState" class="gl-state"><span class="muted small">' + t("Loading…") + "</span></div>" +
+      '<div class="gl-actions"><button class="btn primary" id="glOn" disabled>' + t("Activate and generate link") + '</button><button class="btn danger" id="glOff" hidden>' + t("Revoke access now") + "</button></div></section>";
+  }
+  function bindGuestLink(root) {
+    const db = window.CMAuth.db(), ref = db.ref("boardLinks/" + CFG.id), box = root.querySelector("#glState"),
+      allow = root.querySelector("#glAllow"), on = root.querySelector("#glOn"), off = root.querySelector("#glOff");
+    let active = false;
+    function paint(link, now) {
+      const ends = link && link.created ? link.created + GUEST_MS : 0;
+      active = !!(link && link.token && ends > now);
+      box.innerHTML = "";
+      if (active) {
+        box.innerHTML = '<div class="copy-row"><input readonly id="glUrl" class="no-i18n"><button class="btn primary" id="glCopy">' + t("Copy link") + "</button></div>" +
+          '<p class="gl-exp"><b>' + t("Expires on") + ' <span class="no-i18n" id="glEnds"></span></b></p><p class="muted small" id="glWho"></p>';
+        box.querySelector("#glUrl").value = guestUrl(link.token);
+        box.querySelector("#glEnds").textContent = fmtWhen(ends);
+        box.querySelector("#glCopy").onclick = function () { copyField(box.querySelector("#glUrl")); };
+        db.ref("boardGuests/" + CFG.id).once("value").then(function (s) {
+          const n = Object.keys(s.val() || {}).length, w = box.querySelector("#glWho");
+          if (w) w.textContent = t("Participants who joined with this link:") + " " + n;
+        }, function () { /* optional count */ });
+      } else if (link && link.created) {
+        box.innerHTML = '<p class="muted small">' + t("The previous link expired on") + ' <span class="no-i18n" id="glEnds"></span>.</p>';
+        box.querySelector("#glEnds").textContent = fmtWhen(ends);
+      } else box.innerHTML = '<p class="muted small">' + t("Link participation is off for this board.") + "</p>";
+      allow.checked = active;
+      on.textContent = t(active ? "Renew and generate a new link" : "Activate and generate link");
+      on.disabled = !allow.checked;
+      off.hidden = !active;
+    }
+    function load() {
+      return Promise.all([ref.once("value"), serverNow()]).then(function (r) { paint(r[0].val(), r[1]); }, function (e) {
+        console.warn(e); box.innerHTML = '<p class="muted small">' + t("Could not read the link settings – check your permissions.") + "</p>";
+      });
+    }
+    allow.onchange = function () { on.disabled = !allow.checked; };
+    on.onclick = function () {
+      if (!allow.checked) return;
+      if (active && !window.confirm(t("Generate a new link? The current link stops working and participants must open the new one. The 7 days start again now."))) return;
+      on.disabled = true;
+      const u = {}, user = window.CMAuth.user();
+      u["boardLinks/" + CFG.id] = { token: newToken(), created: window.firebase.database.ServerValue.TIMESTAMP, by: (user && user.email) || "" };
+      u["boardGuests/" + CFG.id] = null;
+      db.ref().update(u).then(function () { toast(active ? "New link generated – the previous one no longer works" : "Link activated for 7 days"); return load(); },
+        function (e) { console.warn(e); toast("Not saved – check your connection or permissions"); on.disabled = false; });
+    };
+    off.onclick = function () {
+      if (!window.confirm(t("Revoke access now? Everyone using the link is blocked immediately."))) return;
+      off.disabled = true;
+      const u = {}; u["boardLinks/" + CFG.id] = null; u["boardGuests/" + CFG.id] = null;
+      db.ref().update(u).then(function () { off.disabled = false; toast("Link access revoked"); return load(); },
+        function (e) { console.warn(e); off.disabled = false; toast("Not saved – check your connection or permissions"); });
+    };
+    load();
   }
   function feedbackModal() {
     modal('<h2>Share your feedback</h2><p class="muted">5 quick questions + your suggestions. About 3 minutes.</p><div id="fbBox"></div>', function (root) {
@@ -2339,7 +2419,7 @@
       if (e.target.id === "cmtText" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.target.form.requestSubmit(); }
     });
 
-    $("#btnShare").onclick = shareModal;
+    if ($("#btnShare")) $("#btnShare").onclick = shareModal;
     const fbb = $("#btnFeedback");
     if (fbb) fbb.onclick = feedbackModal;
     els.timerBtn.onclick = timerModal;
@@ -2478,7 +2558,10 @@
       return boot();
     }
     gateScreen("Loading…", t("Checking your access to this board."));
+    const token = guestToken();
     window.CMAuth.ready().then(function (user) {
+      if (token && (!user || user.isAnonymous)) return guestEntry(token);
+      if (user && user.isAnonymous) return guestEnded();
       if (!user) {
         return gateScreen("Sign in required", t("This board is private. Sign in with the e-mail address the mentor invited."),
           '<a class="btn primary" href="' + ROOT + "workspaces/?next=" + encodeURIComponent(location.pathname + location.search) + '">' + t("Sign in") + "</a>");
@@ -2494,6 +2577,7 @@
           const wsName = x[0], role = x[1];
           CFG.ws = info.ws || null;
           CFG.canPlan = !!(info.ws && (admin || x[2]));
+          CFG.canManage = !!(info.ws && (admin || x[2]));
           CFG.title = info.title || prettify(CFG.id);
           CFG.template = info.template || "persona";
           CFG.defaults = CFG.template === "persona" ? { name: info.title } : {};
@@ -2516,10 +2600,78 @@
             '<a class="btn primary" href="' + ROOT + 'feedback/">' + t("Give feedback") + '</a><a class="btn" href="' + ROOT + 'workspaces/">' + t("My boards") + "</a>");
         });
       }).catch(function () {
+        if (token) return guestEntry(token);
         gateScreen("No access", t("Your account (" + esc(user.email) + ") doesn't have access to this board. Ask the mentor for an invitation."),
           '<a class="btn primary" href="' + ROOT + 'workspaces/">' + t("My boards") + '</a><button class="btn" id="gateSignOut">' + t("Use another account") + "</button>");
       });
     });
+  }
+
+  /* ---- visitor by link ---- */
+  function guestKey() { return "cmcollab:guest:" + CFG.id; }
+  function guestToken() {
+    const m = /(?:^#|&)k=([A-Za-z0-9_-]{43})(?:&|$)/.exec(location.hash || "");
+    if (m) {
+      lsSet(guestKey(), m[1]);
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* keep the hash */ }
+      return m[1];
+    }
+    const v = lsGet(guestKey()) || "";
+    return /^[A-Za-z0-9_-]{43}$/.test(v) ? v : "";
+  }
+  let guestOver = false;
+  function guestEnded() {
+    if (guestOver) return; guestOver = true;
+    try { localStorage.removeItem(guestKey()); } catch (e) { /* ignore */ }
+    try { window.firebase.database().goOffline(); } catch (e) { /* not loaded */ }
+    gateScreen("Activity ended", esc(t("Access to this activity has ended. Please talk to your teacher.")), "");
+  }
+  function guestEntry(token) {
+    if (me.name) return guestJoin(token, me.name);
+    gateScreen("Join the activity", esc(t("Type a name so your team knows who you are. No sign-up needed.")),
+      '<form id="guestForm" class="guest-form"><input id="guestName" class="no-i18n" maxlength="40" required autocomplete="nickname" aria-label="' + esc(t("Your name")) + '" placeholder="' + esc(t("Your name")) + '">' +
+      '<button class="btn primary">' + t("Enter the board") + "</button></form>");
+    const f = document.getElementById("guestForm");
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      const n = document.getElementById("guestName").value.trim().slice(0, 40);
+      if (!n) return;
+      f.querySelector("button").disabled = true;
+      guestJoin(token, n);
+    };
+  }
+  function guestJoin(token, name) {
+    gateScreen("Loading…", t("Checking your access to this board."));
+    let db, user;
+    return window.CMAuth.signInGuest().then(function (u) {
+      user = u; db = window.CMAuth.db();
+      return db.ref("boardGuests/" + CFG.id + "/" + user.uid).set({ token: token, name: name, joined: window.firebase.database.ServerValue.TIMESTAMP });
+    }).then(function () {
+      return Promise.all([db.ref("boards/" + CFG.id + "/info").once("value"), db.ref("boardLinks/" + CFG.id + "/created").once("value"), serverNow()]);
+    }).then(function (r) {
+      const info = r[0].val() || {}, created = r[1].val();
+      if (!created || created + GUEST_MS <= r[2]) return guestEnded();
+      CFG.guest = { created: created, ends: created + GUEST_MS };
+      CFG.ws = null; CFG.canPlan = false; CFG.canManage = false; CFG.isAdmin = false; CFG.signedIn = false; CFG.readOnly = false;
+      CFG.title = info.title || prettify(CFG.id);
+      CFG.template = info.template || "persona";
+      CFG.defaults = CFG.template === "persona" ? { name: info.title } : {};
+      CFG.crumbs = [{ label: CFG.title }];
+      me.id = user.uid; me.name = name; saveMe();
+      guestWatch(db, r[2]);
+      boot();
+    }).catch(function (err) { console.warn(err); guestEnded(); });
+  }
+  function guestWatch(db, now) {
+    /* the database rules block reads and writes at 168 h or on revoke; this also closes the open page */
+    window.MBSyncLost = function () { guestEnded(); };
+    db.ref("boardLinks/" + CFG.id + "/created").on("value", function (s) { if (s.val() !== CFG.guest.created) guestEnded(); }, function () { guestEnded(); });
+    const offset = now - Date.now();
+    (function tick() {
+      const left = CFG.guest.ends - (Date.now() + offset);
+      if (left <= 0) return guestEnded();
+      setTimeout(tick, Math.min(left + 500, 60000));
+    })();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

@@ -596,3 +596,14 @@ body.canvas-dark .planobj { border-color: #2c3554; }
 .bk-list li { margin: 2px 0; }
 .tpl-head #lkConn { margin-left: auto; margin-right: 8px; }
 .badges .bd.lnk[class*="st-"] { max-width: 230px; }
+
+/* participation by link (share modal + visitor name screen) */
+.guest-link { border-top: 1px solid #e4e8f0; margin-top: 16px; padding-top: 12px; }
+.guest-link h3 { margin: 0 0 8px; font-size: var(--fs-14, 14px); }
+.gl-allow { display: flex; gap: 8px; align-items: center; font-weight: 600; cursor: pointer; }
+.gl-allow input { width: auto; margin: 0; }
+.gl-state { margin: 8px 0; }
+.gl-exp { margin: 8px 0 0; }
+.gl-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.guest-form { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 420px; margin: 0 auto; }
+.guest-form input { flex: 1 1 200px; min-width: 0; padding: 10px 12px; border: 1px solid #c9d2e3; border-radius: 10px; font: inherit; }

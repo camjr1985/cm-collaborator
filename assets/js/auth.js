@@ -189,6 +189,18 @@
         });
       });
     },
+    /* Board participation by link: an internal anonymous identity, kept only for this browser tab
+       (session persistence), so the student needs no sign-up, e-mail or login screen.
+       Access is decided by the database rules (boardLinks/boardGuests), never by this client. */
+    signInGuest: function () {
+      return ready().then(function () {
+        if (compat.currentUser) return compat.currentUser;
+        return withInteractive(function () {
+          return compat.setPersistence("session").then(function () { return compat.signInAnonymously(); });
+        }).then(function () { return compat.currentUser; });
+      });
+    },
+    isGuest: function () { return !!(current && current.isAnonymous); },
     sendLink: function (email) {
       return ready().then(function () {
         try { localStorage.setItem(EMAIL_KEY, email); } catch (e) { /* optional email hint */ }

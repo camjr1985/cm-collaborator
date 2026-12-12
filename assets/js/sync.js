@@ -98,13 +98,15 @@
         return b().then(function () {
           return ref.once("value").then(function (snap) {
             const data = snap.val() || {};
+            /* the server cancels a listener when read access is lost (e.g. a link that expired or was revoked) */
+            const lost = function (err) { if (typeof window.MBSyncLost === "function") window.MBSyncLost(err); };
             ["stickies", "fields", "photos", "images", "meta"].forEach(function (col) {
               const c = ref.child(col);
-              c.on("child_added", function (s) { onRemote(col + "/" + s.key, s.val()); });
-              c.on("child_changed", function (s) { onRemote(col + "/" + s.key, s.val()); });
-              c.on("child_removed", function (s) { onRemote(col + "/" + s.key, null); });
+              c.on("child_added", function (s) { onRemote(col + "/" + s.key, s.val()); }, lost);
+              c.on("child_changed", function (s) { onRemote(col + "/" + s.key, s.val()); }, lost);
+              c.on("child_removed", function (s) { onRemote(col + "/" + s.key, null); }, lost);
             });
-            presRef.on("value", function (s) { presenceCb(s.val() || {}); });
+            presRef.on("value", function (s) { presenceCb(s.val() || {}); }, lost);
             return data;
           });
         });
