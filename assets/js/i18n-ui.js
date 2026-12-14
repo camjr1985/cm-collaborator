@@ -7726,7 +7726,8 @@
   "Escolha uma empresa para consultar o plano.": "Selecione uma empresa para consultar o plano.",
   "Contexto do workspace": "Contexto do workspace",
   "Este workspace não está disponível no seu acesso de administração.": "Este workspace não está disponível no seu acesso de administração.",
-  ". Antes de gravar, mostramos o que vai mudar. Para carregar só os SLAs, use o modelo CSV.": ". Antes de guardar, mostramos o que vai mudar. Para carregar apenas os SLA, utilize o modelo CSV."
+  ". Antes de gravar, mostramos o que vai mudar. Para carregar só os SLAs, use o modelo CSV.": ". Antes de guardar, mostramos o que vai mudar. Para carregar apenas os SLA, utilize o modelo CSV.",
+  "O serviço de IA está temporariamente sobrecarregado. Tente novamente daqui a pouco.": "O serviço de IA está temporariamente sobrecarregado. Tente novamente dentro de momentos."
 };
   window.MB_ES = Object.assign(window.MB_ES || {}, {
   "For teams that deliver projects and also run the service: the planning shows the centre's incidents, SLA, problems and changes.": "Para equipos que entregan proyectos y también gestionan el servicio: la planificación muestra los incidentes, SLA, problemas y cambios de la central.",
@@ -8094,7 +8095,8 @@
   "workspaces": "espacios de trabajo",
   "Welcome": "Bienvenida",
   "Prospecting": "Prospección",
-  "Prospecting e-mail sent": "E-mail de prospección enviado"
+  "Prospecting e-mail sent": "E-mail de prospección enviado",
+  "The AI service is temporarily overloaded. Please try again in a moment.": "El servicio de IA está temporalmente sobrecargado. Vuelve a intentarlo en unos instantes."
 });
   const own = function (o,k) { return Object.prototype.hasOwnProperty.call(o,k); };
   function text(s) {
