@@ -105,6 +105,7 @@
         if (interactiveAuth || authFault) return; // No registration/reload before MFA/verification.
         const previous = current && current.uid;
         current = user || null; adminP = null;
+        try { if (current) localStorage.setItem("cmcollab:signed", "1"); else localStorage.removeItem("cmcollab:signed"); } catch (e) { /* ignore */ }
         if (initialized && previous !== (current && current.uid)) { location.reload(); return; }
         initialized = true; registerAccount(current); resolve(current);
       }, reject);

@@ -289,6 +289,14 @@
   }
   function isOwner(id, w) { return !!(w && w.info && ME && w.info.owner === ME); }
   /* Workspaces grouped by company (info.orgName / info.company); without a company, by the person who created it. */
+  function areaBlocks(g, wss, admin) { /* optional areas inside a company (info.group); no area = "General" at the end */
+    const ar = function (id) { return String(((wss[id] || {}).info || {}).group || "").trim(); };
+    if (g.kind !== "co" || !g.ids.some(ar)) return g.ids.map(function (id) { return wsSection(id, wss[id], admin); }).join("");
+    const m = {}; g.ids.forEach(function (id) { const k = ar(id) || "~"; (m[k] = m[k] || []).push(id); });
+    return Object.keys(m).sort(function (a, b) { return a === "~" ? 1 : b === "~" ? -1 : a.localeCompare(b); }).map(function (k) {
+      return '<div class="ws-area-head"><h3 class="no-i18n">' + esc(k === "~" ? LL("General (no area)", "Geral (sem área)") : k) + '</h3><span class="muted small">' + m[k].length + "</span></div>" + m[k].map(function (id) { return wsSection(id, wss[id], admin); }).join("");
+    }).join("");
+  }
   function groupedSections(ids, wss, admin) {
     const groups = {}, order = [];
     ids.forEach(function (id) {
@@ -309,7 +317,7 @@
     return order.map(function (k) {
       const g = groups[k], tag = g.kind === "co" ? LL("Company", "Empresa") : LL("Personal", "Pessoal");
       return '<div class="ws-group"><div class="ws-group-head"><span class="ws-group-tag">' + esc(tag) + '</span><h2 class="no-i18n">' + esc(g.label) + '</h2><span class="muted small">' + g.ids.length + " " + esc(LL(g.ids.length === 1 ? "workspace" : "workspaces", g.ids.length === 1 ? "workspace" : "workspaces")) + "</span></div>" +
-        g.ids.map(function (id) { return wsSection(id, wss[id], admin); }).join("") + "</div>";
+        areaBlocks(g, wss, admin) + "</div>";
     }).join("");
   }
   function wsSection(id, w, adminAll) {
@@ -506,7 +514,7 @@
       return planP.then(function (pl) { PLAN = pl; return admin; });
     }).then(function (admin) {
       const p = admin
-        ? db.ref(UI("workspaces")).once("value").then(function (s) { return s.val() || {}; })
+        ? db.ref("workspaces").once("value").then(function (s) { return s.val() || {}; })
         : db.ref("userWorkspaces/" + A.key(user.email)).once("value").then(function (s) {
           const raw = s.val() || {}, now = Date.now();
           entries = Object.keys(raw).map(function (k) { const v = raw[k]; return { id: k, name: v && v.name, expires: v && v.expires, owner: !!(v && v.owner) }; });

@@ -200,7 +200,7 @@
 
   /* ---------------- /itsm/ : my service centres ---------------- */
   function myWorkspaces() {
-    if (isAdm) return db.ref(UI("workspaces")).once("value").then(function (s) { return s.val() || {}; });
+    if (isAdm) return db.ref("workspaces").once("value").then(function (s) { return s.val() || {}; });
     return db.ref("userWorkspaces/" + MEK).once("value").then(function (s) {
       const raw = s.val() || {}, ids = Object.keys(raw).filter(function (k) { const v = raw[k]; return !(v && v.expires && v.expires < now()); });
       return Promise.all(ids.map(function (id) { return db.ref("workspaces/" + id).once("value").then(function (x) { return [id, x.val()]; }, function () { return [id, null]; }); }))

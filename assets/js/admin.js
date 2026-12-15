@@ -73,7 +73,7 @@
     return Promise.all([
       db.ref("announcement").once("value").catch(function () { return { val: function () { return null; } }; }),
       db.ref("plans").once("value").catch(function () { return { val: function () { return {}; } }; }),
-      db.ref(UI("workspaces")).once("value"),
+      db.ref("workspaces").once("value"),
       db.ref("feedback").once("value").catch(function () { return { val: function () { return {}; } }; }),
       db.ref("signups").once("value").catch(function () { return { val: function () { return {}; } }; }),
       db.ref("entitlements").once("value").catch(function () { return { val: function () { return null; } }; }),
@@ -291,21 +291,52 @@
     const u = {}; u["planning/" + id] = null; u["workspaces/" + wsId + "/plannings/" + id] = null;
     update(u, "Planning deleted");
   }
-  function deleteWorkspace(wsId) {
-    const w = ws[wsId];
-    const typed = window.prompt(t("This permanently deletes the workspace, all its boards and removes everyone's access. Type the workspace name to confirm:") + " " + w.info.name);
-    if (typed !== w.info.name) return;
-    const u = {};
-    Object.keys(w.boards || {}).forEach(function (id) { u["boards/" + id] = null; });
-    Object.keys(w.plannings || {}).forEach(function (id) { u["planning/" + id] = null; });
-    Object.keys(w.games || {}).forEach(function (id) { u["game/" + id] = null; });
-    Object.keys(w.itsm || {}).forEach(function (id) { if (w.itsm[id].home !== false) u["itsm/" + id] = null; });
-    Object.keys(w.members || {}).forEach(function (k) { u["userWorkspaces/" + k + "/" + wsId] = null; });
-    if (OWNER) u["userWorkspaces/" + MEK + "/" + wsId] = null;
-    u["workspaces/" + wsId] = null;
-    update(u, "Workspace deleted");
+  function confirmDlg(title, body, okLabel) {
+    return new Promise(function (res) {
+      const old = document.getElementById("cfDlg"); if (old) old.remove();
+      document.body.insertAdjacentHTML("beforeend", '<div class="modal-lite" id="cfDlg" role="dialog" aria-modal="true"><div class="card cf-card"><h2>' + esc(title) + "</h2>" + body + '<div class="row-end"><button class="btn" data-cf="0">' + esc(LL("Cancel", "Cancelar")) + '</button><button class="btn danger" data-cf="1">' + esc(okLabel) + "</button></div></div></div>");
+      const d = document.getElementById("cfDlg"), done = function (v) { d.remove(); document.removeEventListener("keydown", key); res(v); };
+      const key = function (e) { if (e.key === "Escape") done(false); };
+      document.addEventListener("keydown", key);
+      d.onclick = function (e) { if (e.target === d) done(false); };
+      d.querySelectorAll("[data-cf]").forEach(function (b) { b.onclick = function () { done(b.dataset.cf === "1"); }; });
+      d.querySelector('[data-cf="0"]').focus();
+    });
   }
-
+  function canDeleteWs(wsId) { const i = ((ws[wsId] || {}).info) || {}; return isPlatformAdmin() || i.owner === MEK || (i.org && canOrg(i.org)); }
+  function deleteWorkspace(wsId) {
+    const w = ws[wsId]; if (!w) return;
+    const i = w.info || {}, nb = Object.keys(w.boards || {}).length, np = Object.keys(w.plannings || {}).length, ni = Object.keys(w.itsm || {}).length, ng = Object.keys(w.games || {}).length, nm = Object.keys(w.members || {}).length;
+    const li = [[nb, LL("board", "quadro"), LL("boards", "quadros")], [np, LL("planning", "planejamento"), LL("plannings", "planejamentos")], [ni, LL("service centre", "central ITSM"), LL("service centres", "centrais ITSM")], [ng, LL("game", "partida"), LL("games", "partidas")]].filter(function (x) { return x[0]; }).map(function (x) { return "<li>" + plural(x[0], x[1], x[2]) + "</li>"; }).join("");
+    const body = '<p><b class="no-i18n">' + esc(i.name || wsId) + "</b>" + (i.orgName ? ' <span class="muted small no-i18n">· ' + esc(i.orgName) + "</span>" : "") + "</p>" +
+      (li ? '<p class="muted small">' + LL("This permanently deletes:", "Isto apaga definitivamente:") + '</p><ul class="cf-list">' + li + "</ul>" : '<p class="muted small">' + LL("The workspace is empty.", "O workspace está vazio.") + "</p>") +
+      (nm ? '<p class="muted small">' + plural(nm, LL("person loses", "pessoa perde"), LL("people lose", "pessoas perdem")) + " " + LL("access.", "o acesso.") + "</p>" : "") +
+      '<p class="cf-warn">' + LL("This cannot be undone.", "Não é possível desfazer.") + "</p>";
+    confirmDlg(LL("Delete workspace?", "Excluir workspace?"), body, LL("Delete workspace", "Excluir workspace")).then(function (ok) {
+      if (!ok) return;
+      const u = {}, full = isPlatformAdmin() || i.owner === MEK;
+      Object.keys(w.boards || {}).forEach(function (id) { u["boards/" + id] = null; });
+      Object.keys(w.plannings || {}).forEach(function (id) { u["planning/" + id] = null; });
+      if (full) Object.keys(w.games || {}).forEach(function (id) { u["game/" + id] = null; });
+      if (full) Object.keys(w.itsm || {}).forEach(function (id) { if (w.itsm[id].home !== false) u["itsm/" + id] = null; });
+      Object.keys(w.members || {}).forEach(function (k) { u["userWorkspaces/" + k + "/" + wsId] = null; });
+      if (i.owner) u["userWorkspaces/" + i.owner + "/" + wsId] = null;
+      if (OWNER) u["userWorkspaces/" + MEK + "/" + wsId] = null;
+      if (i.org && orgs[i.org]) u["orgs/" + i.org + "/workspaces/" + wsId] = null;
+      if (isPlatformAdmin()) u["entitlements/ws/" + wsId] = null;
+      u["workspaces/" + wsId] = null;
+      update(u, LL("Workspace deleted: ", "Workspace excluído: ") + (i.name || wsId)).then(function () { if (UF.open === wsId) { UF.open = ""; saveUF(); } });
+    });
+  }
+  /* move a workspace to another company (or to Global = no company) – platform admin */
+  function moveWorkspace(wsId, oid) {
+    const w = ws[wsId]; if (!w) return; const i = w.info || {}, u = {};
+    if (i.org && i.org !== oid) u["orgs/" + i.org + "/workspaces/" + wsId] = null;
+    if (oid) { u["orgs/" + oid + "/workspaces/" + wsId] = { name: i.name || wsId }; u["workspaces/" + wsId + "/info/org"] = oid; u["workspaces/" + wsId + "/info/orgName"] = ((orgs[oid] || {}).info || {}).name || null; }
+    else { u["workspaces/" + wsId + "/info/org"] = null; u["workspaces/" + wsId + "/info/orgName"] = null; }
+    u["workspaces/" + wsId + "/info/company"] = null; u["workspaces/" + wsId + "/info/group"] = null;
+    update(u, LL("Workspace moved to ", "Workspace movido para ") + (oid ? ((orgs[oid] || {}).info || {}).name || oid : "Global"));
+  }
   function limit(msg) {
     document.body.insertAdjacentHTML("beforeend", '<div class="modal-lite" id="limDlg"><div class="card"><h2>' + esc(t("Plan limit reached")) + '</h2><p class="muted">' + esc(msg) + " " + esc(t("Upgrade to create more and invite your team.")) + '</p><div class="row-end"><button class="btn" id="limX">' + esc(t("Close")) + '</button><a class="btn primary" href="../pricing/">' + esc(t("See plans")) + "</a></div></div></div>");
     const d = document.getElementById("limDlg"); document.getElementById("limX").onclick = function () { d.remove(); };
@@ -924,6 +955,55 @@
   function isPlatformAdmin() { return !OWNER; }
   function canOrg(oid) { const r = myOrgRole(oid); return r === "owner" || r === "admin"; }
   function meter(used, lim) { const pc = lim >= 9999 ? 0 : Math.min(100, used / Math.max(lim, 1) * 100); return '<span class="org-meter' + (pc >= 100 ? " full" : pc >= 85 ? " near" : "") + '"><i style="width:' + pc + '%"></i></span><b class="tnum">' + used + " / " + (lim >= 9999 ? "∞" : lim) + "</b>"; }
+  /* areas (optional sub-groups of workspaces inside a company, e.g. Mentoring, Prospecting) */
+  function wsGroup(id) { return String((((ws[id] || {}).info) || {}).group || "").trim(); }
+  function orgGroups(ids) { const g = {}; ids.forEach(function (id) { const x = wsGroup(id); if (x) g[x] = 1; }); return Object.keys(g).sort(function (a, b) { return a.localeCompare(b); }); }
+  function wsNm(id) { return (((ws[id] || {}).info) || {}).name || id; }
+  function areaBar(oid, ids) {
+    const gs = orgGroups(ids), cur = UF.oArea && UF.oArea[oid] || "", grp = !(UF.oFlat && UF.oFlat[oid]);
+    if (!gs.length) return '<p class="muted small org-areahint">' + LL("Tip: give workspaces an area (e.g. Mentoring, Prospecting) to group and filter them.", "Dica: dê uma área aos workspaces (ex.: Mentoring, Prospecção) para agrupar e filtrar.") + "</p>";
+    return '<div class="fbar org-areabar"><label>' + LL("Area", "Área") + ' <select data-oarea="' + esc(oid) + '" class="no-i18n"><option value="">' + LL("All areas", "Todas as áreas") + "</option>" + gs.map(function (g) { return '<option value="' + esc(g) + '"' + (cur === g ? " selected" : "") + ">" + esc(g) + "</option>"; }).join("") + '<option value="~"' + (cur === "~" ? " selected" : "") + ">" + LL("General (no area)", "Geral (sem área)") + '</option></select></label><label class="chk"><input type="checkbox" data-ogrp="' + esc(oid) + '"' + (grp ? " checked" : "") + "> " + LL("Group by area", "Agrupar por área") + "</label></div>";
+  }
+  function areaFilter(oid, ids) { const cur = UF.oArea && UF.oArea[oid] || ""; return !cur ? ids : ids.filter(function (id) { return cur === "~" ? !wsGroup(id) : wsGroup(id) === cur; }); }
+  function byArea(oid, ids) { /* [[area, ids]] in display order; one block when not grouped */
+    const sorted = ids.slice().sort(function (a, b) { return wsNm(a).localeCompare(wsNm(b)); });
+    if (UF.oFlat && UF.oFlat[oid] || !orgGroups(ids).length) return [["", sorted]];
+    const m = {}; sorted.forEach(function (id) { const g = wsGroup(id) || "~"; (m[g] = m[g] || []).push(id); });
+    return Object.keys(m).sort(function (a, b) { return a === "~" ? 1 : b === "~" ? -1 : a.localeCompare(b); }).map(function (g) { return [g, m[g]]; });
+  }
+  function wsRowsHtml(oid, ids, opts) { /* company / global workspace table */
+    const gl = '<datalist id="dlArea-' + esc(oid || "global") + '">' + orgGroups(ids).map(function (g) { return '<option value="' + esc(g) + '">'; }).join("") + "</datalist>";
+    const cols = 6 + (opts.owner ? 1 : 0);
+    const row = function (id) {
+      const w = ws[id] || {}, i = w.info || {}, admWs = oid && ((orgs[oid] || {}).info || {}).adminWs === id;
+      const mv = isPlatformAdmin() ? '<select data-wsmove="' + esc(id) + '" class="no-i18n" aria-label="' + esc(LL("Move to", "Mover para")) + '"><option value="">' + LL("Move to…", "Mover para…") + "</option>" + Object.keys(orgs).filter(function (k) { return k !== oid; }).sort(function (a, b) { return ((orgs[a].info || {}).name || a).localeCompare((orgs[b].info || {}).name || b); }).map(function (k) { return '<option value="' + esc(k) + '">' + esc((orgs[k].info || {}).name || k) + "</option>"; }).join("") + (oid ? '<option value="~">' + LL("Global (no company)", "Global (sem empresa)") + "</option>" : "") + "</select>" : "";
+      return '<tr><td data-l="Workspace" class="no-i18n"><a class="ws-lnk" href="../workspaces/#ws-' + esc(id) + '"><b>' + esc(i.name || id) + "</b></a>" + (admWs ? ' <span class="lic ok">' + LL("Administrative", "Administradora") + "</span>" : "") + "</td>" +
+        (opts.owner ? '<td data-l="' + esc(LL("Created by", "Criado por")) + '" class="no-i18n small muted">' + esc(i.ownerEmail || String(i.owner || i.createdBy || "—").replace(/,/g, ".")) + "</td>" : "") +
+        (oid && opts.area !== false ? '<td data-l="' + esc(LL("Area", "Área")) + '"><input class="ws-area no-i18n" data-wsgrp="' + esc(id) + '" list="dlArea-' + esc(oid) + '" value="' + esc(wsGroup(id)) + '" maxlength="40" placeholder="' + esc(LL("General (no area)", "Geral (sem área)")) + '"' + (canOrg(oid) ? "" : " disabled") + "></td>" : "") +
+        '<td data-l="' + esc(LL("People", "Pessoas")) + '" class="tnum">' + Object.keys(w.members || {}).length + '</td><td data-l="' + esc(LL("Boards", "Quadros")) + '" class="tnum">' + Object.keys(w.boards || {}).length + '</td><td data-l="' + esc(LL("Plannings", "Planejamentos")) + '" class="tnum">' + Object.keys(w.plannings || {}).length + "</td>" +
+        '<td class="go ws-acts"><button class="btn sm" data-orgws="' + esc(id) + '">' + LL("Manage", "Gerenciar") + " ›</button>" + (canDeleteWs(id) ? '<button class="btn sm ghost" data-wsren="' + esc(id) + '">' + LL("Rename", "Renomear") + "</button>" : "") + mv + (canDeleteWs(id) ? '<button class="btn sm ghost danger-t" data-delws="' + esc(id) + '" title="' + esc(LL("Delete workspace", "Excluir workspace")) + '">' + LL("Delete", "Excluir") + "</button>" : "") + "</td></tr>";
+    };
+    const head = '<thead><tr><th>Workspace</th>' + (opts.owner ? "<th>" + LL("Created by", "Criado por") + "</th>" : "") + (oid && opts.area !== false ? "<th>" + LL("Area", "Área") + "</th>" : "") + "<th>" + LL("People", "Pessoas") + "</th><th>" + LL("Boards", "Quadros") + "</th><th>" + LL("Plannings", "Planejamentos") + "</th><th></th></tr></thead>";
+    const blocks = opts.blocks || byArea(oid, ids);
+    return gl + '<div class="tbl-wrap"><table class="adm-tbl org-wstbl">' + UI(head) + "<tbody>" + (ids.length ? blocks.map(function (b) { return (blocks.length > 1 || b[0] ? '<tr class="grp-row"><th colspan="' + (cols + (oid && opts.area !== false ? 1 : 0)) + '" class="no-i18n">' + esc(b[0] === "~" ? LL("General (no area)", "Geral (sem área)") : b[0]) + ' <span class="muted small">· ' + b[1].length + "</span></th></tr>" : "") + b[1].map(row).join(""); }).join("") : '<tr><td colspan="' + cols + '" class="muted small">' + LL("No workspaces here.", "Nenhum workspace aqui.") + "</td></tr>") + "</tbody></table></div>";
+  }
+  function orgUsersHtml(oid) { /* people × workspaces of the company: tick to give / take access */
+    const o = orgs[oid] || {}, adm = o.admins || {}, all = Object.keys(o.workspaces || {}).filter(function (id) { return ws[id]; }), cols = areaFilter(oid, all).sort(function (a, b) { return wsNm(a).localeCompare(wsNm(b)); }), mgr = canOrg(oid), R = ORG_ROLES();
+    const ppl = {}; all.forEach(function (id) { const mm = ws[id].members || {}; Object.keys(mm).forEach(function (k) { const m = mm[k] || {}; ppl[k] = ppl[k] || { email: m.email || k.replace(/,/g, "."), name: m.name || "" }; }); });
+    Object.keys(adm).forEach(function (k) { ppl[k] = ppl[k] || { email: k.replace(/,/g, "."), name: "" }; });
+    const ks = Object.keys(ppl).sort(function (a, b) { return (ppl[a].name || ppl[a].email).localeCompare(ppl[b].name || ppl[b].email); });
+    let h = '<section class="card adm-sec"><div class="sec-head"><div><h2>' + LL("Company people", "Usuários da empresa") + '</h2><p class="muted small">' + LL("Tick a box to give access to that workspace, untick to remove it. Company admins manage everything in the company.", "Marque a caixa para dar acesso àquele workspace e desmarque para tirar. Administradores da empresa gerenciam tudo da empresa.") + "</p></div></div>";
+    if (!cols.length) return h + '<p class="muted small">' + LL("No workspaces in this filter.", "Nenhum workspace neste filtro.") + "</p></section>";
+    h += '<div class="tbl-wrap org-mx-wrap"><table class="adm-tbl org-mx"><thead><tr><th class="mx-p">' + LL("Person", "Pessoa") + "</th><th>" + LL("Company role", "Papel na empresa") + "</th>" + cols.map(function (id) { return '<th class="mx-w no-i18n" title="' + esc(wsNm(id)) + '"><span>' + esc(wsNm(id)) + "</span></th>"; }).join("") + "</tr></thead><tbody>" +
+      ks.map(function (k) {
+        const p = ppl[k];
+        return '<tr><td class="mx-p no-i18n"><b>' + esc(p.name || p.email.split("@")[0]) + '</b><span class="muted small">' + esc(p.email) + '</span></td><td class="small">' + (adm[k] ? '<span class="lic ok">' + esc(R[adm[k]] || adm[k]) + "</span>" : '<span class="muted">' + LL("Member", "Membro") + "</span>") + "</td>" +
+          cols.map(function (id) { const m = (ws[id].members || {})[k], off = m && m.expires && m.expires < Date.now(); return '<td class="mx-c"><input type="checkbox" data-mx="' + esc(id + "|" + k) + '"' + (m ? " checked" : "") + (mgr ? "" : " disabled") + (off ? ' class="mx-off"' : "") + ' aria-label="' + esc(p.email + " · " + wsNm(id)) + '" title="' + esc(m ? (m.expires ? (off ? LL("Expired on ", "Expirou em ") : LL("Until ", "Até ")) + fmtShort(m.expires) : LL("No time limit", "Sem prazo")) : LL("No access", "Sem acesso")) + '"></td>'; }).join("") + "</tr>";
+      }).join("") + "</tbody></table></div>";
+    if (mgr) h += '<form id="orgAddP" class="fbar f2 org-addp"><input name="email" type="email" required placeholder="' + esc(LL("E-mail of the person", "E-mail da pessoa")) + '" class="no-i18n"><input name="name" maxlength="80" placeholder="' + esc(LL("Name (optional)", "Nome (opcional)")) + '" class="no-i18n"><select name="ws" class="no-i18n"><option value="*">' + (cols.length === all.length ? LL("All company workspaces", "Todos os workspaces da empresa") : LL("All workspaces in this area", "Todos os workspaces desta área")) + "</option>" + cols.map(function (id) { return '<option value="' + esc(id) + '">' + esc(wsNm(id)) + "</option>"; }).join("") + '</select><select name="days"><option value="0">' + LL("No time limit", "Sem prazo") + '</option><option value="14">14 ' + LL("days", "dias") + '</option><option value="30">30 ' + LL("days", "dias") + '</option><option value="90">90 ' + LL("days", "dias") + '</option></select><label class="chk"><input type="checkbox" name="send" checked> ' + LL("E-mail the invitation", "Enviar convite por e-mail") + '</label><button class="btn sm primary">' + LL("Give access", "Dar acesso") + "</button></form>";
+    return h + "</section>";
+  }
+  const ADM_MARK = "<!--adm-->";
   function orgPane() {
     const oid = CUR_ORG, o = orgs[oid]; if (!o) return "";
     const inf = o.info || {}, L0 = orgLimits(o), ppl = orgPeople(oid), wsIds = Object.keys(o.workspaces || {}), adm = o.admins || {}, role = myOrgRole(oid), mgr = canOrg(oid), R = ORG_ROLES();
@@ -931,22 +1011,24 @@
     const auditL = Object.keys(o.audit || {}).map(function (k) { return o.audit[k]; }).sort(function (a, b) { return (b.t || 0) - (a.t || 0); }).slice(0, 25);
     const owned = Object.keys(ws).filter(function (id) { return (ws[id].info || {}).owner === MEK && !orgOfWs(id); });
     const st = o.settings || {};
-    let h = '<section class="card adm-sec org-sec"><div class="sec-head"><div><span class="org-kick">' + LL("Company", "Empresa") + " · " + esc(R[role] || "") + "</span><h2>" + (mgr ? '<input id="orgName" class="org-name no-i18n" value="' + esc(inf.name || oid) + '" maxlength="120" aria-label="' + esc(LL("Company name", "Nome da empresa")) + '">' : esc(inf.name || oid)) + "</h2>" + sel + '</div><span class="plan-badge">' + LL("Plan", "Plano") + ": <b>" + esc(L0.name) + "</b>" + (L0.until ? " · " + LL("until ", "até ") + fmtShort(L0.until) : "") + ' · <a href="../pricing/">' + LL("Change plan", "Mudar de plano") + "</a></span></div>" +
+    let h = (isPlatformAdmin() ? '<div class="org-backrow"><button class="btn sm ghost" data-oback>‹ ' + LL("All companies", "Todas as empresas") + "</button></div>" : "") + '<section class="card adm-sec org-sec"><div class="sec-head"><div><span class="org-kick">' + LL("Company", "Empresa") + " · " + esc(R[role] || "") + "</span><h2>" + (mgr ? '<input id="orgName" class="org-name no-i18n" value="' + esc(inf.name || oid) + '" maxlength="120" aria-label="' + esc(LL("Company name", "Nome da empresa")) + '">' : esc(inf.name || oid)) + "</h2>" + sel + '</div><span class="plan-badge">' + LL("Plan", "Plano") + ": <b>" + esc(L0.name) + "</b>" + (L0.until ? " · " + LL("until ", "até ") + fmtShort(L0.until) : "") + ' · <a href="../pricing/">' + LL("Change plan", "Mudar de plano") + "</a></span></div>" +
       '<div class="org-kpis"><div><span>' + LL("Seats (people with access)", "Assentos (pessoas com acesso)") + "</span>" + meter(Object.keys(ppl).length, L0.seats) + UI('</div><div><span>Workspaces</span>') + meter(wsIds.length, L0.ws) + "</div><div><span>" + LL("Company admins", "Administradores da empresa") + "</span>" + meter(Object.keys(adm).filter(function (k) { return adm[k] !== "billing"; }).length, L0.admins).replace(" full", "") + "</div></div>" +
       (Object.keys(ppl).length >= L0.seats ? '<p class="org-warn">' + LL("All seats are in use. To invite more people, add seats or upgrade the plan.", "Todos os assentos estão em uso. Para convidar mais pessoas, aumente os assentos ou mude o plano.") + "</p>" : "") + "</section>";
     /* admins */
-    h += '<section class="card adm-sec"><div class="sec-head"><div><h2>' + LL("Company admins", "Administradores da empresa") + '</h2><p class="muted small">' + LL("Owner: everything, including other owners. Company admin: people, workspaces and settings. Billing admin: sees plan and seats.", "Proprietário: tudo, inclusive outros proprietários. Admin da empresa: pessoas, workspaces e configurações. Admin de cobrança: vê plano e assentos.") + "</p></div></div>" +
+    h += ADM_MARK + '<section class="card adm-sec"><div class="sec-head"><div><h2>' + LL("Company admins", "Administradores da empresa") + '</h2><p class="muted small">' + LL("Owner: everything, including other owners. Company admin: people, workspaces and settings. Billing admin: sees plan and seats.", "Proprietário: tudo, inclusive outros proprietários. Admin da empresa: pessoas, workspaces e configurações. Admin de cobrança: vê plano e assentos.") + "</p></div></div>" +
       '<div class="tbl-wrap"><table class="adm-tbl"><thead><tr><th>' + LL("Person", "Pessoa") + "</th><th>" + LL("Role", "Papel") + "</th><th></th></tr></thead><tbody>" + Object.keys(adm).sort().map(function (k) {
         const lock = !mgr || (adm[k] === "owner" && role !== "owner") || k === MEK && adm[k] === "owner" && Object.keys(adm).filter(function (x) { return adm[x] === "owner"; }).length === 1;
         return '<tr><td data-l="' + esc(LL("Person", "Pessoa")) + '" class="no-i18n"><b>' + esc(k.replace(/,/g, ".")) + "</b>" + (k === MEK ? ' <span class="muted small">(' + LL("you", "você") + ")</span>" : "") + '</td><td data-l="' + esc(LL("Role", "Papel")) + '"><select data-orgrole="' + esc(k) + '"' + (lock ? " disabled" : "") + ">" + Object.keys(R).filter(function (r) { return r !== "owner" || role === "owner" || adm[k] === "owner"; }).map(function (r) { return '<option value="' + r + '"' + (adm[k] === r ? " selected" : "") + ">" + esc(R[r]) + "</option>"; }).join("") + '</select></td><td class="go">' + (lock ? "" : '<button class="btn sm ghost danger-t" data-orgrm="' + esc(k) + '">' + LL("Remove", "Remover") + "</button>") + "</td></tr>";
       }).join("") + "</tbody></table></div>" +
       (mgr ? '<form id="orgAddAdm" class="fbar f2"><input name="email" type="email" required placeholder="' + esc(LL("E-mail of the new admin", "E-mail do novo administrador")) + '"><select name="role">' + Object.keys(R).filter(function (r) { return r !== "owner" || role === "owner"; }).map(function (r) { return '<option value="' + r + '"' + (r === "admin" ? " selected" : "") + ">" + esc(R[r]) + "</option>"; }).join("") + '</select><button class="btn sm primary">' + LL("Add admin", "Adicionar administrador") + "</button></form>" : "") + "</section>";
-    /* workspaces */
-    h += '<section class="card adm-sec"><div class="sec-head"><div><h2>' + LL("Company workspaces", "Workspaces da empresa") + '</h2><p class="muted small">' + LL("The administrative workspace and its child workspaces. People invited in any of them use the company's seats.", "A workspace administradora e as filhas. Quem for convidado em qualquer uma delas usa os assentos da empresa.") + "</p></div></div>" +
-      UI('<div class="tbl-wrap"><table class="adm-tbl"><thead><tr><th>Workspace</th><th>') + LL("Type", "Tipo") + "</th><th>" + LL("People", "Pessoas") + "</th><th>" + LL("Boards", "Quadros") + "</th><th>" + LL("Plannings", "Planejamentos") + "</th><th></th></tr></thead><tbody>" +
-      wsIds.map(function (id) { const w = ws[id] || {}, admWs = inf.adminWs === id; return '<tr><td data-l="Workspace" class="no-i18n"><b>' + esc((w.info || {}).name || (o.workspaces[id] || {}).name || id) + '</b></td><td data-l="' + esc(LL("Type", "Tipo")) + '">' + (admWs ? '<span class="lic ok">' + LL("Administrative", "Administradora") + "</span>" : LL("Child", "Filha")) + '</td><td data-l="' + esc(LL("People", "Pessoas")) + '" class="tnum">' + Object.keys(w.members || {}).length + '</td><td data-l="' + esc(LL("Boards", "Quadros")) + '" class="tnum">' + Object.keys(w.boards || {}).length + '</td><td data-l="' + esc(LL("Plannings", "Planejamentos")) + '" class="tnum">' + Object.keys(w.plannings || {}).length + '</td><td class="go"><button class="btn sm" data-orgws="' + esc(id) + '">' + LL("Manage", "Gerenciar") + " ›</button></td></tr>"; }).join("") + "</tbody></table></div>" +
-      (mgr ? '<div class="org-acts"><form id="orgNewWs" class="fbar f2"><input name="name" required maxlength="80" placeholder="' + esc(LL("New child workspace (e.g. Marketing, PMO, IT)", "Nova workspace filha (ex.: Marketing, PMO, TI)")) + '"><button class="btn sm primary">' + LL("Create workspace", "Criar workspace") + "</button></form>" +
+    /* workspaces (with optional areas) */
+    const wsVis = areaFilter(oid, wsIds.filter(function (id) { return ws[id]; }));
+    let wsH = '<section class="card adm-sec"><div class="sec-head"><div><h2>' + LL("Company workspaces", "Workspaces da empresa") + '</h2><p class="muted small">' + LL("People invited in any of them use the company's seats. Areas are optional sub-groups.", "Quem for convidado em qualquer um deles usa os assentos da empresa. As áreas são subgrupos opcionais.") + "</p></div></div>" +
+      areaBar(oid, wsIds.filter(function (id) { return ws[id]; })) + wsRowsHtml(oid, wsVis, {}) +
+      (mgr ? '<div class="org-acts"><form id="orgNewWs" class="fbar f2"><input name="name" required maxlength="80" placeholder="' + esc(LL("New workspace (e.g. Marketing, PMO, IT)", "Novo workspace (ex.: Marketing, PMO, TI)")) + '"><input name="group" maxlength="40" list="dlArea-' + esc(oid) + '" placeholder="' + esc(LL("Area (optional)", "Área (opcional)")) + '" class="no-i18n"><button class="btn sm primary">' + LL("Create workspace", "Criar workspace") + "</button></form>" +
         (owned.length ? '<form id="orgAttach" class="fbar f2"><select name="ws" class="no-i18n">' + owned.map(function (id) { return '<option value="' + esc(id) + '">' + esc((ws[id].info || {}).name || id) + "</option>"; }).join("") + '</select><button class="btn sm">' + LL("Add my workspace to the company", "Adicionar minha workspace à empresa") + "</button></form>" : "") + "</div>" : "") + "</section>";
+    /* order: company header → workspaces → people → admins → settings → audit */
+    h = h.replace(ADM_MARK, wsH + orgUsersHtml(oid) + ADM_MARK);
     /* settings */
     h += '<section class="card adm-sec"><div class="sec-head"><div><h2>' + LL("Company settings", "Configurações da empresa") + "</h2></div></div>" +
       '<form id="orgSet" class="org-set"><label>' + LL("Company e-mail domain", "Domínio de e-mail da empresa") + '<input name="domain" class="no-i18n" placeholder="empresa.com.br" value="' + esc(inf.domain || "") + '"' + (mgr ? "" : " disabled") + '></label>' +
@@ -959,6 +1041,7 @@
     return h;
   }
   function orgsPane(ids) { /* platform admin: every company, plan and seats */
+    if (CUR_ORG && orgs[CUR_ORG]) return orgPane();
     const P = window.CM_PLANS || {}, free = ids.filter(function (id) { return !orgOfWs(id); });
     let h = '<section class="card adm-sec"><div class="sec-head"><div><h2>' + LL("Companies & plans", "Empresas e planos") + '</h2><p class="muted small">' + LL("Each company has an administrative workspace, child workspaces, its own admins and a number of seats. Company admins manage their people in Administration.", "Cada empresa tem uma workspace administradora, workspaces filhas, administradores próprios e um número de assentos. Os admins da empresa gerenciam as pessoas na Administração.") + "</p></div></div>";
     const list = Object.keys(orgs).sort(function (a, b) { return ((orgs[a].info || {}).name || a).localeCompare((orgs[b].info || {}).name || b); });
@@ -967,13 +1050,53 @@
       return '<tr><td data-l="' + esc(LL("Company", "Empresa")) + '" class="no-i18n"><b>' + esc(inf.name || oid) + "</b>" + (inf.domain ? ' <span class="muted small">' + esc(inf.domain) + "</span>" : "") + '</td><td data-l="' + esc(LL("Plan", "Plano")) + '"><select data-oplan="' + esc(oid) + '">' + Object.keys(P).map(function (k) { return '<option value="' + k + '"' + (L0.id === k ? " selected" : "") + ">" + esc(P[k].name) + "</option>"; }).join("") + '</select></td><td data-l="' + esc(LL("Seats", "Assentos")) + '"><input type="number" min="1" max="100000" class="org-seats" data-oseats="' + esc(oid) + '" value="' + L0.seats + '"> ' + meter(used, L0.seats) + '</td><td data-l="Workspaces" class="no-i18n small org-wslist">' + (Object.keys(o.workspaces || {}).map(function (w) { const nm = (ws[w] && ws[w].info && ws[w].info.name) || (o.workspaces[w] || {}).name || w; return '<a href="../workspaces/#ws-' + esc(w) + '">' + esc(nm) + "</a>"; }).join("<br>") || '<span class="muted">—</span>') + '</td><td data-l="' + esc(LL("Admins", "Administradores")) + '" class="no-i18n small">' + esc(Object.keys(ad).map(function (k) { return k.replace(/,/g, ".") + " (" + (ORG_ROLES()[ad[k]] || ad[k]) + ")"; }).join(", ")) + '</td><td class="go"><button class="btn sm" data-oopen="' + esc(oid) + '">' + LL("Open", "Abrir") + " ›</button></td></tr>";
     }).join("") + "</tbody></table></div>" : '<p class="muted small">' + LL("No company yet. Create the first one below.", "Ainda não há empresas. Crie a primeira abaixo.") + "</p>";
     h += '<h3>' + LL("New company", "Nova empresa") + '</h3><form id="orgNew" class="org-new"><input name="name" required maxlength="120" placeholder="' + esc(LL("Company name", "Nome da empresa")) + '"><input name="owner" type="email" required placeholder="' + esc(LL("Owner's e-mail (company admin)", "E-mail do proprietário (admin da empresa)")) + '"><select name="plan">' + Object.keys(P).map(function (k) { return '<option value="' + k + '"' + (k === "team" ? " selected" : "") + ">" + esc(P[k].name) + "</option>"; }).join("") + '</select><input name="seats" type="number" min="1" value="10" title="' + esc(LL("Seats", "Assentos")) + '"><input name="domain" placeholder="' + esc(LL("domain (optional)", "domínio (opcional)")) + '"><select name="ws" class="no-i18n"><option value="">' + LL("Administrative workspace: create a new one", "Workspace administradora: criar uma nova") + "</option>" + free.map(function (id) { return '<option value="' + esc(id) + '">' + esc((ws[id].info || {}).name || id) + "</option>"; }).join("") + '</select><button class="btn primary">' + LL("Create company", "Criar empresa") + "</button></form></section>";
-    if (CUR_ORG && orgs[CUR_ORG]) h += '<div class="org-preview"><p class="muted small">' + LL("What the company admins see:", "O que os administradores da empresa veem:") + "</p>" + orgPane() + "</div>";
+    /* Global: workspaces without a company, grouped by who created them */
+    const own = {}; free.forEach(function (id) { const i = ws[id].info || {}, k = i.ownerEmail || String(i.owner || i.createdBy || "—").replace(/,/g, "."); (own[k] = own[k] || []).push(id); });
+    const blocks = Object.keys(own).sort().map(function (k) { return [k, own[k].sort(function (a, b) { return wsNm(a).localeCompare(wsNm(b)); })]; });
+    h += '<section class="card adm-sec"><div class="sec-head"><div><h2>' + LL("Global (no company)", "Global (sem empresa)") + ' <span class="count">' + free.length + '</span></h2><p class="muted small">' + LL("Workspaces of people testing on their own, grouped by who created them. Use “Move to…” to put one in a company.", "Workspaces de quem testa sozinho, agrupados por quem criou. Use “Mover para…” para colocar numa empresa.") + "</p></div></div>" + wsRowsHtml("", free, { blocks: blocks, area: false }) + "</section>";
     return h;
   }
   function bindOrgs() {
     const oid = CUR_ORG, o = orgs[oid] || {};
     const sel = document.getElementById("orgSel"); if (sel) sel.onchange = function () { CUR_ORG = sel.value; render(); };
-    el.querySelectorAll("[data-oopen]").forEach(function (b) { b.onclick = function () { CUR_ORG = b.dataset.oopen; render(); const p = el.querySelector(".org-preview"); if (p) p.scrollIntoView({ behavior: "smooth" }); }; });
+    el.querySelectorAll("[data-oopen]").forEach(function (b) { b.onclick = function () { CUR_ORG = b.dataset.oopen; render(); window.scrollTo({ top: 0 }); }; });
+    el.querySelectorAll("[data-oback]").forEach(function (b) { b.onclick = function () { CUR_ORG = null; render(); window.scrollTo({ top: 0 }); }; });
+    el.querySelectorAll("[data-oarea]").forEach(function (sl) { sl.onchange = function () { UF.oArea = UF.oArea || {}; UF.oArea[sl.dataset.oarea] = sl.value; saveUF(); render(); }; });
+    el.querySelectorAll("[data-ogrp]").forEach(function (c) { c.onchange = function () { UF.oFlat = UF.oFlat || {}; UF.oFlat[c.dataset.ogrp] = !c.checked; saveUF(); render(); }; });
+    el.querySelectorAll("[data-wsgrp]").forEach(function (inp) { inp.onchange = function () { const id = inp.dataset.wsgrp, v = inp.value.trim().slice(0, 40), u = {}; u["workspaces/" + id + "/info/group"] = v || null; update(u, v ? LL("Area set: ", "Área definida: ") + v : LL("Area removed", "Área removida")); }; });
+    el.querySelectorAll("[data-wsmove]").forEach(function (sl) { sl.onchange = function () { const v = sl.value; if (!v) return; moveWorkspace(sl.dataset.wsmove, v === "~" ? null : v); }; });
+    el.querySelectorAll("[data-wsren]").forEach(function (b) { b.onclick = function () {
+      const id = b.dataset.wsren, cur = wsNm(id), v = window.prompt(LL("New name of the workspace", "Novo nome do workspace"), cur); if (v == null || !v.trim() || v.trim() === cur) return;
+      const nm = v.trim().slice(0, 80), w = ws[id], i = w.info || {}, u = {}; u["workspaces/" + id + "/info/name"] = nm;
+      if (i.org && orgs[i.org]) u["orgs/" + i.org + "/workspaces/" + id + "/name"] = nm;
+      Object.keys(w.members || {}).forEach(function (k) { u["userWorkspaces/" + k + "/" + id + "/name"] = nm; }); if (i.owner) u["userWorkspaces/" + i.owner + "/" + id + "/name"] = nm;
+      update(u, LL("Workspace renamed: ", "Workspace renomeado: ") + nm);
+    }; });
+    el.querySelectorAll("[data-mx]").forEach(function (c) { c.onchange = function () {
+      const p = c.dataset.mx.split("|"), id = p[0], k = p[1], w = ws[id]; if (!w) return;
+      if (c.checked) {
+        const em = k.replace(/,/g, "."), prev = Object.keys(ws).map(function (x) { return (ws[x].members || {})[k]; }).filter(Boolean)[0] || {}, u = {};
+        u["workspaces/" + id + "/members/" + k] = { email: prev.email || em, name: prev.name || em.split("@")[0], role: "editor", invitedAt: TS(), invitedBy: me.email, expires: null };
+        u["userWorkspaces/" + k + "/" + id] = { name: wsNm(id), expires: null };
+        update(u, LL("Access granted: ", "Acesso concedido: ") + em + " · " + wsNm(id));
+      } else {
+        const m = (w.members || {})[k] || {};
+        confirmDlg(LL("Remove access?", "Remover acesso?"), '<p class="no-i18n"><b>' + esc(m.email || k.replace(/,/g, ".")) + "</b></p><p>" + LL("loses access to ", "perde o acesso a ") + '<b class="no-i18n">' + esc(wsNm(id)) + "</b>.</p>", LL("Remove access", "Remover acesso")).then(function (ok) {
+          if (!ok) { c.checked = true; return; }
+          const u = {}; u["workspaces/" + id + "/members/" + k] = null; u["userWorkspaces/" + k + "/" + id] = null; update(u, LL("Access removed: ", "Acesso removido: ") + (m.email || k));
+        });
+      }
+    }; });
+    const ap = document.getElementById("orgAddP"); if (ap) ap.onsubmit = function (e) {
+      e.preventDefault(); const em = ap.email.value.trim().toLowerCase(), nm = ap.name.value.trim(); if (!validEmail(em)) return toast(LL("Enter a valid e-mail", "Digite um e-mail válido"));
+      const oo = orgs[CUR_ORG] || {}, all = areaFilter(CUR_ORG, Object.keys(oo.workspaces || {}).filter(function (id) { return ws[id]; })), tgt = ap.ws.value === "*" ? all : [ap.ws.value];
+      const k = A.key(em), L0 = orgLimits(oo), ppl = orgPeople(CUR_ORG);
+      if (!isPlatformAdmin() && !ppl[k] && !(oo.admins || {})[k] && Object.keys(ppl).length >= L0.seats) return limit(LL("All ", "Todos os ") + L0.seats + LL(" seats of the company are in use.", " assentos da empresa estão em uso."));
+      const days = Number(ap.days.value) || 0, exp = days ? Date.now() + days * DAY : null, u = {};
+      tgt.forEach(function (id) { u["workspaces/" + id + "/members/" + k] = { email: em, name: nm || em.split("@")[0], role: "editor", invitedAt: TS(), invitedBy: me.email, expires: exp }; u["userWorkspaces/" + k + "/" + id] = { name: wsNm(id), expires: exp }; });
+      const send = ap.send.checked;
+      update(u, LL("Access granted: ", "Acesso concedido: ") + em + " · " + plural(tgt.length, "workspace", "workspaces")).then(function () { if (send && tgt[0]) inviteAndTell([em], tgt[0]); });
+    };
     el.querySelectorAll("[data-oplan]").forEach(function (s0) { s0.onchange = function () { const u = {}; u["orgs/" + s0.dataset.oplan + "/info/plan"] = s0.value; update(u, LL("Company plan changed to ", "Plano da empresa alterado para ") + s0.value); }; });
     el.querySelectorAll("[data-oseats]").forEach(function (i) { i.onchange = function () { const n = Math.max(1, Math.round(Number(i.value) || 1)), u = {}; u["orgs/" + i.dataset.oseats + "/info/seats"] = n; update(u, LL("Seats changed to ", "Assentos alterados para ") + n); }; });
     const nf = document.getElementById("orgNew"); if (nf) nf.onsubmit = function (e) {
@@ -1001,7 +1124,7 @@
       e.preventDefault(); const name = wf.name.value.trim(); if (!name) return; const L0 = orgLimits(o);
       if (Object.keys(o.workspaces || {}).length >= L0.ws) return limit(LL("The ", "O plano ") + L0.name + LL(" plan allows ", " permite ") + L0.ws + " workspaces.");
       const id = (slug(name) || UI("workspace")) + "-" + rnd(), u = {};
-      u["workspaces/" + id + "/info"] = { name: name, created: TS(), createdBy: me.email, owner: MEK, ownerEmail: me.email, org: oid, orgName: (o.info || {}).name || null };
+      u["workspaces/" + id + "/info"] = { name: name, created: TS(), createdBy: me.email, owner: MEK, ownerEmail: me.email, org: oid, orgName: (o.info || {}).name || null, group: (wf.group && wf.group.value.trim().slice(0, 40)) || null };
       u["userWorkspaces/" + MEK + "/" + id] = { name: name, owner: true }; u["orgs/" + oid + "/workspaces/" + id] = { name: name };
       update(u, LL("Workspace created: ", "Workspace criada: ") + name);
     };
@@ -1154,8 +1277,8 @@
     if (OWNER && Object.keys(orgs).length) h += '<label class="card">' + esc(LL("Company", "Empresa")) + ' <select id="admCompany"><option value="">' + esc(LL("Choose a company to review its plan.", "Escolha uma empresa para consultar o plano.")) + '</option>' + Object.keys(orgs).map(function (oid) { return '<option value="' + esc(oid) + '"' + (oid === CUR_ORG ? ' selected' : '') + '>' + esc((orgs[oid].info || {}).name || oid) + '</option>'; }).join('') + '</select></label>';
     if (requestedWs) h += '<p class="card" role="status"><b>' + esc(LL("Workspace context", "Contexto do workspace")) + '</b>: <span class="no-i18n">' + esc(ws[requestedWs] ? (ws[requestedWs].info || {}).name || requestedWs : LL("This workspace is not available in your administration access.", "Este workspace não está disponível no seu acesso de administração.")) + '</span></p>';
     const G1 = LL("Operation", "Operação"), G2 = LL("Governance", "Governança"), G3 = LL("Commercial", "Comercial");
-    const SECS = (OWNER && CUR_ORG && orgs[CUR_ORG] ? [["org", LL("Company", "Empresa"), UI("empresa"), "", "layers", G1]] : []).concat([["overview", LL("Overview", "Visão geral"), "visao-geral", "", "dashboard", G1], ["users", LL("Users & licences", "Usuários e licenças"), "usuarios", users.filter(function (u) { return u.st === "soon"; }).length || users.length, "people", G1], ["ws", UI("Workspaces"), UI("workspaces"), ids.length, "layers", G1]])
-      .concat(OWNER ? [] : [["orgs", LL("Companies & plans", "Empresas e planos"), "empresas", Object.keys(orgs).length || "", "server", G1], ["modules", LL("Modules & packages", "Módulos e pacotes"), "modulos", Object.keys(modReq || {}).length || "", "catalog", G1], ["usage", LL("Usage & adoption", "Uso e adoção"), "uso", "", "trend", G2], ["audit", LL("Audit trail", "Auditoria"), "auditoria", Object.keys(auditLog).length || "", "lock", G2], ["signups", LL("Beta sign-ups", "Inscrições no beta"), "inscricoes", Object.keys(signups).length, "mail", G3], ["plans", LL("Plans", "Planos"), "planos", Object.keys(plans).length, "kr", G3], ["comms", LL("Announcement", "Comunicação"), "comunicacao", "", "bell", G3], ["feedback", UI("Feedback"), "feedback", Object.keys(feedback).length, "pulse", G3]]);
+    const SECS = (OWNER && CUR_ORG && orgs[CUR_ORG] ? [["org", LL("Company", "Empresa"), UI("empresa"), "", "layers", G1]] : OWNER ? [] : [["orgs", LL("Companies & plans", "Empresas e planos"), "empresas", Object.keys(orgs).length || "", "server", G1]]).concat([["overview", LL("Overview", "Visão geral"), "visao-geral", "", "dashboard", G1], ["users", LL("Users & licences", "Usuários e licenças"), "usuarios", users.filter(function (u) { return u.st === "soon"; }).length || users.length, "people", G1], ["ws", UI("Workspaces"), UI("workspaces"), ids.length, "layers", G1]])
+      .concat(OWNER ? [] : [["modules", LL("Modules & packages", "Módulos e pacotes"), "modulos", Object.keys(modReq || {}).length || "", "catalog", G1], ["usage", LL("Usage & adoption", "Uso e adoção"), "uso", "", "trend", G2], ["audit", LL("Audit trail", "Auditoria"), "auditoria", Object.keys(auditLog).length || "", "lock", G2], ["signups", LL("Beta sign-ups", "Inscrições no beta"), "inscricoes", Object.keys(signups).length, "mail", G3], ["plans", LL("Plans", "Planos"), "planos", Object.keys(plans).length, "kr", G3], ["comms", LL("Announcement", "Comunicação"), "comunicacao", "", "bell", G3], ["feedback", UI("Feedback"), "feedback", Object.keys(feedback).length, "pulse", G3]]);
     const hash = (location.hash || "").slice(1);
     let sec = requestedWs ? "ws" : (SECS.find(function (s) { return s[2] === hash || s[0] === hash; }) || [])[0];
     if (!sec) { try { sec = localStorage.getItem("cmcollab:admsec"); } catch (e) { /* ignore */ } }
