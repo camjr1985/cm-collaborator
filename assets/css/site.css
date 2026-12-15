@@ -1019,3 +1019,8 @@ button.ochip:hover { border-color: rgba(44,196,179,.55); color: var(--ink); }
 .tr-ws a { flex: 0 1 auto; min-width: 0; }
 .tr-ws .tr-meta { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .tr-ws .kebab { flex: none; }
+@media (min-width: 881px) and (max-width: 1180px) {
+  .org-list thead th:nth-child(5), .org-list tr.org-row > td:nth-child(5) { display: none; }
+  .org-list .org-seat .org-meter { width: 56px; }
+  .org-list tr.tree-row > td { }
+}
