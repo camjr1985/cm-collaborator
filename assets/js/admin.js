@@ -965,7 +965,7 @@
   function orgWsIds(oid) { return oid === GLOBAL ? Object.keys(ws).filter(function (id) { return !orgOfWs(id) || !orgs[orgOfWs(id)]; }) : Object.keys((orgs[oid] || {}).workspaces || {}).filter(function (id) { return ws[id]; }); }
   function OS(oid) { UF.os = UF.os || {}; UF.os[oid] = UF.os[oid] || {}; return UF.os[oid]; } /* per-company UI state: tab, q, area, flat, pq */
   function inArea(oid, id) { const a = OS(oid).area || ""; return !a || (a === "~" ? !wsGroup(id) : wsGroup(id) === a); }
-  function initials(s) { s = String(s || "?").replace(/@.*/, "").replace(/[._-]+/g, " ").trim(); const p = s.split(/\s+/); return ((p[0] || "?")[0] + (p[1] ? p[1][0] : "")).toUpperCase(); }
+  function initials(s) { const p = String(s || "?").replace(/@.*/, "").replace(/[._-]+/g, " ").split(/\s+/).map(function (w) { return w.replace(/[^0-9A-Za-zÀ-ÿ]/g, ""); }).filter(Boolean); return ((p[0] || "?")[0] + (p[1] ? p[1][0] : "")).toUpperCase(); }
   function dots(attr) { return '<button class="btn sm ghost kebab" ' + attr + ' aria-label="' + esc(LL("Actions", "Ações")) + '" title="' + esc(LL("Actions", "Ações")) + '">⋯</button>'; }
   function canManageWs(id) { const i = ((ws[id] || {}).info) || {}; return isPlatformAdmin() || i.owner === MEK || !!(i.org && canOrg(i.org)); }
   /* ---------- small dialogs ---------- */
