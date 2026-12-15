@@ -1015,3 +1015,7 @@ button.ochip:hover { border-color: rgba(44,196,179,.55); color: var(--ink); }
 .org-wstbl .grp-row .kebab { float: right; padding: 0 8px; font-size: 15px; min-width: 0; }
 .org-wstbl .empty-row td { padding: 8px 10px; }
 @media (max-width: 880px) { .org-tree { padding-left: 16px; } .tr-ws .tr-meta { display: none; } .tr-ws a { max-width: 70vw; } }
+.org-tree { width: 0; min-width: 100%; box-sizing: border-box; }
+.tr-ws a { flex: 0 1 auto; min-width: 0; }
+.tr-ws .tr-meta { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tr-ws .kebab { flex: none; }
