@@ -48,7 +48,7 @@ try{for(const lang of Object.keys(langNames)){
  if(lang==='es'){const body=await p.locator('body').innerText();assert.ok(!/Visão executiva|Cycle time \(média\)|Vazão ·|Bloqueados agora|Sem subníveis/.test(body));}
  await p.goto(BASE+'/board/?id=b1&lang='+lang);await p.locator('.txt').filter({hasText:'Nova mudança'}).waitFor();assert.equal(await p.locator('.txt').filter({hasText:'Nova mudança'}).innerText(),'Nova mudança');
  await p.goto(BASE+'/admin/?lang='+lang);await p.locator('main h1').waitFor();await p.getByRole('button',{name:lang==='en'?'Company':lang==='es'?'Empresa':'Empresa',exact:true}).click();
- if(lang==='es'){await p.getByRole('heading',{name:'Configuración de la empresa',exact:true}).waitFor();assert.ok(!/Admin da empresa|Salvar configurações|Buscar pessoa/.test(await p.locator('body').innerText()));}
+ if(lang==='es'){await p.locator('[data-otab="settings"]').click();await p.getByRole('heading',{name:'Configuración de la empresa',exact:true}).waitFor();assert.ok(!/Admin da empresa|Salvar configurações|Buscar pessoa/.test(await p.locator('body').innerText()));}
  await p.goto(BASE+'/sst/?ws=w&lang='+lang);await p.locator('h1').filter({hasText:'Salvar'}).waitFor();
  if(lang==='es')assert.ok(!/Comece por um template/.test(await p.locator('body').innerText()));
  for(const [url,heading]of [
