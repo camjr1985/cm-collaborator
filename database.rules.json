@@ -406,6 +406,12 @@
             ".validate": "newData.hasChildren(['name'])"
           }
         },
+        "areas": {
+          "$a": {
+            ".write": "auth != null && auth.token.email_verified == true && (root.child('orgs').child($org).child('admins').child(auth.token.email.toLowerCase().replace('.', ',')).val() == 'owner' || root.child('orgs').child($org).child('admins').child(auth.token.email.toLowerCase().replace('.', ',')).val() == 'admin')",
+            ".validate": "!newData.exists() || (newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 60)"
+          }
+        },
         "settings": {
           ".write": "auth != null && auth.token.email_verified == true && (root.child('orgs').child($org).child('admins').child(auth.token.email.toLowerCase().replace('.', ',')).val() == 'owner' || root.child('orgs').child($org).child('admins').child(auth.token.email.toLowerCase().replace('.', ',')).val() == 'admin')"
         },

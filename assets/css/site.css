@@ -990,3 +990,28 @@ button.ochip:hover { border-color: rgba(44,196,179,.55); color: var(--ink); }
   .org-head { padding: 14px; } .fm-card .g2 { grid-template-columns: 1fr; }
   .org-tools input[type=search] { flex: 1 1 100%; }
 }
+/* Admin › Companies: expandable tree (company → areas → workspaces) */
+.tr-exp { background: none; border: 0; color: var(--ink-3); width: 22px; height: 22px; margin: 0 4px 0 -4px; border-radius: 6px; cursor: pointer; font-size: 13px; vertical-align: middle; }
+.tr-exp:hover { background: rgba(255,255,255,.08); color: var(--ink); }
+.org-list tr.open td { background: rgba(44,196,179,.05); }
+.org-list tr.tree-row > td { padding: 0 0 0 0; background: rgba(0,0,0,.12); }
+.org-tree { padding: 10px 14px 12px 58px; border-left: 3px solid rgba(44,196,179,.45); }
+.tr-blk + .tr-blk { margin-top: 8px; }
+.tr-area { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: var(--fs-13); }
+.tr-area .tr-ic { color: #f2d585; font-size: 12px; width: 14px; text-align: center; }
+.tr-area.pe .tr-ic { color: var(--ink-3); font-size: 8px; }
+.tr-area .kebab { margin-left: 4px; padding: 0 6px; font-size: 15px; min-width: 0; }
+.tr-list { list-style: none; margin: 0 0 0 6px; padding: 0 0 0 14px; border-left: 1px dashed rgba(255,255,255,.14); }
+.tr-ws { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: var(--fs-13); min-width: 0; }
+.org-tree .tr-ws a { color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px; }
+.tr-ws a:hover { color: #2cc4b3; text-decoration: underline; }
+.tr-ws .tr-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(44,196,179,.7); flex: none; }
+.tr-ws .tr-meta { white-space: nowrap; }
+.tr-ws .kebab { margin-left: auto; padding: 0 6px; font-size: 15px; min-width: 0; opacity: .55; }
+.tr-ws:hover .kebab, .tr-area:hover .kebab { opacity: 1; }
+.org-tree .tr-empty { margin: 0 0 4px 22px; font-size: var(--fs-12); }
+.tr-foot { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.org-wstbl .grp-row th { position: relative; }
+.org-wstbl .grp-row .kebab { float: right; padding: 0 8px; font-size: 15px; min-width: 0; }
+.org-wstbl .empty-row td { padding: 8px 10px; }
+@media (max-width: 880px) { .org-tree { padding-left: 16px; } .tr-ws .tr-meta { display: none; } .tr-ws a { max-width: 70vw; } }

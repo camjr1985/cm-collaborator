@@ -1001,11 +1001,86 @@
     Object.keys(w.members || {}).forEach(function (k) { u["userWorkspaces/" + k + "/" + id + "/name"] = nm; }); if (i.owner) u["userWorkspaces/" + i.owner + "/" + id + "/name"] = nm;
     update(u, LL("Workspace renamed: ", "Workspace renomeado: ") + nm);
   }
-  function setArea(ids, v) { v = String(v || "").trim().slice(0, 40); const u = {}; ids.forEach(function (id) { u["workspaces/" + id + "/info/group"] = v || null; }); update(u, v ? LL("Area set: ", "Área definida: ") + v : LL("Area removed", "Área removida")); }
+  /* areas registry: orgs/<oid>/areas/<id> = {name, order}; workspaces keep the area name in info.group (and its id in info.areaId) */
+  function orgAreas(oid) {
+    if (!oid || oid === GLOBAL) return [];
+    const reg = ((orgs[oid] || {}).areas) || {}, out = [], seen = {};
+    Object.keys(reg).forEach(function (id) { const a = reg[id] || {}; if (!a.name) return; out.push({ id: id, name: String(a.name), order: Number(a.order) || 0 }); seen[String(a.name).toLowerCase()] = 1; });
+    orgWsIds(oid).forEach(function (w) { const g = wsGroup(w); if (g && !seen[g.toLowerCase()]) { seen[g.toLowerCase()] = 1; out.push({ id: "", name: g, order: 999 }); } });
+    return out.sort(function (a, b) { return a.order - b.order || a.name.localeCompare(b.name); });
+  }
+  function areaIdOf(oid, name) { const a = orgAreas(oid).find(function (x) { return x.name.toLowerCase() === String(name || "").toLowerCase(); }); return a ? a.id : ""; }
+  function areaWs(oid, name) { return orgWsIds(oid).filter(function (id) { return wsGroup(id) === name; }); }
+  function ensureArea(oid, name, u) { /* adds the registry entry to the update when the area is new; returns its id */
+    if (!name || !oid || oid === GLOBAL) return null; const ex = areaIdOf(oid, name); if (ex) return ex;
+    const id = (slug(name) || "area") + "-" + rnd(); u["orgs/" + oid + "/areas/" + id] = { name: name, order: orgAreas(oid).length + 1, created: TS(), by: me.email }; return id;
+  }
+  function createAreaDlg(oid) {
+    formDlg(LL("New area", "Nova área"), '<label class="fm-l">' + LL("Area name", "Nome da área") + '<input name="name" required maxlength="40" class="no-i18n" placeholder="' + esc(LL("e.g. Mentoring, IT tests, Sales", "ex.: Mentoring, Testes de TI, Comercial")) + '"></label>', LL("Create area", "Criar área")).then(function (v) {
+      const nm = v && String(v.name || "").trim().slice(0, 40); if (!nm) return;
+      if (areaIdOf(oid, nm)) return toast(LL("This area already exists", "Esta área já existe"));
+      const u = {}; ensureArea(oid, nm, u); update(u, LL("Area created: ", "Área criada: ") + nm);
+    });
+  }
+  function renameAreaDlg(oid, name) {
+    formDlg(LL("Rename area", "Renomear área"), '<label class="fm-l">' + LL("Area name", "Nome da área") + '<input name="name" required maxlength="40" class="no-i18n" value="' + esc(name) + '"></label>', LL("Save", "Salvar")).then(function (v) {
+      const nm = v && String(v.name || "").trim().slice(0, 40); if (!nm || nm === name) return;
+      if (areaIdOf(oid, nm)) return toast(LL("This area already exists", "Esta área já existe"));
+      const u = {}, id = areaIdOf(oid, name);
+      if (id) u["orgs/" + oid + "/areas/" + id + "/name"] = nm; else ensureArea(oid, nm, u);
+      areaWs(oid, name).forEach(function (w) { u["workspaces/" + w + "/info/group"] = nm; if (id) u["workspaces/" + w + "/info/areaId"] = id; });
+      update(u, LL("Area renamed: ", "Área renomeada: ") + nm);
+    });
+  }
+  function deleteAreaDlg(oid, name) {
+    const n = areaWs(oid, name).length;
+    confirmDlg(LL("Delete area?", "Excluir área?"), '<p><b class="no-i18n">' + esc(name) + "</b></p><p class=\"muted small\">" + (n ? plural(n, LL("workspace goes", "workspace vai"), LL("workspaces go", "workspaces vão")) + " " + LL("to “General”. Nothing is deleted from them.", "para “Geral”. Nada é apagado deles.") : LL("The area is empty.", "A área está vazia.")) + "</p>", LL("Delete area", "Excluir área")).then(function (ok) {
+      if (!ok) return; const u = {}, id = areaIdOf(oid, name); if (id) u["orgs/" + oid + "/areas/" + id] = null;
+      areaWs(oid, name).forEach(function (w) { u["workspaces/" + w + "/info/group"] = null; u["workspaces/" + w + "/info/areaId"] = null; });
+      update(u, LL("Area deleted: ", "Área excluída: ") + name);
+    });
+  }
+  function moveAreaOrder(oid, name, dir) {
+    const list = orgAreas(oid), i = list.findIndex(function (a) { return a.name === name; }), j = i + dir; if (i < 0 || j < 0 || j >= list.length) return;
+    const t = list[i]; list[i] = list[j]; list[j] = t; const u = {};
+    list.forEach(function (a, n) { let id = a.id; if (!id) id = ensureArea(oid, a.name, u); else u["orgs/" + oid + "/areas/" + id + "/order"] = n + 1; if (!a.id) u["orgs/" + oid + "/areas/" + id].order = n + 1; });
+    update(u, LL("Area order saved", "Ordem das áreas salva"));
+  }
+  function grantAreaDlg(oid, name) {
+    const ids = areaWs(oid, name); if (!ids.length) return toast(LL("Add workspaces to the area first", "Adicione workspaces à área primeiro"));
+    formDlg(LL("Give access to the area", "Dar acesso à área") + " · " + name, '<p class="muted small">' + LL("The person gets access to all workspaces of this area", "A pessoa recebe acesso a todos os workspaces desta área") + " (" + ids.length + ').</p><label class="fm-l">' + LL("E-mails (one or more, separated by comma)", "E-mails (um ou mais, separados por vírgula)") + '<input name="emails" required class="no-i18n" placeholder="nome@empresa.com, outra@empresa.com"></label><div class="g2"><label class="fm-l">' + LL("Access period", "Prazo do acesso") + '<select name="days"><option value="0">' + LL("No time limit", "Sem prazo") + '</option><option value="14">14 ' + LL("days", "dias") + '</option><option value="30">30 ' + LL("days", "dias") + '</option><option value="90">90 ' + LL("days", "dias") + '</option></select></label><label class="chk fm-send"><input type="checkbox" name="send" checked> ' + LL("E-mail the invitation", "Enviar convite por e-mail") + "</label></div>", LL("Give access", "Dar acesso")).then(function (v) {
+      if (!v) return; const ems = String(v.emails || "").split(/[,;\s]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
+      const bad = ems.filter(function (x) { return !validEmail(x); }); if (!ems.length || bad.length) return toast(LL("Check the e-mails: ", "Confira os e-mails: ") + (bad.join(", ") || "—"));
+      const ks = ems.map(function (em) { const k = A.key(em), prev = Object.keys(ws).map(function (x) { return (ws[x].members || {})[k]; }).filter(Boolean)[0] || {}; return { k: k, email: em, name: prev.name }; });
+      const r0 = giveAccess(ks, ids, { days: Number(v.days) || 0 }); if (r0 && r0.then && v.send) r0.then(function () { inviteAndTell(ems, ids[0]); });
+    });
+  }
+  function areaMenu(btn, oid, name) {
+    const real = name !== "~", list = orgAreas(oid), i = list.findIndex(function (a) { return a.name === name; }), it = [];
+    it.push([LL("New workspace in this area", "Novo workspace nesta área"), function () { newWsDlg(oid, real ? name : ""); }]);
+    if (real) {
+      it.push([LL("Give access to the area…", "Dar acesso à área…"), function () { grantAreaDlg(oid, name); }], "-", [LL("Rename area", "Renomear área"), function () { renameAreaDlg(oid, name); }]);
+      if (i > 0) it.push([LL("Move up", "Mover para cima"), function () { moveAreaOrder(oid, name, -1); }]);
+      if (i >= 0 && i < list.length - 1) it.push([LL("Move down", "Mover para baixo"), function () { moveAreaOrder(oid, name, 1); }]);
+      it.push("-", [LL("Delete area", "Excluir área"), function () { deleteAreaDlg(oid, name); }, "danger-t"]);
+    }
+    menuAt(btn, it);
+  }
+  function newWsDlg(oid, area) {
+    const o = orgs[oid] || {}, al = orgAreas(oid);
+    formDlg(LL("New workspace", "Novo workspace"), '<label class="fm-l">' + LL("Name", "Nome") + '<input name="name" required maxlength="80" class="no-i18n" placeholder="' + esc(LL("e.g. Marketing, PMO, IT", "ex.: Marketing, PMO, TI")) + '"></label><label class="fm-l">' + LL("Area", "Área") + '<select name="group" class="no-i18n"><option value="">' + LL("General (no area)", "Geral (sem área)") + "</option>" + al.map(function (a) { return '<option value="' + esc(a.name) + '"' + (a.name === area ? " selected" : "") + ">" + esc(a.name) + "</option>"; }).join("") + "</select></label>", LL("Create workspace", "Criar workspace")).then(function (v) {
+      if (!v || !String(v.name || "").trim()) return; const L0 = orgLimits(o), name = v.name.trim().slice(0, 80);
+      if (Object.keys(o.workspaces || {}).length >= L0.ws) return limit(LL("The ", "O plano ") + L0.name + LL(" plan allows ", " permite ") + L0.ws + " workspaces.");
+      const id = (slug(name) || "workspace") + "-" + rnd(), u = {}, g = v.group || "", aid = g ? ensureArea(oid, g, u) : null;
+      u["workspaces/" + id + "/info"] = { name: name, created: TS(), createdBy: me.email, owner: MEK, ownerEmail: me.email, org: oid, orgName: (o.info || {}).name || null, group: g || null, areaId: aid || null };
+      u["userWorkspaces/" + MEK + "/" + id] = { name: name, owner: true }; u["orgs/" + oid + "/workspaces/" + id] = { name: name };
+      update(u, LL("Workspace created: ", "Workspace criado: ") + name);
+    });
+  }
+  function setArea(ids, v) { v = String(v || "").trim().slice(0, 40); const u = {}, oid = ids[0] ? orgOfWs(ids[0]) : null, aid = v && oid ? ensureArea(oid, v, u) : null; ids.forEach(function (id) { u["workspaces/" + id + "/info/group"] = v || null; u["workspaces/" + id + "/info/areaId"] = aid || null; }); update(u, v ? LL("Area set: ", "Área definida: ") + v : LL("Area removed", "Área removida")); }
   function areaDlg(oid, ids) {
-    const g = Object.keys(orgGroups(orgWsIds(oid))).sort();
-    formDlg(LL("Area", "Área") + (ids.length > 1 ? " · " + ids.length + " workspaces" : ""), '<label class="fm-l">' + LL("Area name (empty = General)", "Nome da área (vazio = Geral)") + '<input name="area" maxlength="40" class="no-i18n" list="dlAreaDlg" value="' + esc(ids.length === 1 ? wsGroup(ids[0]) : "") + '"><datalist id="dlAreaDlg">' + g.map(function (x) { return '<option value="' + esc(x) + '">'; }).join("") + "</datalist></label>" + (g.length ? '<div class="fm-chips">' + g.map(function (x) { return '<button type="button" class="ochip" data-pick="' + esc(x) + '">' + esc(x) + "</button>"; }).join("") + "</div>" : ""), LL("Save", "Salvar")).then(function (v) { if (v) setArea(ids, v.area); });
-    setTimeout(function () { document.querySelectorAll("#fmDlg [data-pick]").forEach(function (b) { b.onclick = function () { const i = document.querySelector('#fmDlg [name="area"]'); i.value = b.dataset.pick; i.focus(); }; }); }, 0);
+    const al = orgAreas(oid), cur = ids.length === 1 ? wsGroup(ids[0]) : "";
+    formDlg(LL("Area", "Área") + (ids.length > 1 ? " · " + ids.length + " workspaces" : ""), '<label class="fm-l">' + LL("Move to area", "Mover para a área") + '<select name="area" class="no-i18n"><option value="">' + LL("General (no area)", "Geral (sem área)") + "</option>" + al.map(function (x) { return '<option value="' + esc(x.name) + '"' + (x.name === cur ? " selected" : "") + ">" + esc(x.name) + "</option>"; }).join("") + '</select></label><label class="fm-l">' + LL("…or create a new area", "…ou criar uma nova área") + '<input name="nw" maxlength="40" class="no-i18n" placeholder="' + esc(LL("New area name (optional)", "Nome da nova área (opcional)")) + '"></label>', LL("Save", "Salvar")).then(function (v) { if (v) setArea(ids, String(v.nw || "").trim() || v.area); });
   }
   function moveDlg(ids, from) {
     const opts = Object.keys(orgs).filter(function (k) { return k !== from; }).sort(function (a, b) { return ((orgs[a].info || {}).name || a).localeCompare((orgs[b].info || {}).name || b); });
@@ -1027,6 +1102,21 @@
     i.onblur = function () { fin(true); };
   }
   /* ---------- companies list ---------- */
+  function treeHtml(oid) { /* areas → workspaces under a company row */
+    const G = oid === GLOBAL, all = orgWsIds(oid).sort(function (a, b) { return wsNm(a).localeCompare(wsNm(b)); }), can = G ? isPlatformAdmin() : canOrg(oid);
+    let blocks;
+    if (G) { const m = {}; all.forEach(function (id) { const k = wsOwnerTxt(id); (m[k] = m[k] || []).push(id); }); blocks = Object.keys(m).sort().map(function (k) { return [k, m[k], "pe"]; }); }
+    else { const m = {}; all.forEach(function (id) { const k = wsGroup(id) || "~"; (m[k] = m[k] || []).push(id); }); blocks = orgAreas(oid).map(function (a) { return [a.name, m[a.name] || [], "ar"]; }); if (m["~"]) blocks.push(["~", m["~"], "ar"]); }
+    const wsLi = function (id) { const w = ws[id]; return '<li class="tr-ws"><span class="tr-dot"></span><a class="no-i18n" href="../workspaces/#ws-' + esc(id) + '">' + esc(wsNm(id)) + '</a><span class="muted small tr-meta">' + plural(Object.keys(w.members || {}).length, LL("person", "pessoa"), LL("people", "pessoas")) + " · " + plural(Object.keys(w.boards || {}).length, LL("board", "quadro"), LL("boards", "quadros")) + " · " + plural(Object.keys(w.plannings || {}).length, LL("planning", "planejamento"), LL("plannings", "planejamentos")) + "</span>" + dots('data-kb="t:' + esc(id) + '" data-wsmenu="' + esc(id) + '" data-org="' + esc(oid) + '"') + "</li>"; };
+    let h = '<tr class="tree-row"><td colspan="6"><div class="org-tree">';
+    h += blocks.length ? blocks.map(function (b) {
+      const nm = b[0] === "~" ? LL("General (no area)", "Geral (sem área)") : b[0];
+      return '<div class="tr-blk"><div class="tr-area' + (b[2] === "pe" ? " pe" : "") + '"><span class="tr-ic">' + (b[2] === "pe" ? "●" : "▤") + '</span><b class="no-i18n">' + esc(nm) + '</b><span class="muted small">' + b[1].length + "</span>" + (can && b[2] === "ar" ? dots('data-kb="ta:' + esc(oid + b[0]) + '" data-areamenu="' + esc(b[0]) + '" data-org="' + esc(oid) + '"') : "") + "</div>" +
+        (b[1].length ? '<ul class="tr-list">' + b[1].map(wsLi).join("") + "</ul>" : '<p class="muted small tr-empty">' + LL("No workspace in this area yet.", "Ainda não há workspace nesta área.") + "</p>") + "</div>";
+    }).join("") : '<p class="muted small tr-empty">' + LL("No workspaces here yet.", "Ainda não há workspaces aqui.") + "</p>";
+    h += '<div class="tr-foot">' + (can && !G ? '<button class="btn sm" data-areanew data-org="' + esc(oid) + '">+ ' + LL("Area", "Área") + '</button><button class="btn sm" data-wsnew data-org="' + esc(oid) + '">+ ' + UI("Workspace") + "</button>" : "") + '<button class="btn sm ghost" data-oopen="' + esc(oid) + '">' + (G ? LL("Open Global", "Abrir Global") : LL("Open company", "Abrir empresa")) + " ›</button></div>";
+    return h + "</div></td></tr>";
+  }
   function orgsPane(ids) {
     if (CUR_ORG && (orgs[CUR_ORG] || CUR_ORG === GLOBAL)) return orgPane();
     const P = window.CM_PLANS || {}, q = String(UF.oq || "").toLowerCase().trim(), pf = UF.opl || "";
@@ -1036,19 +1126,20 @@
     });
     const free = orgWsIds(GLOBAL), freeHit = !q || free.some(function (id) { return wsNm(id).toLowerCase().indexOf(q) >= 0; }) || "global".indexOf(q) >= 0;
     let h = '<section class="card adm-sec org-list-sec"><div class="sec-head"><div><h2>' + LL("Companies & plans", "Empresas e planos") + ' <span class="count">' + Object.keys(orgs).length + '</span></h2><p class="muted small">' + LL("Open a company to manage its workspaces, people and admins.", "Abra uma empresa para gerenciar os workspaces, as pessoas e os administradores.") + '</p></div><button class="btn primary sm" data-onew>+ ' + LL("New company", "Nova empresa") + "</button></div>" +
-      '<div class="org-tools"><input type="search" id="orgQ" value="' + esc(UF.oq || "") + '" placeholder="' + esc(LL("Search company or workspace", "Buscar empresa ou workspace")) + '" autocomplete="off"><select id="orgPlF" aria-label="' + esc(LL("Plan", "Plano")) + '"><option value="">' + LL("All plans", "Todos os planos") + "</option>" + Object.keys(P).map(function (k) { return '<option value="' + k + '"' + (pf === k ? " selected" : "") + ">" + esc(P[k].name) + "</option>"; }).join("") + "</select></div>";
+      '<div class="org-tools"><input type="search" id="orgQ" value="' + esc(UF.oq || "") + '" placeholder="' + esc(LL("Search company or workspace", "Buscar empresa ou workspace")) + '" autocomplete="off"><select id="orgPlF" aria-label="' + esc(LL("Plan", "Plano")) + '"><option value="">' + LL("All plans", "Todos os planos") + "</option>" + Object.keys(P).map(function (k) { return '<option value="' + k + '"' + (pf === k ? " selected" : "") + ">" + esc(P[k].name) + "</option>"; }).join("") + "</select><span class=\"spacer\"></span>" + (function () { const allOpen = Object.keys(orgs).every(function (k) { return UF.oexp && UF.oexp[k]; }); return '<button class="btn sm ghost" data-oexpall="' + (allOpen ? "0" : "1") + '">' + (allOpen ? LL("Collapse all", "Recolher tudo") : LL("Expand all", "Expandir tudo")) + "</button>"; })() + "</div>";
     h += '<div class="tbl-wrap"><table class="adm-tbl org-list"><thead><tr><th>' + LL("Company", "Empresa") + "</th><th>" + LL("Plan", "Plano") + "</th><th>" + LL("Seats", "Assentos") + UI("</th><th>Workspaces</th><th>") + LL("Admins", "Administradores") + "</th><th></th></tr></thead><tbody>" +
       list.map(function (oid) {
-        const o = orgs[oid], inf = o.info || {}, L0 = orgLimits(o), used = Object.keys(orgPeople(oid)).length, ad = Object.keys(o.admins || {}), wi = orgWsIds(oid), gs = Object.keys(orgGroups(wi));
+        const o = orgs[oid], inf = o.info || {}, L0 = orgLimits(o), used = Object.keys(orgPeople(oid)).length, ad = Object.keys(o.admins || {}), wi = orgWsIds(oid), gs = orgAreas(oid);
         const hits = q ? wi.filter(function (id) { return wsNm(id).toLowerCase().indexOf(q) >= 0; }) : [];
-        return '<tr class="org-row" data-oopen="' + esc(oid) + '" tabindex="0"><td data-l="' + esc(LL("Company", "Empresa")) + '" class="no-i18n"><span class="org-av">' + esc(initials(inf.name || oid)) + '</span><span class="org-nm"><b>' + esc(inf.name || oid) + "</b>" + (inf.domain ? '<span class="muted small">' + esc(inf.domain) + "</span>" : "") + (hits.length ? '<span class="muted small">' + esc(hits.slice(0, 2).map(wsNm).join(" · ")) + (hits.length > 2 ? " +" + (hits.length - 2) : "") + "</span>" : "") + "</span></td>" +
+        const ex = !!(UF.oexp && UF.oexp[oid]);
+        return '<tr class="org-row' + (ex ? " open" : "") + '" data-oopen="' + esc(oid) + '" tabindex="0"><td data-l="' + esc(LL("Company", "Empresa")) + '" class="no-i18n"><button class="tr-exp" data-oexp="' + esc(oid) + '" aria-expanded="' + ex + '" aria-label="' + esc(ex ? LL("Collapse", "Recolher") : LL("Show areas and workspaces", "Mostrar áreas e workspaces")) + '">' + (ex ? "▾" : "▸") + '</button><span class="org-av">' + esc(initials(inf.name || oid)) + '</span><span class="org-nm"><b>' + esc(inf.name || oid) + "</b>" + (inf.domain ? '<span class="muted small">' + esc(inf.domain) + "</span>" : "") + (hits.length ? '<span class="muted small">' + esc(hits.slice(0, 2).map(wsNm).join(" · ")) + (hits.length > 2 ? " +" + (hits.length - 2) : "") + "</span>" : "") + "</span></td>" +
           '<td data-l="' + esc(LL("Plan", "Plano")) + '"><span class="lic">' + esc(L0.name) + "</span></td>" +
           '<td data-l="' + esc(LL("Seats", "Assentos")) + '" class="org-seat">' + meter(used, L0.seats) + "</td>" +
           '<td data-l="Workspaces"><b class="tnum">' + wi.length + "</b>" + (gs.length ? ' <span class="muted small">· ' + plural(gs.length, LL("area", "área"), LL("areas", "áreas")) + "</span>" : "") + "</td>" +
           '<td data-l="' + esc(LL("Admins", "Administradores")) + '"><span class="av-stack no-i18n" title="' + esc(ad.map(function (k) { return k.replace(/,/g, "."); }).join(", ")) + '">' + ad.slice(0, 3).map(function (k) { return '<span class="av xs">' + esc(initials(k)) + "</span>"; }).join("") + (ad.length > 3 ? '<span class="av xs more">+' + (ad.length - 3) + "</span>" : "") + "</span></td>" +
-          '<td class="go"><span class="chev">›</span></td></tr>';
+          '<td class="go"><span class="chev">›</span></td></tr>' + (ex ? treeHtml(oid) : "");
       }).join("") +
-      (freeHit ? '<tr class="org-row org-global" data-oopen="' + GLOBAL + '" tabindex="0"><td data-l="' + esc(LL("Company", "Empresa")) + '"><span class="org-av gl">G</span><span class="org-nm"><b>' + LL("Global (no company)", "Global (sem empresa)") + '</b><span class="muted small">' + LL("people testing on their own", "quem testa sozinho") + '</span></span></td><td></td><td></td><td data-l="Workspaces"><b class="tnum">' + free.length + '</b></td><td></td><td class="go"><span class="chev">›</span></td></tr>' : "") +
+      (freeHit ? '<tr class="org-row org-global' + (UF.oexp && UF.oexp[GLOBAL] ? " open" : "") + '" data-oopen="' + GLOBAL + '" tabindex="0"><td data-l="' + esc(LL("Company", "Empresa")) + '"><button class="tr-exp" data-oexp="' + GLOBAL + '" aria-expanded="' + !!(UF.oexp && UF.oexp[GLOBAL]) + '" aria-label="' + esc(LL("Show workspaces", "Mostrar workspaces")) + '">' + (UF.oexp && UF.oexp[GLOBAL] ? "▾" : "▸") + '</button><span class="org-av gl">G</span><span class="org-nm"><b>' + LL("Global (no company)", "Global (sem empresa)") + '</b><span class="muted small">' + LL("people testing on their own", "quem testa sozinho") + '</span></span></td><td></td><td></td><td data-l="Workspaces"><b class="tnum">' + free.length + '</b></td><td></td><td class="go"><span class="chev">›</span></td></tr>' + (UF.oexp && UF.oexp[GLOBAL] ? treeHtml(GLOBAL) : "") : "") +
       (!list.length && !freeHit ? '<tr><td colspan="6" class="muted small">' + LL("Nothing matches the search.", "Nada corresponde à busca.") + "</td></tr>" : "") + "</tbody></table></div></section>";
     /* new company: hidden dialog */
     h += '<div class="modal-lite" id="orgNewDlg" hidden><div class="card cf-card"><h2>' + LL("New company", "Nova empresa") + '</h2><form id="orgNew" class="org-new v"><label class="fm-l">' + LL("Company name", "Nome da empresa") + '<input name="name" required maxlength="120"></label><label class="fm-l">' + LL("Owner's e-mail (company admin)", "E-mail do proprietário (admin da empresa)") + '<input name="owner" type="email" required></label><div class="g2"><label class="fm-l">' + LL("Plan", "Plano") + '<select name="plan">' + Object.keys(P).map(function (k) { return '<option value="' + k + '"' + (k === "team" ? " selected" : "") + ">" + esc(P[k].name) + "</option>"; }).join("") + '</select></label><label class="fm-l">' + LL("Seats", "Assentos") + '<input name="seats" type="number" min="1" value="10"></label></div><label class="fm-l">' + LL("Domain (optional)", "Domínio (opcional)") + '<input name="domain" placeholder="empresa.com.br"></label><label class="fm-l">' + LL("Administrative workspace", "Workspace administradora") + '<select name="ws" class="no-i18n"><option value="">' + LL("Create a new one", "Criar uma nova") + "</option>" + free.map(function (id) { return '<option value="' + esc(id) + '">' + esc(wsNm(id)) + "</option>"; }).join("") + '</select></label><div class="row-end"><button type="button" class="btn" data-onewx>' + LL("Cancel", "Cancelar") + '</button><button class="btn primary">' + LL("Create company", "Criar empresa") + "</button></div></form></div></div>";
@@ -1079,21 +1170,21 @@
     return h + "</section>";
   }
   function areaChips(oid, ids) {
-    const g = orgGroups(ids), cur = OS(oid).area || "", none = ids.filter(function (id) { return !wsGroup(id); }).length, keys = Object.keys(g).sort(function (a, b) { return a.localeCompare(b); });
-    if (!keys.length) return "";
-    return '<div class="chips no-i18n" role="group" aria-label="' + esc(LL("Area", "Área")) + '"><button class="ochip' + (!cur ? " on" : "") + '" data-achip="">' + LL("All", "Todas") + " <span>" + ids.length + "</span></button>" + keys.map(function (k) { return '<button class="ochip' + (cur === k ? " on" : "") + '" data-achip="' + esc(k) + '">' + esc(k) + " <span>" + g[k] + "</span></button>"; }).join("") + (none ? '<button class="ochip' + (cur === "~" ? " on" : "") + '" data-achip="~">' + LL("General", "Geral") + " <span>" + none + "</span></button>" : "") + "</div>";
+    const al = orgAreas(oid), cur = OS(oid).area || "", none = ids.filter(function (id) { return !wsGroup(id); }).length;
+    if (!al.length) return "";
+    return '<div class="chips no-i18n" role="group" aria-label="' + esc(LL("Area", "Área")) + '"><button class="ochip' + (!cur ? " on" : "") + '" data-achip="">' + LL("All", "Todas") + " <span>" + ids.length + "</span></button>" + al.map(function (a) { const n = ids.filter(function (id) { return wsGroup(id) === a.name; }).length; return '<button class="ochip' + (cur === a.name ? " on" : "") + '" data-achip="' + esc(a.name) + '">' + esc(a.name) + " <span>" + n + "</span></button>"; }).join("") + (none ? '<button class="ochip' + (cur === "~" ? " on" : "") + '" data-achip="~">' + LL("General", "Geral") + " <span>" + none + "</span></button>" : "") + "</div>";
   }
   function orgWsTab(oid, all, mgr) {
-    const S = OS(oid), G = oid === GLOBAL, q = String(S.q || "").toLowerCase().trim(), hasAreas = !G && Object.keys(orgGroups(all)).length > 0;
+    const S = OS(oid), G = oid === GLOBAL, q = String(S.q || "").toLowerCase().trim(), hasAreas = !G && orgAreas(oid).length > 0;
     const vis = all.filter(function (id) { return inArea(oid, id) && (!q || (wsNm(id) + " " + wsGroup(id) + " " + wsOwnerTxt(id)).toLowerCase().indexOf(q) >= 0); }).sort(function (a, b) { return wsNm(a).localeCompare(wsNm(b)); });
     const sel = (S.sel || []).filter(function (id) { return vis.indexOf(id) >= 0; });
     let h = '<div class="org-tools"><input type="search" data-wsq value="' + esc(S.q || "") + '" placeholder="' + esc(LL("Search workspaces", "Buscar workspaces")) + '" autocomplete="off">' + (G ? "" : areaChips(oid, all)) +
-      '<span class="spacer"></span>' + (hasAreas ? '<label class="chk sm"><input type="checkbox" data-ogrp' + (S.flat ? "" : " checked") + "> " + LL("Group by area", "Agrupar por área") + "</label>" : "") + (mgr && !G ? '<button class="btn primary sm" data-wsnew>+ ' + LL("New workspace", "Novo workspace") + "</button>" : "") + "</div>";
+      '<span class="spacer"></span>' + (hasAreas ? '<label class="chk sm"><input type="checkbox" data-ogrp' + (S.flat ? "" : " checked") + "> " + LL("Group by area", "Agrupar por área") + "</label>" : "") + (mgr && !G ? '<button class="btn sm" data-areanew>+ ' + LL("Area", "Área") + '</button><button class="btn primary sm" data-wsnew>+ ' + LL("New workspace", "Novo workspace") + "</button>" : "") + "</div>";
     if (sel.length) h += '<div class="bulkbar"><b>' + sel.length + "</b> " + LL("selected", "selecionado(s)") + (G ? "" : '<button class="btn sm" data-bulkarea>' + LL("Set area", "Definir área") + "</button>") + (isPlatformAdmin() ? '<button class="btn sm" data-bulkmove>' + LL("Move to company…", "Mover para empresa…") + "</button>" : "") + '<button class="btn sm ghost" data-bulkclr>' + LL("Clear", "Limpar") + "</button></div>";
     /* blocks: by area (company) or by creator (global) */
     let blocks;
     if (G) { const m = {}; vis.forEach(function (id) { const k = wsOwnerTxt(id); (m[k] = m[k] || []).push(id); }); blocks = Object.keys(m).sort().map(function (k) { return [k, m[k]]; }); }
-    else if (hasAreas && !S.flat && !S.area) { const m = {}; vis.forEach(function (id) { const k = wsGroup(id) || "~"; (m[k] = m[k] || []).push(id); }); blocks = Object.keys(m).sort(function (a, b) { return a === "~" ? 1 : b === "~" ? -1 : a.localeCompare(b); }).map(function (k) { return [k, m[k]]; }); }
+    else if (hasAreas && !S.flat && !S.area) { const m = {}; vis.forEach(function (id) { const k = wsGroup(id) || "~"; (m[k] = m[k] || []).push(id); }); blocks = orgAreas(oid).map(function (a) { return [a.name, m[a.name] || []]; }).filter(function (b0) { return b0[1].length || !q; }); if (m["~"]) blocks.push(["~", m["~"]]); }
     else blocks = [["", vis]];
     const cols = 6 + (G ? 1 : 0) + (hasAreas && (S.flat || S.area) ? 1 : 0);
     const row = function (id) {
@@ -1106,7 +1197,7 @@
         '<td class="go">' + dots('data-kb="' + esc(id) + '" data-wsmenu="' + esc(id) + '"') + "</td></tr>";
     };
     const head = '<thead><tr><th class="ck"><input type="checkbox" data-wsall aria-label="' + esc(LL("Select all", "Selecionar todos")) + '"' + (vis.length && sel.length === vis.filter(canManageWs).length && sel.length ? " checked" : "") + "></th><th>" + UI("Workspace") + "</th>" + (G ? "<th>" + LL("Created by", "Criado por") + "</th>" : "") + (hasAreas && (S.flat || S.area) ? "<th>" + LL("Area", "Área") + "</th>" : "") + '<th class="tnum">' + LL("People", "Pessoas") + '</th><th class="tnum">' + LL("Boards", "Quadros") + '</th><th class="tnum">' + LL("Plannings", "Planejamentos") + "</th><th></th></tr></thead>";
-    h += '<div class="tbl-wrap"><table class="adm-tbl org-wstbl">' + head + "<tbody>" + (vis.length ? blocks.map(function (b) { return (b[0] ? '<tr class="grp-row"><th colspan="' + cols + '" class="no-i18n">' + esc(b[0] === "~" ? LL("General (no area)", "Geral (sem área)") : b[0]) + ' <span class="muted small">' + b[1].length + "</span></th></tr>" : "") + b[1].map(row).join(""); }).join("") : '<tr><td colspan="' + cols + '" class="muted small">' + (q || S.area ? LL("Nothing matches the filter.", "Nada corresponde ao filtro.") : LL("No workspaces here yet.", "Ainda não há workspaces aqui.")) + "</td></tr>") + "</tbody></table></div>";
+    h += '<div class="tbl-wrap"><table class="adm-tbl org-wstbl">' + head + "<tbody>" + (vis.length || blocks.some(function (b0) { return b0[0]; }) ? blocks.map(function (b) { return (b[0] ? '<tr class="grp-row"><th colspan="' + cols + '" class="no-i18n"><span class="grp-t">' + esc(b[0] === "~" ? LL("General (no area)", "Geral (sem área)") : b[0]) + ' <span class="muted small">' + b[1].length + "</span></span>" + (mgr && !G ? dots('data-kb="a:' + esc(b[0]) + '" data-areamenu="' + esc(b[0]) + '"') : "") + "</th></tr>" : "") + (b[1].length ? b[1].map(row).join("") : '<tr class="empty-row"><td></td><td colspan="' + (cols - 1) + '" class="muted small">' + LL("No workspace in this area yet.", "Ainda não há workspace nesta área.") + (mgr ? ' <button class="btn sm ghost" data-wsnewin="' + esc(b[0]) + '">+ ' + LL("New workspace", "Novo workspace") + "</button>" : "") + "</td></tr>"); }).join("") : '<tr><td colspan="' + cols + '" class="muted small">' + (q || S.area ? LL("Nothing matches the filter.", "Nada corresponde ao filtro.") : LL("No workspaces here yet.", "Ainda não há workspaces aqui.")) + "</td></tr>") + "</tbody></table></div>";
     const owned = G ? [] : Object.keys(ws).filter(function (id) { return (ws[id].info || {}).owner === MEK && !orgOfWs(id); });
     if (mgr && owned.length) h += '<form id="orgAttach" class="fbar f2 org-attach"><span class="muted small">' + LL("Bring one of your workspaces:", "Trazer um workspace seu:") + '</span><select name="ws" class="no-i18n">' + owned.map(function (id) { return '<option value="' + esc(id) + '">' + esc(wsNm(id)) + "</option>"; }).join("") + '</select><button class="btn sm">' + LL("Add to company", "Adicionar à empresa") + "</button></form>";
     return h;
@@ -1125,7 +1216,7 @@
         return '<tr><td data-l="' + esc(LL("Person", "Pessoa")) + '" class="no-i18n"><span class="av xs">' + esc(initials(p.name || p.email)) + '</span><span class="org-nm"><b>' + esc(p.name || p.email.split("@")[0]) + '</b><span class="muted small">' + esc(p.email) + "</span></span></td>" +
           '<td data-l="' + esc(LL("Company role", "Papel na empresa")) + '">' + (adm[k] ? '<span class="lic ok">' + esc(R[adm[k]] || adm[k]) + "</span>" : '<span class="muted small">' + LL("Member", "Membro") + "</span>") + "</td>" +
           '<td data-l="' + esc(LL("Access", "Acesso")) + '" class="no-i18n"><div class="acc-chips">' + (acc.length ? acc.map(function (id) { const m = ws[id].members[k], off = m.expires && m.expires < Date.now(); return '<span class="ochip xs' + (off ? " off" : "") + '" title="' + esc(m.expires ? (off ? LL("Expired on ", "Expirou em ") : LL("Until ", "Até ")) + fmtShort(m.expires) : LL("No time limit", "Sem prazo")) + '">' + esc(wsNm(id)) + (mgr ? '<button class="ochip-x" data-prm="' + esc(id + "|" + k) + '" aria-label="' + esc(LL("Remove access", "Remover acesso")) + '">×</button>' : "") + "</span>"; }).join("") : '<span class="muted small">' + LL("No workspace in this filter", "Nenhum workspace neste filtro") + "</span>") +
-          (mgr && not.length ? '<select class="add-ws" data-pgive="' + esc(k) + '" aria-label="' + esc(LL("Give access to", "Dar acesso a")) + '"><option value="">+ ' + LL("workspace", "workspace") + "</option>" + (not.length > 1 ? '<option value="*">' + LL("All in this filter", "Todos deste filtro") + " (" + not.length + ")</option>" : "") + not.map(function (id) { return '<option value="' + esc(id) + '">' + esc(wsNm(id)) + "</option>"; }).join("") + "</select>" : "") + "</div></td>" +
+          (mgr && not.length ? '<select class="add-ws" data-pgive="' + esc(k) + '" aria-label="' + esc(LL("Give access to", "Dar acesso a")) + '"><option value="">+ ' + LL("access", "acesso") + "</option>" + (function () { const ar = orgAreas(oid).filter(function (a) { return not.some(function (id) { return wsGroup(id) === a.name; }); }); return ar.length ? '<optgroup label="' + esc(LL("Whole area", "Área inteira")) + '">' + ar.map(function (a) { return '<option value="a:' + esc(a.name) + '">' + esc(a.name) + " (" + not.filter(function (id) { return wsGroup(id) === a.name; }).length + ")</option>"; }).join("") + "</optgroup>" : ""; })() + '<optgroup label="' + esc(UI("Workspaces")) + '">' + (not.length > 1 ? '<option value="*">' + LL("All in this filter", "Todos deste filtro") + " (" + not.length + ")</option>" : "") + not.map(function (id) { return '<option value="' + esc(id) + '">' + esc(wsNm(id)) + "</option>"; }).join("") + "</optgroup></select>" : "") + "</div></td>" +
           '<td class="go">' + (isPlatformAdmin() ? '<button class="btn sm ghost" data-user="' + esc(k) + '">' + LL("Details", "Detalhes") + " ›</button>" : "") + "</td></tr>";
       }).join("") : '<tr><td colspan="4" class="muted small">' + LL("No one matches the filter.", "Ninguém corresponde ao filtro.") + "</td></tr>") + "</tbody></table></div>";
     return h;
@@ -1176,24 +1267,19 @@
     el.querySelectorAll("[data-wsq]").forEach(function (i) { i.oninput = function () { S.q = i.value; saveUF(); rr2("[data-wsq]"); }; });
     el.querySelectorAll("[data-pq]").forEach(function (i) { i.oninput = function () { S.pq = i.value; saveUF(); rr2("[data-pq]"); }; });
     el.querySelectorAll("[data-pwsclr]").forEach(function (b) { b.onclick = function () { S.pws = ""; saveUF(); render(); }; });
-    el.querySelectorAll("[data-wsmenu]").forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); wsMenu(b, oid, b.dataset.wsmenu); }; });
+    el.querySelectorAll("[data-wsmenu]").forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); wsMenu(b, b.dataset.org || oid, b.dataset.wsmenu); }; });
     el.querySelectorAll("[data-wsname]").forEach(function (c) { if (canManageWs(c.dataset.wsname)) c.ondblclick = function () { startRename(c.dataset.wsname); }; });
     el.querySelectorAll("[data-wsck]").forEach(function (c) { c.onchange = function () { const l = S.sel = (S.sel || []).filter(function (x) { return x !== c.dataset.wsck; }); if (c.checked) l.push(c.dataset.wsck); render(); }; });
     el.querySelectorAll("[data-wsall]").forEach(function (c) { c.onchange = function () { S.sel = c.checked ? Array.prototype.map.call(el.querySelectorAll("[data-wsck]"), function (x) { return x.dataset.wsck; }) : []; render(); }; });
     el.querySelectorAll("[data-bulkclr]").forEach(function (b) { b.onclick = function () { S.sel = []; render(); }; });
     el.querySelectorAll("[data-bulkarea]").forEach(function (b) { b.onclick = function () { const l = (S.sel || []).filter(function (id) { return ws[id]; }); S.sel = []; areaDlg(oid, l); }; });
     el.querySelectorAll("[data-bulkmove]").forEach(function (b) { b.onclick = function () { const l = (S.sel || []).filter(function (id) { return ws[id]; }); S.sel = []; moveDlg(l, oid); }; });
-    el.querySelectorAll("[data-wsnew]").forEach(function (b) { b.onclick = function () {
-      const g = Object.keys(orgGroups(orgWsIds(oid))).sort(), cur = S.area && S.area !== "~" ? S.area : "";
-      formDlg(LL("New workspace", "Novo workspace"), '<label class="fm-l">' + LL("Name", "Nome") + '<input name="name" required maxlength="80" class="no-i18n" placeholder="' + esc(LL("e.g. Marketing, PMO, IT", "ex.: Marketing, PMO, TI")) + '"></label><label class="fm-l">' + LL("Area (optional)", "Área (opcional)") + '<input name="group" maxlength="40" class="no-i18n" list="dlAreaNew" value="' + esc(cur) + '"><datalist id="dlAreaNew">' + g.map(function (x) { return '<option value="' + esc(x) + '">'; }).join("") + "</datalist></label>", LL("Create workspace", "Criar workspace")).then(function (v) {
-        if (!v || !v.name.trim()) return; const L0 = orgLimits(o), name = v.name.trim().slice(0, 80);
-        if (Object.keys(o.workspaces || {}).length >= L0.ws) return limit(LL("The ", "O plano ") + L0.name + LL(" plan allows ", " permite ") + L0.ws + " workspaces.");
-        const id = (slug(name) || "workspace") + "-" + rnd(), u = {};
-        u["workspaces/" + id + "/info"] = { name: name, created: TS(), createdBy: me.email, owner: MEK, ownerEmail: me.email, org: oid, orgName: (o.info || {}).name || null, group: v.group.trim().slice(0, 40) || null };
-        u["userWorkspaces/" + MEK + "/" + id] = { name: name, owner: true }; u["orgs/" + oid + "/workspaces/" + id] = { name: name };
-        update(u, LL("Workspace created: ", "Workspace criado: ") + name);
-      });
-    }; });
+    el.querySelectorAll("[data-wsnew]").forEach(function (b) { b.onclick = function () { newWsDlg(b.dataset.org || oid, S.area && S.area !== "~" ? S.area : ""); }; });
+    el.querySelectorAll("[data-wsnewin]").forEach(function (b) { b.onclick = function () { newWsDlg(b.dataset.org || oid, b.dataset.wsnewin === "~" ? "" : b.dataset.wsnewin); }; });
+    el.querySelectorAll("[data-areanew]").forEach(function (b) { b.onclick = function () { createAreaDlg(b.dataset.org || oid); }; });
+    el.querySelectorAll("[data-areamenu]").forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); areaMenu(b, b.dataset.org || oid, b.dataset.areamenu); }; });
+    el.querySelectorAll("[data-oexp]").forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); UF.oexp = UF.oexp || {}; UF.oexp[b.dataset.oexp] = !UF.oexp[b.dataset.oexp]; saveUF(); render(); }; });
+    el.querySelectorAll("[data-oexpall]").forEach(function (b) { b.onclick = function () { const all = b.dataset.oexpall === "1"; UF.oexp = {}; if (all) { Object.keys(orgs).forEach(function (k) { UF.oexp[k] = true; }); UF.oexp[GLOBAL] = true; } saveUF(); render(); }; });
     el.querySelectorAll("[data-prm]").forEach(function (b) { b.onclick = function () {
       const p = b.dataset.prm.split("|"), id = p[0], k = p[1], m = ((ws[id] || {}).members || {})[k] || {};
       confirmDlg(LL("Remove access?", "Remover acesso?"), '<p class="no-i18n"><b>' + esc(m.email || k.replace(/,/g, ".")) + "</b></p><p>" + LL("loses access to ", "perde o acesso a ") + '<b class="no-i18n">' + esc(wsNm(id)) + "</b>.</p>", LL("Remove access", "Remover acesso")).then(function (ok) {
@@ -1203,7 +1289,7 @@
     el.querySelectorAll("[data-pgive]").forEach(function (sl) { sl.onchange = function () {
       const k = sl.dataset.pgive, v = sl.value; if (!v) return;
       const prev = Object.keys(ws).map(function (x) { return (ws[x].members || {})[k]; }).filter(Boolean)[0] || {}, em = prev.email || k.replace(/,/g, ".");
-      const ids = v === "*" ? orgWsIds(oid).filter(function (id) { return inArea(oid, id) && !(ws[id].members || {})[k]; }) : [v];
+      const ids = v === "*" ? orgWsIds(oid).filter(function (id) { return inArea(oid, id) && !(ws[id].members || {})[k]; }) : v.indexOf("a:") === 0 ? areaWs(oid, v.slice(2)).filter(function (id) { return !(ws[id].members || {})[k]; }) : [v];
       giveAccess([{ k: k, email: em, name: prev.name }], ids);
     }; });
     el.querySelectorAll("[data-padd]").forEach(function (b) { b.onclick = function () {

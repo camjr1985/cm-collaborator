@@ -7,7 +7,7 @@ const key=e=>e.toLowerCase().replace(/\./g,",");const ADMIN="admin@cm.test", AK=
 const m=(e,n,x)=>({email:e,name:n,role:"editor",expires:x||null});
 const W=(name,org,group,mem,b=1)=>({info:{name,owner:AK,ownerEmail:ADMIN,org,orgName:org?"Digital Agil":null,group},members:mem,boards:b?{["b"+name.length]:{title:"Q"}}:{},plannings:{}});
 const SEED={admins:{[AK]:true},
- orgs:{da:{info:{name:"Digital Agil",plan:"team",seats:10,adminWs:"w1"},admins:{[AK]:"owner"},workspaces:{w1:{name:"a"},w2:{name:"b"},w3:{name:"c"},w4:{name:"d"}}}},
+ orgs:{da:{info:{name:"Digital Agil",plan:"team",seats:10,adminWs:"w1"},areas:{c1:{name:"Comercial",order:3}},admins:{[AK]:"owner"},workspaces:{w1:{name:"a"},w2:{name:"b"},w3:{name:"c"},w4:{name:"d"}}}},
  workspaces:{w1:W("Mentoring - Valdir Dias","da","Mentoring",{[key("v@x.com")]:m("v@x.com","Valdir")}),w2:W("Management 5.0 - Equipe 1","da","Mentoring",{}),w3:W("Central de teste ITSM","da","Testes ITSM",{[key("v@x.com")]:m("v@x.com","Valdir",Date.now()-1e8)}),w4:W("Artigos – Digital Agile","da","",{}),g1:{info:{name:"Design & UX – Beta test",owner:key("m@o.com"),ownerEmail:"m@o.com"},members:{[key("m@o.com")]:m("m@o.com","Marcos")},boards:{bb:{}}}}};
 const b=await chromium.launch(); let fails=0;
 for(const [w,l] of (process.env.ONLY?[[1280,process.env.ONLY]]:[[1440,"pt"],[390,"pt"],[1280,"es"]])){
@@ -23,12 +23,20 @@ for(const [w,l] of (process.env.ONLY?[[1280,process.env.ONLY]]:[[1440,"pt"],[390
  const listRows=await p.evaluate(()=>document.querySelectorAll('[data-pane="orgs"] tr.org-row').length);
  await p.fill("#orgQ","Valdir"); await p.waitForTimeout(300); const searchRows=await p.evaluate(()=>document.querySelectorAll('[data-pane="orgs"] tr.org-row').length); await p.fill("#orgQ",""); await p.waitForTimeout(300);
  await p.screenshot({path:`${S}/list-${w}-${l}.png`,fullPage:true});
- await p.click('[data-pane="orgs"] tr[data-oopen="da"]'); await p.waitForTimeout(600);
+ await p.click('[data-oexp="da"]'); await p.waitForTimeout(400);
+ const tree=await p.evaluate(()=>({ws:document.querySelectorAll('[data-pane="orgs"] .tr-ws').length, areas:[...document.querySelectorAll('[data-pane="orgs"] .tr-area b')].map(x=>x.innerText)}));
+ await p.screenshot({path:`${S}/tree-${w}-${l}.png`,fullPage:true});
+ await p.click('[data-pane="orgs"] .tr-foot [data-areanew]'); await p.waitForTimeout(200); await p.fill('#fmDlg [name="name"]',"Vendas"); await p.click('#fmDlg button.primary'); await p.waitForTimeout(600);
+ const areaMade=await p.evaluate(()=>Object.values(JSON.parse(localStorage.mockdb).orgs.da.areas||{}).some(a=>a.name==="Vendas"));
+ await p.click('[data-pane="orgs"] tr[data-oopen="da"] .org-nm'); await p.waitForTimeout(600);
  const info=await p.evaluate(()=>({grp:[...document.querySelectorAll('[data-pane="orgs"] .grp-row th')].map(x=>x.innerText.replace(/\s+/g," ")), tabs:document.querySelectorAll("[data-otab]").length}));
  await p.screenshot({path:`${S}/org-${w}-${l}.png`,fullPage:true});
  await p.click('[data-pane="orgs"] [data-achip="Mentoring"]'); await p.waitForTimeout(300);
  const filt=await p.evaluate(()=>document.querySelectorAll('[data-pane="orgs"] tr[data-wsrow]').length);
  await p.click('[data-pane="orgs"] [data-achip=""]'); await p.waitForTimeout(300);
+ await p.click('[data-pane="orgs"] [data-areamenu="Mentoring"]'); await p.waitForTimeout(200);
+ await p.click('#kbMenu [data-kbi="1"]'); await p.waitForTimeout(200); await p.fill('#fmDlg [name="emails"]',"n@x.com"); await p.click('#fmDlg button.primary'); await p.waitForTimeout(700);
+ const areaAcc=await p.evaluate(()=>{const d=JSON.parse(localStorage.mockdb).workspaces;return !!(d.w1.members["n@x,com"]&&d.w2.members["n@x,com"])&&!d.w3.members["n@x,com"];});
  // inline rename via kebab
  await p.click('[data-pane="orgs"] [data-wsmenu="w2"]'); await p.waitForTimeout(200);
  await p.screenshot({path:`${S}/menu-${w}-${l}.png`});
@@ -49,9 +57,9 @@ for(const [w,l] of (process.env.ONLY?[[1280,process.env.ONLY]]:[[1440,"pt"],[390
  await p.click('[data-oback]'); await p.waitForTimeout(300); await p.click('[data-pane="orgs"] tr[data-oopen="~global"]'); await p.waitForTimeout(400);
  const glob=await p.evaluate(()=>document.querySelectorAll('[data-pane="orgs"] tr[data-wsrow]').length);
  await p.screenshot({path:`${S}/global-${w}-${l}.png`,fullPage:true});
- const ok= first==="orgs" && listRows===2 && searchRows===1 && filt===2 && renamed==="Equipe 1 renomeada" && granted && deleted && glob===1;
+ const ok= tree.ws===4 && tree.areas.includes("Comercial") && areaMade && areaAcc && first==="orgs" && listRows===2 && searchRows===1 && filt===2 && renamed==="Equipe 1 renomeada" && granted && deleted && glob===1;
  const hs=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
- console.log(w,l,JSON.stringify({ok,first,listRows,searchRows,info,filt,renamed,granted,dlg:dlg&&dlg.slice(0,90),deleted,glob,hs,errs:errs.slice(0,3)}));
+ console.log(w,l,JSON.stringify({ok,tree,areaMade,areaAcc,first,listRows,searchRows,info,filt,renamed,granted,dlg:dlg&&dlg.slice(0,90),deleted,glob,hs,errs:errs.slice(0,3)}));
  if(!ok||errs.length||hs[0]>hs[1]+1) fails++;
  await ctx.close();}
 await b.close(); console.log(fails?"FAIL "+fails:"OK");
