@@ -3,6 +3,8 @@
 (function () {
   "use strict";
   if (window.firebase && window.firebase.__mock) return;
+  /* the signed-in mock user belongs to the current visit (auth.js signs out sessions from an earlier visit); window.__NEW_VISIT simulates a reopened browser */
+  try { if (!window.__NEW_VISIT && !/(^|;\s*)cm_visit=1/.test(document.cookie)) document.cookie = "cm_visit=1; path=/"; } catch (e) { /* ignore */ }
   const LS = window.localStorage;
   let root = {};
   try { root = JSON.parse(LS.getItem("mockdb") || "{}"); } catch (e) { root = {}; }
@@ -81,7 +83,7 @@
   if (email) user = { email: email, displayName: LS.getItem("mockname") || email.split("@")[0], emailVerified: true, uid: email, getIdToken: function () { return Promise.resolve("mock-token"); } };
   const db = { ref: ref };
   const auth = { currentUser: user, onAuthStateChanged: function (cb) { setTimeout(function () { cb(user); }, 1); return function () {}; },
-    isSignInWithEmailLink: function () { return false; }, signOut: function () { LS.removeItem("mockuser"); return Promise.resolve(); } };
+    isSignInWithEmailLink: function () { return false; }, signOut: function () { LS.removeItem("mockuser"); auth.currentUser = null; return Promise.resolve(); } };
   const fb = { __mock: true, apps: [], initializeApp: function () { fb.apps.push({}); }, auth: function () { return auth; }, database: function () { return db; } };
   fb.database.ServerValue = { TIMESTAMP: { ".sv": "timestamp" } };
   fb.auth.GoogleAuthProvider = function () { this.setCustomParameters = function () {}; };

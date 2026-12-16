@@ -16,6 +16,13 @@
     if (!source) throw problem("auth/sdk-unavailable", "Authentication script URL is unavailable");
     return new URL(path, source).href;
   }
+  /* Login per visit: a browser-session cookie marks this visit. A Firebase session restored
+   * without it (browser was closed since the last sign-in) is signed out, so every new
+   * visit asks to sign in again; within the visit all tabs share the session. */
+  const VISIT = "cm_visit";
+  function visitOn() { try { return document.cookie.split(/;\s*/).indexOf(VISIT + "=1") >= 0; } catch (e) { return true; } }
+  function markVisit() { try { document.cookie = VISIT + "=1; path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : ""); } catch (e) { /* ignore */ } }
+  function clearVisit() { try { document.cookie = VISIT + "=; path=/; max-age=0; SameSite=Lax"; } catch (e) { /* ignore */ } }
   function key(email) { return String(email || "").trim().toLowerCase().replace(/\./g, ","); }
   function continuationUrl() {
     const u = new URL(location.href);
@@ -63,7 +70,7 @@
         if (!error || error.code !== "auth/multi-factor-auth-required") throw error;
         result = await challenge(error); // Never retry the first factor or fall back.
       }
-      const normalized = safeResult(result); syncCurrent();
+      const normalized = safeResult(result); syncCurrent(); if (compat.currentUser) markVisit();
       return after ? await after(normalized) : normalized;
     } catch (error) {
       const needsVerification = error && error.message === "NEEDS_VERIFICATION" && compat.currentUser && !compat.currentUser.emailVerified;
@@ -103,9 +110,13 @@
       let initialized = false;
       compat.onAuthStateChanged(function (user) {
         if (interactiveAuth || authFault) return; // No registration/reload before MFA/verification.
+        if (!initialized && user && !visitOn()) { /* session left from an earlier visit: sign in again */
+          initialized = true; current = null; adminP = null;
+          compat.signOut().then(function () { resolve(null); }, function () { authFault = true; resolve(null); });
+          return;
+        }
         const previous = current && current.uid;
         current = user || null; adminP = null;
-        try { if (current) localStorage.setItem("cmcollab:signed", "1"); else localStorage.removeItem("cmcollab:signed"); } catch (e) { /* ignore */ }
         if (initialized && previous !== (current && current.uid)) { location.reload(); return; }
         initialized = true; registerAccount(current); resolve(current);
       }, reject);
@@ -197,6 +208,7 @@
       });
     },
     signOut: function () {
+      clearVisit();
       if (authFault && compat) return compat.signOut().then(function () { authFault = false; syncCurrent(); location.reload(); });
       return ready().then(function () { return withInteractive(function () { return compat.signOut(); }, function () { location.reload(); }); });
     }
