@@ -8209,7 +8209,8 @@
   "to “General”. Nothing is deleted from them.": "a “General”. No se elimina nada de ellos.",
   "workspace goes": "workspace pasa",
   "workspaces go": "workspaces pasan",
-  "…or create a new area": "…o crea una nueva área"
+  "…or create a new area": "…o crea una nueva área",
+  "End your session": "Cerrar la sesión"
 });
   const own = function (o,k) { return Object.prototype.hasOwnProperty.call(o,k); };
   function text(s) {

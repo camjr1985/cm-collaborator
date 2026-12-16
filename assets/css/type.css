@@ -133,3 +133,5 @@ code, kbd, pre { font-family: var(--font-mono); }
 .mod-vid-dlg .modsw-dlg-card { width: min(880px, 100%); }
 .mod-gate-card .mod-vid, .modsw-dlg-card .mod-vid { margin: 14px 0; }
 
+.modsw-out { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; margin-left: 6px; border-radius: 999px; border: 1px solid rgba(127,140,170,.35); background: transparent; color: inherit; font: 600 var(--fs-13)/1 var(--font); cursor: pointer; white-space: nowrap; }
+.modsw-out:hover { border-color: rgba(229,72,77,.6); color: #ff8a8e; }

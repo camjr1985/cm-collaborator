@@ -185,6 +185,13 @@
     const w = document.createElement("div"); w.className = "modsw no-i18n";
     w.innerHTML = '<button type="button" class="modsw-btn" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></g></svg><span>' + esc(L("Modules", "Módulos")) + '</span><span class="modsw-car" aria-hidden="true">▾</span></button><div class="modsw-pop" role="menu" hidden></div>';
     if (after && after.parentNode === host) host.insertBefore(w, after.nextSibling); else host.insertBefore(w, host.firstChild);
+    /* "Sign out" next to the switcher on pages that have no logout of their own (planning, ITSM, game, health…) */
+    if (!/\/(workspaces|admin|board)\/?/.test(location.pathname) && !host.querySelector(".modsw-out")) {
+      const o = document.createElement("button"); o.type = "button"; o.className = "modsw-out no-i18n"; o.textContent = L("Sign out", "Sair");
+      o.title = L("End your session", "Encerrar a sessão");
+      o.onclick = function () { if (window.CMAuth) window.CMAuth.signOut(); };
+      w.parentNode.insertBefore(o, w.nextSibling);
+    }
     const btn = w.querySelector(".modsw-btn"), pop = w.querySelector(".modsw-pop");
     function close() { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); }
     btn.onclick = function (e) {
@@ -223,7 +230,7 @@
     A.ready().then(function () { listen(); }, function () { /* offline */ });
   }
   function listen() {
-    try { window.firebase.auth().onAuthStateChanged(function (u) { accessP = null; if (u) mount(); else document.querySelectorAll(".modsw").forEach(function (x) { x.remove(); }); }); } catch (e) { return; }
+    try { window.firebase.auth().onAuthStateChanged(function (u) { accessP = null; if (u) mount(); else document.querySelectorAll(".modsw, .modsw-out").forEach(function (x) { x.remove(); }); }); } catch (e) { return; }
     // planning and game pages redraw their top bar: re-attach the switcher when it disappears
     new MutationObserver(function () { if (user() && ((document.querySelector(".pl-top") && !document.querySelector(".pl-top .modsw")) || (document.querySelector(".gm-top") && !document.querySelector(".gm-top .modsw")))) mount(); }).observe(document.body, { childList: true, subtree: true });
   }
