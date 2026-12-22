@@ -37,9 +37,17 @@ async function run(name, csv, want) {
   const t = await tiles(p); console.log(name, JSON.stringify(t)); if (want) check(JSON.stringify(t) === JSON.stringify(want), "cartões");
   const sum = await p.$$eval(".pf-ys tbody tr", (r) => r.map((x) => [...x.cells].map((c) => c.textContent).join("|"))); console.log(sum.join("\n"));
   await noH(p, name + " macro"); await p.screenshot({ path: SHOTS + "/" + name + "-macro.png", fullPage: true });
-  const html = await p.evaluate(() => window.CMPortfolio.pdfHtml({ orient: "landscape", pages: "all", wm: {} }));
-  const pp = await p.context().newPage(); await pp.setContent(html); fs.writeFileSync(SHOTS + "/" + name + ".pdf", await pp.pdf({ preferCSSPageSize: true, printBackground: true }));
-  check(await pp.evaluate(() => [...document.querySelectorAll(".pg")].every((g) => g.querySelector(".ct").getBoundingClientRect().bottom <= g.getBoundingClientRect().bottom)), name + ": PDF sem conteúdo cortado"); await pp.close();
+  for (const orient of ["landscape", "portrait"]) {
+    const html = await p.evaluate((o) => window.CMPortfolio.pdfHtml({ orient: o, pages: "all", wm: {} }), orient);
+    const pp = await p.context().newPage(); await pp.setContent(html); await pp.emulateMedia({ media: "print" }); fs.writeFileSync(SHOTS + "/" + name + "-" + orient + ".pdf", await pp.pdf({ preferCSSPageSize: true, printBackground: true }));
+    const ov = await pp.evaluate(() => [...document.querySelectorAll(".pg")].map((g) => Math.round(g.querySelector(".pn").getBoundingClientRect().top - g.querySelector(".ct").getBoundingClientRect().bottom)));
+    check(ov.every((x) => x >= 0), name + " PDF " + orient + ": nada cortado (folga em px por página: " + ov.join(",") + ")");
+    const wide = await pp.evaluate(() => [...document.querySelectorAll(".pg")].map((g, i) => { const c = g.querySelector(".ct").getBoundingClientRect().right; return [...g.querySelectorAll("table,.kp>div,.kp span,.bar,td,th")].some((e) => e.getBoundingClientRect().right > c + 1 || (e.tagName === "SPAN" && e.scrollWidth > e.clientWidth + 1)) ? i + 1 : 0; }).filter(Boolean));
+    check(!wide.length, name + " PDF " + orient + ": nada passa da margem direita " + (wide.length ? "(páginas " + wide + ")" : ""));
+    const fs8 = await pp.evaluate(() => Math.min(...[...document.querySelectorAll("td,th,.kp span,.ft")].map((e) => parseFloat(getComputedStyle(e).fontSize)))); check(fs8 >= 9.9, name + " PDF " + orient + ": texto de pelo menos 7,5 pt");
+    const yr = await pp.evaluate(() => document.querySelectorAll("table.yt tbody tr:not(.g)").length); check(yr === t.Total, name + " PDF " + orient + ": todos os projetos em janeiro a dezembro (" + yr + ")");
+    await pp.close();
+  }
   return { p, sum };
 }
 const { p, sum } = await run("sint", CSV, { Total: 5, "Em andamento": 1, Bloqueado: 0, Backlog: 1, "Concluído": 2, Cancelado: 1, "Estratégico": 1, "Tático": 1, Operacional: 3 });

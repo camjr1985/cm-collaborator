@@ -8233,7 +8233,10 @@
   "Projects closed by month": "Proyectos cerrados por mes",
   "Strategic projects · ": "Proyectos estratégicos · ",
   "Results year (optional): open projects plus those closed in the year, with the January to December view": "Año de los resultados (opcional): proyectos abiertos y los cerrados en el año, con la vista de enero a diciembre",
-  "Completed": "Completados"
+  "Completed": "Completados",
+  " (continued)": " (continuación)",
+  "January to December ": "Enero a diciembre de ",
+  "✓ completed · × cancelled · ◆ planned due date · colour = current situation": "✓ completado · × cancelado · ◆ plazo planificado · color = situación actual"
 });
   const own = function (o,k) { return Object.prototype.hasOwnProperty.call(o,k); };
   function text(s) {
