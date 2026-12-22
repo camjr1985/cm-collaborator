@@ -39,7 +39,7 @@
   }
   /* applies the theme to an analytic view container and adds the logo strip */
   function apply(v, settings, view) {
-    const B = get(settings), on = B.set && ["portfolio", "reports", "service", "kpi", "budget"].indexOf(view) >= 0;
+    const B = get(settings), on = B.set && ["portfolio", "tickets", "reports", "service", "kpi", "budget"].indexOf(view) >= 0;
     v.classList.toggle("br-on", on); v.classList.toggle("br-dark", on && B.c.dark);
     if (!on) { v.removeAttribute("style"); return; }
     v.setAttribute("style", vars(B));

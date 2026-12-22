@@ -580,3 +580,83 @@ You do not have access to this company.|No tienes acceso a esta empresa.
 Overview of |Visión general de 
 Companies:|Empresas:
 person|usuario
+ (main entity)| (entidad principal)
+ imported before| importados antes
+(not informed)|(no informado)
+All categories|Todas las categorías
+All open|Todos los abiertos
+All units|Todas las unidades
+By category|Por categoría
+By location|Por ubicación
+By priority|Por prioridad
+By support group|Por grupo técnico
+By unit|Por unidad
+Choose how each status of the file appears.|Elija cómo aparece cada estado del archivo.
+Click a category to see its subcategories.|Haga clic en una categoría para ver sus subcategorías.
+Click a unit to see its locations.|Haga clic en una unidad para ver sus ubicaciones.
+Closing date|Fecha de cierre
+Could not load the Excel reader.|No se pudo cargar el lector de Excel.
+File (.xlsx or .csv)|Archivo (.xlsx o .csv)
+Group / technician|Grupo / técnico
+Hours to resolve|Horas hasta resolver
+Import GLPI tickets|Importar tickets de GLPI
+In service|En atención
+Incidents|Incidentes
+Loading the tickets…|Cargando los tickets…
+Location|Ubicación
+Median time|Tiempo mediano
+Median time to resolve|Tiempo mediano de solución
+Most recent|Más recientes
+No tickets yet. Import the GLPI ticket export (.xlsx or .csv) to see the support results of the year.|Aún no hay tickets. Importe la exportación de tickets de GLPI (.xlsx o .csv) para ver los resultados del soporte del año.
+Number|Número
+Number, title, location or category|Número, título, ubicación o categoría
+Only tickets opened in the year are counted; those still open from earlier years are not in the file.|Solo cuentan los tickets abiertos en el año; los que venían abiertos de años anteriores no se incluyen.
+Open at month end|Abiertos al final del mes
+Open for over 30 days|Abiertos desde hace más de 30 días
+Open the longest|Abiertos desde hace más tiempo
+Open tickets|Ver tickets
+Opened|Abiertos
+Opened and resolved by month|Abiertos y resueltos por mes
+Opened by opening date, resolved by solution date. Click a month to filter.|Abiertos por fecha de apertura, resueltos por fecha de solución. Haga clic en un mes para filtrar.
+Opened in|Abierto en
+Opening date|Fecha de apertura
+Over 30 days|Más de 30 días
+Pending|Pendiente
+Privacy: the requester is not imported; e-mails and CPF numbers in titles are hidden. If titles name patients, choose “not imported” in Title.|Privacidad: el solicitante no se importa; los correos y los CPF en los títulos se ocultan. Si los títulos citan pacientes, elija “no importar” en Título.
+Requests|Solicitudes
+Resolved|Resueltos
+Resolved within 24 h|Resueltos en hasta 24 h
+Slowest to resolve|Los que más tardaron en resolverse
+Solution date|Fecha de solución
+Solved|Solucionado
+Support group|Grupo técnico
+Support results · |Resultados Soporte · 
+Technician|Técnico
+The owner of the workspace imports them.|Los importa el propietario del espacio de trabajo.
+Ticket number|Número del ticket
+Tickets only|Solo los tickets
+Time|Tiempo
+Title shown on the page and in the PDF|Título que aparece en la página y en el PDF
+Unit (entity)|Unidad (entidad)
+Unit / location|Unidad / ubicación
+Within 24 h|En hasta 24 h
+Year (opening date)|Año (fecha de apertura)
+largest|mayores
+lines without number, date or status (ignored)|líneas sin número, fecha o estado (ignoradas)
+of other years (left out)|de otros años (fuera)
+of the resolved ones|de los resueltos
+opened|abiertos
+resolved|resueltos
+repeated numbers (only the first is kept)|números repetidos (queda solo el primero)
+replace the |reemplazan los 
+rows|filas
+ticket(s) split by a line break in the title were joined again.|ticket(s) partido(s) en dos líneas por el título se recompusieron.
+tickets imported|tickets importados
+tickets of |tickets de 
+with a solution before the opening (counted as zero time)|con solución antes de la apertura (tiempo contado como cero)
+New|Nuevo
+others|otros
+Tickets|Tickets
+Sort|Ordenar
+resolved in |resuelto en 
+open for |abierto desde hace 

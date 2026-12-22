@@ -40,7 +40,7 @@
     if (isContainer(it)) descendants(it.id).forEach(function (k) { b += Number(k.budget) || 0; a += Number(k.actual) || 0; });
     return { b: b, a: a };
   }
-  const VIEWN = { timeline: L("Timeline", "Linha do tempo"), board: L("Boards", "Quadros"), backlog: UI("Backlog"), list: L("List", "Lista"), reports: L("Reports", "Relatórios"), okr: "OKRs", kpi: L("Indicators", "Indicadores"), budget: L("Budget", "Orçamento"), service: L("Service (ITSM)", "Serviço (ITSM)"), portfolio: L("Portfolio", "Portfólio") };
+  const VIEWN = { timeline: L("Timeline", "Linha do tempo"), board: L("Boards", "Quadros"), backlog: UI("Backlog"), list: L("List", "Lista"), reports: L("Reports", "Relatórios"), okr: "OKRs", kpi: L("Indicators", "Indicadores"), budget: L("Budget", "Orçamento"), service: L("Service (ITSM)", "Serviço (ITSM)"), portfolio: L("Portfolio", "Portfólio"), tickets: L("Tickets", "Chamados") };
 
   let db, me, info, data = { settings: {}, items: {}, sprints: {} }, members = {}, wsInfo = {}, wsInteg = {}, wsItsm = {}, canEdit = false, isAdm = false;
   const pushT = {};
@@ -171,7 +171,7 @@
     if (budgetOn()) views.push("budget");
     if (kpiOn()) views.push("kpi");
     if ((data.settings || {}).itsm) views.push("service");
-    if (pfOn() && window.CMPortfolio) views.unshift("portfolio");
+    if (pfOn() && window.CMPortfolio) { views.unshift("portfolio"); if (window.CMTickets && (((data.settings || {}).tickets || {}).on || (canEdit && data.settings.portfolio.year))) views.splice(1, 0, "tickets"); }
     if (!view) { try { view = localStorage.getItem("cmcollab:plview:" + ID); } catch (e) { /* ignore */ } }
     if (views.indexOf(view) < 0) view = views[0] === "portfolio" ? "portfolio" : okrs().length ? "okr" : views[1];
     document.body.classList.toggle("no-sp", !spOn());
@@ -212,7 +212,7 @@
     let mb = 0, ma = 0; all.forEach(function (i) { mb += Number(i.budget) || 0; ma += Number(i.actual) || 0; });
     document.getElementById("sum").innerHTML = tot + " " + L("items", "itens") + " · " + (tot ? Math.round(done / tot * 100) : 0) + "% " + L("done", "concluído") + (late ? ' · <b class="late">' + late + " " + L("overdue", "em atraso") + "</b>" : "") + (mb || ma ? ' · <span class="money" title="' + L("Budget vs actual", "Orçado x realizado") + '">' + L("Budget ", "Orçado ") + money(mb) + " · " + L("Actual ", "Realizado ") + '<b class="' + (ma > mb && mb ? "late" : "") + '">' + money(ma) + "</b></span>" : "");
     if (view === "okr" && window.CMMarkSeen) window.CMMarkSeen("okr");
-    if (view === "timeline") timeline(v); else if (view === "board") board(v); else if (view === "backlog") backlog(v); else if (view === "okr") okrView(v); else if (view === "reports") reportsView(v); else if (view === "kpi") kpiView(v); else if (view === "budget") budgetView(v); else if (view === "service") serviceView(v); else if (view === "portfolio") window.CMPortfolio.render(v, pfApi()); else list(v);
+    if (view === "tickets") window.CMTickets.render(v, pfApi()); else if (view === "timeline") timeline(v); else if (view === "board") board(v); else if (view === "backlog") backlog(v); else if (view === "okr") okrView(v); else if (view === "reports") reportsView(v); else if (view === "kpi") kpiView(v); else if (view === "budget") budgetView(v); else if (view === "service") serviceView(v); else if (view === "portfolio") window.CMPortfolio.render(v, pfApi()); else list(v);
     if (window.CMBrand) window.CMBrand.apply(v, data.settings, view);
     if (openItem && !document.getElementById("drawer")) openDrawer(openItem);
   }
@@ -1616,7 +1616,7 @@
   /* ---------------- Portfolio (assets/js/planning-portfolio.js) ---------------- */
   function pfOn() { const p = (data.settings || {}).portfolio; return !!(p && p.on !== false); }
   function pfApi() {
-    return { db: db, ID: ID, me: me, data: function () { return data; }, items: items, statusOf: statusOf, canEdit: function () { return canEdit; }, openDrawer: openDrawer, patch: patch, toast: toast, fail: fail, modal: modal, renderView: renderView,
+    return { db: db, ID: ID, me: me, data: function () { return data; }, items: items, statusOf: statusOf, canEdit: function () { return canEdit; }, openDrawer: openDrawer, patch: patch, toast: toast, fail: fail, modal: modal, renderView: renderView, rerender: function () { if (view === "tickets") renderView(); }, go: function (x) { view = x; try { localStorage.setItem("cmcollab:plview:" + ID, x); } catch (e) { /* ignore */ } shell(); },
       ws: function () { const k = A.key(me.email); return { id: info.ws, area: info.area || wsInfo.area || "", isAdm: isAdm, meKey: k, canCreate: isAdm || wsInfo.owner === k }; },
       svc: function () { return svc; }, svcLoad: svcLoad };
   }

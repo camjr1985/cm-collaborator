@@ -340,7 +340,7 @@
       '<section class="rp-card"><h3>' + L("By level", "Distribuição por nível") + "</h3>" + seg(lvlParts(list), list.length) + legend(LEVEL_ORDER, LEVEL) +
       "<h3 class=\"mt\">" + L("Projects by unit (top 10)", "Projetos por unidade (top 10)") + "</h3>" + (ur.length ? hbars(ur, ur[0].n, "unit") : "") + "</section></div>" +
       (yearOf() && count(list, "level", UI("Estratégico")) ? '<section class="rp-card"><h3>' + L("Strategic results ", "Resultados estratégicos de ") + yearOf() + " · " + count(list, "level", UI("Estratégico")) + "</h3>" + projTable(list.filter(function (p) { return p.level === UI("Estratégico"); }), { island: true }) + "</section>" : "") +
-      yearView(list, f) +
+      (window.CMTickets ? window.CMTickets.card(A) : "") + yearView(list, f) +
       '<section class="rp-card"><h3>' + L("Portfolio by island", "Carteira por ilha") + "</h3>" + table + "</section>" +
       (filtered ? '<section class="rp-card"><h3>' + L("Projects in the filter", "Projetos no filtro") + " · " + list.length + "</h3>" + projTable(list, { island: true }) + "</section>" : "") +
       '<p class="pf-foot">' + L("Executive agenda: blockers, deadlines, capacity and decisions. Backlog is counted in the indicators; the detail by island leaves it out.", "Pauta executiva: bloqueios, prazos, capacidade e decisões. O backlog entra nos indicadores; o detalhe por ilha não inclui o backlog.") + "</p>";
@@ -429,6 +429,7 @@
     const sw = v.querySelector("#pfSw"); if (sw) sw.onchange = function () { location.href = "?id=" + encodeURIComponent(sw.value); };
     const cl = v.querySelector("[data-clear]"); if (cl) cl.onclick = function () { st.f = {}; rerender(); };
     const bl = v.querySelector("#pfBl"); if (bl) bl.onchange = function () { st.withBacklog = bl.checked; rerender(); };
+    v.querySelectorAll("[data-go-tk]").forEach(function (b) { b.onclick = function () { A.go("tickets"); window.scrollTo(0, 0); }; });
     v.querySelectorAll("[data-act]").forEach(function (b) { b.onclick = function () { const a = b.dataset.act; if (a === "import") importDialog(); else if (a === "newpf") newDialog(); else if (a === "compare") compareDialog(); else if (a === "csv") csv(); else if (a === "pdf") pdfDialog(); else if (a === "brand" && window.CMBrand) window.CMBrand.dialog(A); else if (a === "drawer") A.openDrawer(st.item); }; });
     v.querySelectorAll("[data-svc]").forEach(function (b) { b.onclick = function () { const val = b.dataset.svc || null; A.patch(st.item, { pfSvc: val }).then(function () { A.toast(val ? L("Classified as ", "Classificado como ") + SVC[val].n() : L("Back to project only", "Voltou a ser só projeto")); }); }; });
     const ns = v.querySelector("#pfNoteSave"); if (ns) ns.onclick = function () { A.patch(st.item, { pfNote: (document.getElementById("pfNote").value || "").trim() || null }).then(function () { A.toast(L("Next step saved", "Encaminhamento salvo")); }); };
@@ -453,12 +454,12 @@
   }
   /* ---------- A4 PDF (executive one page + one page per island) with optional watermark ---------- */
   const SLOTS_PDF = ["company", "project", "client", "vendor"];
-  function pdfDialog() {
+  function pdfDialog(only) {
     useBrand();
     const s = S(), w = s.wm || {}, isl = islands(projects());
     A.modal("<h2>" + IC("export", 18) + " " + L("Executive PDF (A4)", "PDF executivo (A4)") + '</h2><p class="muted small">' + L("The PDF is laid out on A4 pages. In the print window choose “Save as PDF”.", "O PDF é montado em páginas A4. Na janela de impressão, escolha “Salvar como PDF”.") + "</p>" +
       '<form class="pl-form" id="pfPdf"><div class="g2"><label>' + L("Orientation", "Orientação") + '<select name="orient"><option value="landscape"' + (s.orient !== "portrait" ? " selected" : "") + ">" + L("A4 landscape", "A4 paisagem") + '</option><option value="portrait"' + (s.orient === "portrait" ? " selected" : "") + ">" + L("A4 portrait", "A4 retrato") + "</option></select></label>" +
-      "<label>" + L("Pages", "Páginas") + '<select name="pages"><option value="all">' + L("Executive one page + each island", "One page executivo + cada ilha") + '</option><option value="macro">' + L("Executive one page only", "Só o one page executivo") + "</option>" + isl.map(function (n) { return '<option value="i:' + esc(n) + '">' + L("Only ", "Só ") + esc(n) + "</option>"; }).join("") + "</select></label></div>" +
+      "<label>" + L("Pages", "Páginas") + '<select name="pages"><option value="all">' + L("Executive one page + each island", "One page executivo + cada ilha") + '</option><option value="macro">' + L("Executive one page only", "Só o one page executivo") + "</option>" + (((A.data().settings || {}).tickets || {}).on ? '<option value="tickets"' + (only === "tickets" ? " selected" : "") + ">" + L("Tickets only", "Só os chamados") + "</option>" : "") + isl.map(function (n) { return '<option value="i:' + esc(n) + '">' + L("Only ", "Só ") + esc(n) + "</option>"; }).join("") + "</select></label></div>" +
       '<label class="chk"><input type="checkbox" name="filt"' + (Object.keys(st.f).some(function (k) { return st.f[k]; }) ? " checked" : "") + "> " + L("Apply the filters in use", "Aplicar os filtros em uso") + "</label>" +
       (BR && BR.c.dark ? '<label class="chk"><input type="checkbox" name="dark"' + (s.pdfDark ? " checked" : "") + "> " + L("Use the theme background (dark) in the PDF", "Usar o fundo do tema (escuro) no PDF") + "</label>" : "") +
       "<h3>" + L("Watermark", "Marca d'água") + '</h3><div class="g2"><label>' + L("Text (optional)", "Texto (opcional)") + '<input name="wmText" maxlength="60" value="' + esc(w.text || "") + '" placeholder="' + L("CONFIDENTIAL", "CONFIDENCIAL") + '"></label>' +
@@ -557,6 +558,7 @@
       const th = '<table class="dense yt"><colgroup><col><col style="width:24mm">' + new Array(13).join('<col style="width:' + (L4 ? 7 : 9.5) + 'mm">') + "</colgroup><thead><tr><th>" + L("Project", "Projeto") + " (GLPI)</th><th>" + L("Situation", "Estado") + "</th>" + Array.apply(null, Array(12)).map(function (_, m) { return '<th class="mc">' + esc(mName(m)) + "</th>"; }).join("") + "</tr></thead><tbody>";
       split(rows, L4 ? 232 : 152, L4 ? 232 : 152, 3.5, 1.5).forEach(function (c, i) { pages.push(hd((org ? org + " / " : "") + L("January to December ", "Janeiro a dezembro de ") + y + (i ? CONT : "")) + '<p class="ft" style="margin:0 0 2mm">' + L("✓ completed · × cancelled · ◆ planned due date · colour = current situation", "✓ concluído · × cancelado · ◆ prazo planejado · cor = situação atual") + "</p>" + th + c.join("") + "</tbody></table>"); });
     }
+    if (window.CMTickets && ["all", "macro", "tickets"].indexOf(o.pages) >= 0) window.CMTickets.pdf(A, { hd: function (t) { return hd(t); }, portrait: L4, T: T }).forEach(function (x) { pages.push(x); });
     const W = o.wm || {}, op = W.op == null ? 0.12 : W.op;
     let wm = "";
     if (W.text || W.img) {
@@ -804,5 +806,5 @@
     const ps = parse(rows, map); if (meta.year) ps.rows = ps.rows.filter(function (x) { return inYear(x, meta.year); });
     return apply(ps, { org: meta.org, ref: meta.ref, map: map, file: meta.file, year: meta.year });
   }
-  window.CMPortfolio = { render: render, importDialog: function (api) { A = api || A; importDialog(); }, importRows: function (rows, meta, api) { A = api || A; return importRows(rows, meta); }, _parse: parse, _sitFromState: sitFromState, pdfHtml: function (o, api) { A = api || A; return pdfHtml(o); }, reset: function () { st.island = null; st.item = null; st.f = {}; } };
+  window.CMPortfolio = { render: render, importDialog: function (api) { A = api || A; importDialog(); }, importRows: function (rows, meta, api) { A = api || A; return importRows(rows, meta); }, _parse: parse, _sitFromState: sitFromState, pdfDialog: function (api) { A = api || A; pdfDialog("tickets"); }, csvRows: csvRows, pdfHtml: function (o, api) { A = api || A; return pdfHtml(o); }, reset: function () { st.island = null; st.item = null; st.f = {}; } };
 })();
