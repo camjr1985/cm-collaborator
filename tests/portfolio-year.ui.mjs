@@ -1,0 +1,55 @@
+/* Planning · Portfolio by year (January to December), cancelled projects and raw GLPI CSV – UI test with synthetic data.
+ * Run: python3 -m http.server 8765 (repo root) & PW=… node tests/portfolio-year.ui.mjs   (CSV=/path/export.csv tests a real export too) */
+import fs from "node:fs";
+const PW = process.env.PW || "playwright";
+const { chromium, devices } = await import(PW + "/index.mjs").catch(() => import("playwright"));
+const BASE = process.env.BASE || "http://localhost:8765", SHOTS = process.env.SHOTS || "/tmp/pfy"; fs.mkdirSync(SHOTS, { recursive: true });
+const MOCK = fs.readFileSync(new URL("./mock-firebase.js", import.meta.url), "utf8"), STUB = MOCK + fs.readFileSync(new URL("./site-root.ui.mjs", import.meta.url), "utf8").split("const SDK_STUB = MOCK + `")[1].split("`;")[0], U = "admin@cm.test", K = U.replace(/\./g, ",");
+const H = ["Nome", "Plug-ins - Projeto - Localização", "Estado", "Percentual finalizado", "Grupo gerente", "Última atualização", "Data planejada para começo", "Data real do começo", "Data planejada para fim", "Data real de fim", "Plug-ins - Projeto - Nível"];
+const R = [
+  ["A (1)", "U1", "ENCERRADO", "%100", "4 - PROJETOS", "30-03-2026 10:00", "10-01-2026 12:00", "12-01-2026 12:00", "31-03-2026 12:00", "29-03-2026 12:00", "Estratégico"],
+  ["B (2)", "U1", "CANCELADO", "%30", "2 - PROTHEUS ERP", "07-04-2026 10:00", "", "", "", "06-04-2026 12:00", "Tático"],
+  ["C (3)", "U2", "PROCESSANDO", "%40", "2 - PROTHEUS ERP", "07-10-2026 10:00", "01-09-2026 12:00", "01-09-2026 12:00", "31-12-2026 12:00", "", "Operacional"],
+  ["D (4)", "U2", "ENCERRADO", "%0", "1 - INFRAESTRUTURA", "27-10-2026 08:00", "", "", "", "", "Operacional"],
+  ["E (5)", "U2", "ENCERRADO", "%100", "1 - INFRAESTRUTURA", "27-10-2026 08:00", "", "", "", "15-05-2025 12:00", "Operacional"],
+  ["F (6)", "U2", "BACKLOG", "%0", "1 - INFRAESTRUTURA", "27-10-2026 08:00", "", "", "", "", "Operacional"]];
+const CSV = [H, ...R].map((r) => r.map((x) => '"' + x + '"').join(";")).join("\r\n");
+const SEED = { admins: { [K]: true }, workspaces: { ws1: { info: { name: "WS", owner: K, ownerEmail: U } } }, planning: { p1: { info: { ws: "ws1", title: "P", method: "hybrid" }, data: { settings: { prefix: "P", seq: 0, portfolio: { on: true, org: "ORG" } } } } } };
+let bad = 0; const errors = [], check = (c, m) => { console.log((c ? "  ✓ " : "  ✗ ") + m); if (!c) bad++; };
+const b = await chromium.launch();
+async function open(dev, db) {
+  const ctx = await b.newContext(dev ? { ...devices[dev], locale: "pt-BR" } : { viewport: { width: 1366, height: 860 }, locale: "pt-BR" });
+  await ctx.route(/gstatic\.com\/firebasejs\//, (r) => r.fulfill({ contentType: "text/javascript", body: "" }));
+  await ctx.route(/firebase-app-compat\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: MOCK }));
+  await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ contentType: "text/css", body: "" }));
+  await ctx.route(/\/assets\/js\/mfa\/sdk\.mjs/, (r) => r.fulfill({ contentType: "text/javascript", body: STUB }));
+  await ctx.addInitScript(([u, s]) => { if (!localStorage.getItem("mockdb")) localStorage.setItem("mockdb", JSON.stringify(s)); localStorage.setItem("mockuser", u); localStorage.setItem("cmcollab:lang", "pt"); }, [U, db || SEED]);
+  const p = await ctx.newPage(); p.on("pageerror", (e) => errors.push(e.message)); p.on("console", (m) => { if (m.type() === "error" && !/net::ERR|favicon/.test(m.text())) errors.push(m.text()); });
+  await p.goto(BASE + "/planning/?id=p1"); await p.waitForSelector(".pf", { timeout: 9000 }).catch(async (e) => { console.log(errors, (await p.textContent("body")).slice(0, 300)); throw e; }); return p;
+}
+const tiles = (p) => p.$$eval(".pf-tiles:not(.small) .pf-tile", (t) => Object.fromEntries(t.map((x) => [x.querySelector(".pf-tl").textContent, +x.querySelector("b").textContent])));
+const noH = async (p, l) => check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), l + ": sem rolagem horizontal");
+async function run(name, csv, want) {
+  const p = await open();
+  await p.click('[data-act="import"]'); await p.fill("#pfImp [name=ref]", "2026-12-22"); await p.fill("#pfImp [name=year]", "2026");
+  await p.setInputFiles("#pfImp input[type=file]", { name: "x.csv", mimeType: "text/csv", buffer: Buffer.from(csv) });
+  await p.waitForSelector(".pf-prev"); await p.click("#pfGo"); await p.waitForSelector("#pfYear", { timeout: 6000 }).catch(async (e) => { console.log(errors, (await p.locator("#pfImp").textContent().catch(() => "")).slice(0, 900), await p.evaluate(() => JSON.stringify(JSON.parse(localStorage.mockdb).planning).slice(0, 900))); throw e; }); await p.waitForTimeout(300);
+  const t = await tiles(p); console.log(name, JSON.stringify(t)); if (want) check(JSON.stringify(t) === JSON.stringify(want), "cartões");
+  const sum = await p.$$eval(".pf-ys tbody tr", (r) => r.map((x) => [...x.cells].map((c) => c.textContent).join("|"))); console.log(sum.join("\n"));
+  await noH(p, name + " macro"); await p.screenshot({ path: SHOTS + "/" + name + "-macro.png", fullPage: true });
+  const html = await p.evaluate(() => window.CMPortfolio.pdfHtml({ orient: "landscape", pages: "all", wm: {} }));
+  const pp = await p.context().newPage(); await pp.setContent(html); fs.writeFileSync(SHOTS + "/" + name + ".pdf", await pp.pdf({ preferCSSPageSize: true, printBackground: true }));
+  check(await pp.evaluate(() => [...document.querySelectorAll(".pg")].every((g) => g.querySelector(".ct").getBoundingClientRect().bottom <= g.getBoundingClientRect().bottom)), name + ": PDF sem conteúdo cortado"); await pp.close();
+  return { p, sum };
+}
+const { p, sum } = await run("sint", CSV, { Total: 5, "Em andamento": 1, Bloqueado: 0, Backlog: 1, "Concluído": 2, Cancelado: 1, "Estratégico": 1, "Tático": 1, Operacional: 3 });
+check(sum[0].startsWith("Iniciados|1|") && sum[2].split("|")[3] === "1" && sum[3].split("|")[4] === "1", "iniciado em jan, concluído em mar, cancelado em abr");
+check(sum[1] === "Ativos no mês|1|1|1|1|–|–|–|–|1|1|1|1|–", "ativos por mês");
+check(await p.locator("text=E (5)").count() === 0, "encerrado em 2025 fica fora");
+await p.click('.pf-ycol[data-f="closeM=2026-03"]'); await p.waitForTimeout(150); check((await tiles(p)).Total === 1, "clicar em março filtra");
+await p.click("[data-clear]"); await p.click('.pf-yt tr.grp[data-island="Sistemas"]'); await p.waitForTimeout(150); check((await tiles(p)).Total === 2 && await p.locator("#pfYear").count() === 1, "drill-down na ilha");
+await p.click('.pf-yt tr[data-open]:has-text("C (3)")'); await p.waitForSelector(".pf-kv"); check(/Em andamento/.test(await p.textContent(".pf-kv")) && /31\/12\/2026/.test(await p.textContent(".pf-kv")), "drill-down no projeto, com datas do GLPI");
+const db = await p.evaluate(() => JSON.parse(localStorage.getItem("mockdb"))); await p.close();
+const m = await open("iPhone 13", db); await m.waitForSelector("#pfYear"); await noH(m, "iPhone macro"); await m.close();
+if (process.env.CSV) { const r = await run("real", fs.readFileSync(process.env.CSV, "utf8")); await r.p.click('.pf-yt tr.grp >> nth=3'); await r.p.waitForTimeout(150); await noH(r.p, "ilha"); await r.p.screenshot({ path: SHOTS + "/real-ilha.png", fullPage: true }); await r.p.close(); }
+await b.close(); check(!errors.length, "zero erro no console " + errors.slice(0, 3).join(" | ")); process.exit(bad ? 1 : 0);

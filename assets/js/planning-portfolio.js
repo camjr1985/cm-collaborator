@@ -14,12 +14,16 @@
 
   /* palette validated with the dataviz checker (light surface): situation = categorical, level = one-hue sequential */
   const SIT = {
-    doing: { c: "#2563eb", ink: "#fff", n: function () { return L("In progress", "Processando"); } },
+    doing: { c: "#2563eb", ink: "#fff", n: function () { return L("In progress", "Em andamento"); } },
     blocked: { c: "#d1344a", ink: "#fff", n: function () { return L("Blocked", "Bloqueado"); } },
     backlog: { c: "#e8a020", ink: "#3b2a00", n: function () { return UI("Backlog"); } },
-    done: { c: "#1b7f4b", ink: "#fff", n: function () { return L("Done", "Concluído"); } }
+    done: { c: "#1b7f4b", ink: "#fff", n: function () { return L("Done", "Concluído"); } },
+    cancelled: { c: "#6b7280", ink: "#fff", n: function () { return L("Cancelled", "Cancelado"); } }
   };
-  const SIT_ORDER = ["doing", "blocked", "backlog", "done"];
+  const SIT_ORDER = ["doing", "blocked", "backlog", "done", "cancelled"];
+  /* closed situations only show up when the portfolio has them */
+  function sitsIn(list) { return SIT_ORDER.filter(function (k) { return (k !== "done" && k !== "cancelled") || count(list, "sit", k); }); }
+  function isOpen(p) { return p.sit === "doing" || p.sit === "blocked"; }
   const LEVEL = {
     "Estratégico": { c: "#1e3a6e", ink: "#fff", n: function () { return L("Strategic", "Estratégico"); } },
     "Tático": { c: "#4f7fc0", ink: "#fff", n: function () { return L("Tactical", "Tático"); } },
@@ -49,7 +53,7 @@
     const P = c || { doing: "#2563eb", blocked: "#d1344a", backlog: "#e8a020", l1: "#1e3a6e", l2: "#4f7fc0", l3: "#a9bfdf" };
     SIT.doing.c = P.doing; SIT.blocked.c = P.blocked; SIT.backlog.c = P.backlog;
     LEVEL[UI("Estratégico")].c = P.l1; LEVEL[UI("Tático")].c = P.l2; LEVEL[UI("Operacional")].c = P.l3;
-    [SIT.doing, SIT.blocked, SIT.backlog, SIT.done, LEVEL[UI("Estratégico")], LEVEL[UI("Tático")], LEVEL[UI("Operacional")]].forEach(function (x) { x.ink = ink(x.c); });
+    [SIT.doing, SIT.blocked, SIT.backlog, SIT.done, SIT.cancelled, LEVEL[UI("Estratégico")], LEVEL[UI("Tático")], LEVEL[UI("Operacional")]].forEach(function (x) { x.ink = ink(x.c); });
   }
   /* text colour for a series colour on a surface: the colour itself when readable, otherwise the theme's text */
   function tcol(col, surf) {
@@ -72,6 +76,7 @@
   /* ---------- model ---------- */
   function sitOf(it) {
     const s = A.statusOf(it) || {};
+    if (s.id === "cancelled") return "cancelled";
     if (s.cat === "done") return "done";
     if (s.id === "blocked" || /bloque|block|imped/i.test(s.name || "")) return "blocked";
     if (s.cat === "todo") return "backlog";
@@ -96,7 +101,7 @@
       const p = i.parent && D[i.parent]; return !!(p && p.pfIsland);
     }).map(function (i) {
       const sit = sitOf(i);
-      return { it: i, id: i.id, title: i.title, island: islandOf(i), sit: sit, level: (i.pf && i.pf.level) || UI("Operacional"), unit: (i.pf && i.pf.unit) || "—", prio: (i.pf && i.pf.prio) || "—", svc: i.pfSvc || "", att: attOf(i, sit), progress: Number(i.progress) || 0, end: i.end || "", start: i.start || "", gid: i.pf && i.pf.id };
+      return { it: i, id: i.id, title: i.title, island: islandOf(i), sit: sit, level: (i.pf && i.pf.level) || UI("Operacional"), unit: (i.pf && i.pf.unit) || "—", prio: (i.pf && i.pf.prio) || "—", svc: i.pfSvc || "", att: attOf(i, sit), progress: Number(i.progress) || 0, end: i.end || "", start: i.start || "", gid: i.pf && i.pf.id, rs: (i.pf && i.pf.realStart) || "", re: (i.pf && i.pf.realEnd) || "", closeM: (sit === "done" || sit === "cancelled") && i.pf && i.pf.realEnd ? i.pf.realEnd.slice(0, 7) : "" };
     });
   }
   function islands(list) {
@@ -168,17 +173,74 @@
       opt("prio", L("Priority", "Prioridade"), uniq("prio")) +
       opt("svc", L("Classification", "Classificação"), Object.keys(SVC).map(function (k) { return [k, SVC[k].n()]; }).concat([["_none", L("Project only", "Só projeto")]])) +
       opt("att", L("Attention", "Atenção"), [["_any", L("Any alert", "Qualquer alerta")]].concat(Object.keys(ATT).map(function (k) { return [k, ATT[k].n()]; }))) +
+      (yearOf() ? opt("closeM", L("Closed in", "Encerrado em"), Array.apply(null, Array(12)).map(function (_, m) { return [mKey(yearOf(), m), mName(m, true)]; })) : "") +
       (any ? '<button class="pl-btn sm" data-clear>' + L("Clear filters", "Limpar filtros") + "</button>" : "") + "</div>";
   }
   function projTable(list, opts) {
     opts = opts || {};
     if (!list.length) return '<p class="muted small">' + L("No projects for these filters.", "Nenhum projeto para estes filtros.") + "</p>";
-    const lo = { "Estratégico": 0, "Tático": 1, "Operacional": 2 }, so = { doing: 0, blocked: 1, backlog: 2, done: 3 };
+    const lo = { "Estratégico": 0, "Tático": 1, "Operacional": 2 }, so = { doing: 0, blocked: 1, backlog: 2, done: 3, cancelled: 4 };
     list = list.slice().sort(function (a, b) { return (lo[a.level] - lo[b.level]) || (so[a.sit] - so[b.sit]) || a.title.localeCompare(b.title); });
     return '<div class="rp-tw"><table class="rp-t pf-t"><thead><tr><th>' + L("Project", "Projeto") + " (GLPI)</th>" + (opts.island ? "<th>" + L("Island", "Ilha") + "</th>" : "") + "<th>" + L("Level", "Nível") + "</th><th>" + L("Situation", "Estado") + "</th><th>" + L("Progress", "Avanço") + "</th><th>" + L("Due", "Prazo") + "</th><th>" + L("Attention", "Atenção") + "</th><th>" + L("Classification", "Classificação") + "</th><th>" + L("Next step", "Encaminhamento") + "</th></tr></thead><tbody>" +
       list.map(function (p) {
         return '<tr data-open="' + esc(p.id) + '" tabindex="0"><td class="pf-name">' + esc(p.title) + '<small>' + esc(p.unit) + "</small></td>" + (opts.island ? "<td>" + esc(p.island) + "</td>" : "") + '<td><span class="pf-lvl">' + esc((LEVEL[p.level] || { n: function () { return p.level; } }).n()) + "</span></td><td>" + sitCell(p.sit) + '</td><td class="num"><span class="pf-prog"><i style="width:' + p.progress + '%"></i></span>' + p.progress + "%</td><td class=\"num\">" + fmtD(p.end) + "</td><td>" + attCell(p.att) + "</td><td>" + svcCell(p.svc) + '</td><td class="pf-note">' + esc(p.it.pfNote || "") + "</td></tr>";
       }).join("") + "</tbody></table></div>";
+  }
+
+  /* ---------- year, January to December (settings.portfolio.year) ---------- */
+  function yearOf() { return Number(S().year) || 0; }
+  function mName(m, long) { return new Date(Date.UTC(2000, m, 1)).toLocaleDateString(window.MB_LOCALE || (PT ? "pt-BR" : "en-GB"), { month: long ? "long" : "short", timeZone: "UTC" }).replace(".", ""); }
+  function mKey(y, m) { return y + "-" + ("0" + (m + 1)).slice(-2); }
+  /* span of a project: actual start (else planned) → actual end, or the reference date while it is open. null = no dates in the source */
+  function spanOf(p) {
+    const closed = p.sit === "done" || p.sit === "cancelled";
+    if (p.sit === "backlog") return null;
+    let a = p.rs || p.start, b = closed ? p.re : (S().ref || today());
+    if (!b || (!a && !closed)) return null;
+    if (!a || a > b) a = b;
+    return { a: a.slice(0, 7), b: b.slice(0, 7), closed: closed, due: closed ? "" : p.end.slice(0, 7) };
+  }
+  function yearStats(list, y) {
+    const out = []; for (let m = 0; m < 12; m++) out.push({ start: 0, active: 0, done: 0, cancelled: 0 });
+    list.forEach(function (p) { const sp = spanOf(p); if (!sp) return;
+      for (let m = 0; m < 12; m++) { const k = mKey(y, m), o = out[m]; if (sp.a <= k && sp.b >= k) o.active++; if ((p.rs || p.start) && sp.a === k) o.start++; if (sp.closed && sp.b === k) o[p.sit]++; } });
+    return out;
+  }
+  function yearRows(Y) { return [["start", L("Started", "Iniciados")], ["active", L("Active in the month", "Ativos no mês")], ["done", L("Completed", "Concluídos")], ["cancelled", L("Cancelled ", "Cancelados")]].map(function (r) { return { k: r[0], n: r[1], v: Y.map(function (o) { return o[r[0]]; }) }; }); }
+  function yearChart(Y, y, f) {
+    const max = Math.max.apply(null, Y.map(function (o) { return o.done + o.cancelled; }).concat([1]));
+    return '<div class="pf-yc">' + Y.map(function (o, m) {
+      const n = o.done + o.cancelled, k = mKey(y, m), t = mName(m, true) + ": " + o.done + " " + L("completed", "concluídos") + ", " + o.cancelled + " " + L("cancelled", "cancelados"), bar = function (s) { return o[s] ? '<i style="height:' + o[s] / max * 100 + "%;background:" + SIT[s].c + '"></i>' : ""; };
+      return '<button class="pf-ycol' + (f && f.closeM === k ? " on" : "") + '" data-f="closeM=' + k + '" data-tip="' + esc(t) + '" aria-label="' + esc(t) + '"><b>' + (n || "") + '</b><span class="b">' + bar("cancelled") + bar("done") + '</span><span class="m">' + esc(mName(m)) + "</span></button>";
+    }).join("") + "</div>" + legend(["done", "cancelled"], SIT);
+  }
+  function yearCells(p, y) {
+    const sp = spanOf(p);
+    if (!sp) return '<td class="nod" colspan="12">' + (p.sit === "backlog" ? L("Backlog, not started", "Backlog, não iniciado") : L("No dates in GLPI", "Sem datas no GLPI")) + "</td>";
+    let h = "";
+    for (let m = 0; m < 12; m++) {
+      const k = mKey(y, m), on = sp.a <= k && sp.b >= k, end = sp.closed && sp.b === k, due = sp.due === k;
+      const mark = end ? (p.sit === "done" ? "✓" : "×") : due ? "◆" : "";
+      const tip = mName(m, true) + ": " + (end ? SIT[p.sit].n() + " " + fmtLong(p.re) : (on ? (sp.closed ? L("Active", "Ativo") : SIT[p.sit].n()) : L("Not active", "Sem atividade")) + (due ? " · " + L("due ", "prazo ") + fmtLong(p.end) : ""));
+      h += '<td class="mc" data-tip="' + esc(tip) + '">' + (on || due ? '<i style="' + (on ? "background:" + SIT[p.sit].c + ";color:" + SIT[p.sit].ink : "") + '">' + mark + "</i>" : "") + "</td>";
+    }
+    return h;
+  }
+  function yearView(list, f) {
+    const y = yearOf(); if (!y) return "";
+    const Y = yearStats(list, y), lo = { "Estratégico": 0, "Tático": 1, "Operacional": 2 }, sum = function (a) { return a.reduce(function (x, z) { return x + z; }, 0); };
+    const undated = list.filter(function (p) { return (p.sit === "done" || p.sit === "cancelled") && !p.re; }).length;
+    const ths = Y.map(function (o, m) { return '<th class="mc">' + esc(mName(m)) + "</th>"; }).join("");
+    const body = islands(list).map(function (n) {
+      const s = list.filter(function (p) { return p.island === n; }).sort(function (a, b) { const A1 = spanOf(a), B1 = spanOf(b); return (A1 ? 0 : 1) - (B1 ? 0 : 1) || (A1 && B1 ? A1.a.localeCompare(B1.a) || A1.b.localeCompare(B1.b) : 0) || (lo[a.level] - lo[b.level]) || a.title.localeCompare(b.title); });
+      return '<tr class="grp" data-island="' + esc(n) + '" tabindex="0"><td colspan="14"><b>' + esc(n) + "</b> · " + s.length + " " + L("projects", "projetos") + " · " + count(s, "sit", "done") + " " + L("completed", "concluídos") + "</td></tr>" +
+        s.map(function (p) { return '<tr data-open="' + esc(p.id) + '" tabindex="0"><td class="pf-name">' + esc(p.title) + "<small>" + esc(p.unit) + " · " + esc((LEVEL[p.level] || { n: function () { return p.level; } }).n()) + "</small></td><td>" + sitCell(p.sit) + "</td>" + yearCells(p, y) + "</tr>"; }).join("");
+    }).join("");
+    return '<section class="rp-card" id="pfYear"><h3>' + L("Results by month · ", "Resultados mês a mês · ") + y + '</h3><p class="muted small">' + L("Projects closed in each month. Click a month to filter.", "Projetos encerrados em cada mês. Clique num mês para filtrar.") + "</p>" + yearChart(Y, y, f) +
+      '<div class="rp-tw mt"><table class="rp-t pf-t pf-ys"><thead><tr><th>' + L("Indicator", "Indicador") + "</th>" + ths + '<th class="mc">Total</th></tr></thead><tbody>' + yearRows(Y).map(function (r) { return "<tr><td>" + esc(r.n) + "</td>" + r.v.map(function (v) { return '<td class="mc num">' + (v || "–") + "</td>"; }).join("") + '<td class="mc num"><b>' + (r.k === "active" ? "–" : sum(r.v)) + "</b></td></tr>"; }).join("") + "</tbody></table></div>" +
+      (undated ? '<p class="pf-foot">' + undated + " " + L("closed projects have no actual end date in GLPI: they count in the totals above, not in a month.", "projetos encerrados ou cancelados estão sem data real de fim no GLPI: contam nos totais do topo, mas não em um mês.") + "</p>" : "") + "</section>" +
+      '<section class="rp-card"><h3>' + L("Projects from January to December ", "Projetos de janeiro a dezembro de ") + y + " · " + list.length + '</h3><p class="muted small">' + L("Click a project to open it. ✓ completed · × cancelled · ◆ planned due date.", "Clique no projeto para abrir o detalhe. ✓ concluído · × cancelado · ◆ prazo planejado.") + "</p>" + legend(sitsIn(list).filter(function (k) { return k !== "backlog"; }), SIT) +
+      '<div class="rp-tw pf-yw"><table class="rp-t pf-t pf-yt"><thead><tr><th>' + L("Project", "Projeto") + " (GLPI)</th><th>" + L("Situation", "Estado") + "</th>" + ths + "</tr></thead><tbody>" + body + "</tbody></table></div></section>";
   }
 
   /* ---------- views ---------- */
@@ -193,7 +255,7 @@
     const f = st.f, isl = islands(all);
     const tiles = '<div class="pf-tiles">' +
       tile(L("Total", "Total"), list.length, "var(--ink)", "", false) +
-      SIT_ORDER.filter(function (k) { return k !== "done" || count(list, "sit", "done"); }).map(function (k) { return tile(SIT[k].n(), count(list, "sit", k), tcol(SIT[k].c), "sit=" + k, f.sit === k); }).join("") +
+      sitsIn(list).map(function (k) { return tile(SIT[k].n(), count(list, "sit", k), tcol(SIT[k].c), "sit=" + k, f.sit === k); }).join("") +
       LEVEL_ORDER.map(function (k) { return tile(LEVEL[k].n(), count(list, "level", k), tcol(LEVEL[k].c), "level=" + k, f.level === k); }).join("") + "</div>";
     const att = '<div class="pf-tiles small">' + Object.keys(ATT).filter(function (k) { return k !== "blocked"; }).map(function (k) { return tile(ATT[k].n(), count(list, "att", k), tcol(ATT[k].cls === "bad" ? SIT.blocked.c : SIT.backlog.c, BR && BR.c.dark ? BR.c.card : "#f6f8fc"), "att=" + k, f.att === k); }).join("") +
       Object.keys(SVC).map(function (k) { return tile(SVC[k].n(), count(list, "svc", k), tcol("#0f766e", BR && BR.c.dark ? BR.c.card : "#f6f8fc"), "svc=" + k, f.svc === k); }).join("") + "</div>";
@@ -204,14 +266,17 @@
     }).join("") + "</div>";
     const units = {}; list.forEach(function (p) { units[p.unit] = (units[p.unit] || 0) + 1; });
     const ur = Object.keys(units).map(function (k) { return { k: k, n: units[k] }; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 10);
-    const table = '<div class="rp-tw"><table class="rp-t pf-t"><thead><tr><th>' + L("Island", "Ilha") + UI("</th><th>Total</th><th>") + SIT.doing.n() + "</th><th>" + L("Blocked", "Bloqueados") + UI("</th><th>Backlog</th><th>") + L("Strategic", "Estratégicos") + "</th><th>" + L("Tactical", "Táticos") + "</th><th>" + L("Operational", "Operacionais") + "</th><th>" + L("Overdue", "Prazo vencido") + "</th></tr></thead><tbody>" +
-      isl.map(function (n) { const s = list.filter(function (p) { return p.island === n; }); return '<tr data-island="' + esc(n) + '" tabindex="0"><td class="pf-name">' + esc(n) + "</td>" + [s.length, count(s, "sit", "doing"), count(s, "sit", "blocked"), count(s, "sit", "backlog"), count(s, "level", UI("Estratégico")), count(s, "level", UI("Tático")), count(s, "level", UI("Operacional")), count(s, "att", "late")].map(function (x) { return '<td class="num">' + x + "</td>"; }).join("") + "</tr>"; }).join("") +
-      '<tr class="tot"><td>TOTAL</td>' + [list.length, count(list, "sit", "doing"), count(list, "sit", "blocked"), count(list, "sit", "backlog"), count(list, "level", UI("Estratégico")), count(list, "level", UI("Tático")), count(list, "level", UI("Operacional")), count(list, "att", "late")].map(function (x) { return '<td class="num">' + x + "</td>"; }).join("") + "</tr></tbody></table></div>";
+    const cl = ["done", "cancelled"].filter(function (k) { return count(list, "sit", k); }), CLH = cl.map(function (k) { return SIT[k].n() + "</th><th>"; }).join("");
+    const table = '<div class="rp-tw"><table class="rp-t pf-t"><thead><tr><th>' + L("Island", "Ilha") + UI("</th><th>Total</th><th>") + SIT.doing.n() + "</th><th>" + L("Blocked", "Bloqueados") + UI("</th><th>Backlog</th><th>") + CLH + L("Strategic", "Estratégicos") + "</th><th>" + L("Tactical", "Táticos") + "</th><th>" + L("Operational", "Operacionais") + "</th><th>" + L("Overdue", "Prazo vencido") + "</th></tr></thead><tbody>" +
+      isl.map(function (n) { const s = list.filter(function (p) { return p.island === n; }); return '<tr data-island="' + esc(n) + '" tabindex="0"><td class="pf-name">' + esc(n) + "</td>" + [s.length, count(s, "sit", "doing"), count(s, "sit", "blocked"), count(s, "sit", "backlog")].concat(cl.map(function (k) { return count(s, "sit", k); }), [count(s, "level", UI("Estratégico")), count(s, "level", UI("Tático")), count(s, "level", UI("Operacional")), count(s, "att", "late")]).map(function (x) { return '<td class="num">' + x + "</td>"; }).join("") + "</tr>"; }).join("") +
+      '<tr class="tot"><td>TOTAL</td>' + [list.length, count(list, "sit", "doing"), count(list, "sit", "blocked"), count(list, "sit", "backlog")].concat(cl.map(function (k) { return count(list, "sit", k); }), [count(list, "level", UI("Estratégico")), count(list, "level", UI("Tático")), count(list, "level", UI("Operacional")), count(list, "att", "late")]).map(function (x) { return '<td class="num">' + x + "</td>"; }).join("") + "</tr></tbody></table></div>";
     const filtered = Object.keys(f).some(function (k) { return f[k]; });
     return head(esc(org ? org + " / " : "") + L("Executive portfolio", "Portfólio executivo"), subline(), actions()) + filterBar(all) + tiles + att +
-      '<div class="pf-grid"><section class="rp-card"><h3>' + L("By island and situation", "Distribuição por ilha e situação") + '</h3><p class="muted small">' + L("Click an island to drill down; click a colour to filter.", "Clique na ilha para detalhar; clique numa cor para filtrar.") + "</p>" + bars + legend(SIT_ORDER.filter(function (k) { return k !== "done" || count(list, "sit", "done"); }), SIT) + "</section>" +
+      '<div class="pf-grid"><section class="rp-card"><h3>' + L("By island and situation", "Distribuição por ilha e situação") + '</h3><p class="muted small">' + L("Click an island to drill down; click a colour to filter.", "Clique na ilha para detalhar; clique numa cor para filtrar.") + "</p>" + bars + legend(sitsIn(list), SIT) + "</section>" +
       '<section class="rp-card"><h3>' + L("By level", "Distribuição por nível") + "</h3>" + seg(lvlParts(list), list.length) + legend(LEVEL_ORDER, LEVEL) +
       "<h3 class=\"mt\">" + L("Projects by unit (top 10)", "Projetos por unidade (top 10)") + "</h3>" + (ur.length ? hbars(ur, ur[0].n, "unit") : "") + "</section></div>" +
+      (yearOf() && count(list, "level", UI("Estratégico")) ? '<section class="rp-card"><h3>' + L("Strategic results ", "Resultados estratégicos de ") + yearOf() + " · " + count(list, "level", UI("Estratégico")) + "</h3>" + projTable(list.filter(function (p) { return p.level === UI("Estratégico"); }), { island: true }) + "</section>" : "") +
+      yearView(list, f) +
       '<section class="rp-card"><h3>' + L("Portfolio by island", "Carteira por ilha") + "</h3>" + table + "</section>" +
       (filtered ? '<section class="rp-card"><h3>' + L("Projects in the filter", "Projetos no filtro") + " · " + list.length + "</h3>" + projTable(list, { island: true }) + "</section>" : "") +
       '<p class="pf-foot">' + L("Executive agenda: blockers, deadlines, capacity and decisions. Backlog is counted in the indicators; the detail by island leaves it out.", "Pauta executiva: bloqueios, prazos, capacidade e decisões. O backlog entra nos indicadores; o detalhe por ilha não inclui o backlog.") + "</p>";
@@ -221,12 +286,12 @@
     const sub = all.filter(function (p) { return p.island === st.island; }), list = sub.filter(function (p) { return pass(p); }), f = st.f;
     const disc = list.filter(function (p) { return st.withBacklog || p.sit !== "backlog"; });
     const tiles = '<div class="pf-tiles">' + tile(UI("Total"), list.length, "var(--ink)", "", false) +
-      SIT_ORDER.filter(function (k) { return k !== "done" || count(list, "sit", "done"); }).map(function (k) { return tile(SIT[k].n(), count(list, "sit", k), tcol(SIT[k].c), "sit=" + k, f.sit === k); }).join("") +
+      sitsIn(list).map(function (k) { return tile(SIT[k].n(), count(list, "sit", k), tcol(SIT[k].c), "sit=" + k, f.sit === k); }).join("") +
       LEVEL_ORDER.map(function (k) { return tile(LEVEL[k].n(), count(list, "level", k), tcol(LEVEL[k].c), "level=" + k, f.level === k); }).join("") + "</div>";
     return head(esc((org ? org + " / " : "") + st.island), subline(), actions()) + filterBar(sub) + tiles +
-      '<div class="pf-grid"><section class="rp-card"><h3>' + L("Situation", "Situação da carteira") + "</h3>" + seg(sitParts(list), list.length) + legend(SIT_ORDER.filter(function (k) { return k !== "done" || count(list, "sit", "done"); }), SIT) + "</section>" +
-      '<section class="rp-card"><h3>' + L("By level", "Distribuição por nível") + "</h3>" + seg(lvlParts(list), list.length) + legend(LEVEL_ORDER, LEVEL) + "</section></div>" +
-      '<section class="rp-card"><div class="pf-sum"><b>' + L("Under discussion: ", "Carteira em discussão: ") + list.filter(function (p) { return p.sit !== "backlog"; }).length + "</b> · " + L("Overdue: ", "Prazo vencido: ") + count(list, "att", "late") + " · " + L("In progress without a due date: ", "Em execução sem prazo: ") + count(list, "att", "nodate") +
+      '<div class="pf-grid"><section class="rp-card"><h3>' + L("Situation", "Situação da carteira") + "</h3>" + seg(sitParts(list), list.length) + legend(sitsIn(list), SIT) + "</section>" +
+      '<section class="rp-card"><h3>' + L("By level", "Distribuição por nível") + "</h3>" + seg(lvlParts(list), list.length) + legend(LEVEL_ORDER, LEVEL) + "</section></div>" + yearView(list, f) +
+      '<section class="rp-card"><div class="pf-sum"><b>' + L("Under discussion: ", "Carteira em discussão: ") + list.filter(isOpen).length + "</b> · " + L("Overdue: ", "Prazo vencido: ") + count(list, "att", "late") + " · " + L("In progress without a due date: ", "Em execução sem prazo: ") + count(list, "att", "nodate") +
       '<label class="chk"><input type="checkbox" id="pfBl"' + (st.withBacklog ? " checked" : "") + "> " + L("Include the backlog", "Incluir o backlog") + "</label></div>" + projTable(disc) + '<p class="pf-foot">' + L("Next step: record the decision, owner and date. The GLPI state is not the project's health.", "Encaminhamento: registrar decisão, responsável e prazo. Estado cadastrado não equivale à saúde do projeto.") + "</p></section>";
   }
   function itsmPanel(p) {
@@ -255,7 +320,7 @@
       kv("ID GLPI", esc(pf.id || "")) + kv(L("Island", "Ilha"), esc(p.island)) + kv(L("Unit", "Unidade"), esc(p.unit)) + kv(L("Level", "Nível"), esc((LEVEL[p.level] || { n: function () { return p.level; } }).n())) +
       kv(L("Situation", "Estado"), sitCell(p.sit)) + kv(L("Attention", "Atenção"), attCell(p.att) || "—") + kv(L("Priority", "Prioridade"), esc(p.prio)) + kv(L("Type", "Tipo"), esc(pf.gtype || "")) +
       kv(L("Manager group", "Grupo gerente"), esc(pf.group || "")) + kv(L("Approach", "Abordagem"), esc(pf.approach || "")) + kv(L("Important / urgent", "Importante / urgente"), esc((pf.imp || "—") + " / " + (pf.urg || "—"))) +
-      kv(L("Planned start", "Início planejado"), fmtLong(it.start)) + kv(L("Planned end", "Fim planejado"), fmtLong(it.end)) + kv(L("Actual start", "Início real"), fmtLong(pf.realStart)) + kv(L("Actual end", "Fim real"), fmtLong(pf.realEnd)) +
+      kv(L("Planned start", "Início planejado"), fmtLong(it.start)) + kv(L("Planned end", "Fim planejado"), fmtLong(it.end)) + kv(L("Actual start", "Início real"), fmtLong(pf.realStart)) + kv(L("Actual end", "Fim real"), fmtLong(pf.realEnd)) + (pf.resp ? kv(L("Customer owner", "Responsável do cliente"), esc(pf.resp)) : "") +
       '</div><div class="pf-progress"><span>' + L("Progress", "Avanço") + " · " + p.progress + '%</span><span class="pf-prog big"><i style="width:' + p.progress + '%"></i></span></div></section>' +
       '<section class="rp-card"><h3>' + L("Classification and ITSM", "Classificação e ITSM") + '</h3><div class="pf-svcpick" role="group">' +
       Object.keys(SVC).map(function (k) { return '<button class="' + (p.svc === k ? "on" : "") + '" data-svc="' + k + '"' + (ed ? "" : " disabled") + ">" + IC(SVC[k].ic, 15) + " " + esc(SVC[k].n()) + "</button>"; }).join("") +
@@ -365,28 +430,38 @@
     st.island = saveI;
     const isl = islands(base), L4 = o.orient === "portrait";
     const kp = function (list) {
-      const cells = [[UI("Total"), list.length, T.ink]].concat(SIT_ORDER.filter(function (k) { return k !== "done" || count(list, "sit", "done"); }).map(function (k) { return [SIT[k].n(), count(list, "sit", k), tc(SIT[k].c)]; }), LEVEL_ORDER.map(function (k) { return [LEVEL[k].n(), count(list, "level", k), tc(LEVEL[k].c)]; }));
+      const cells = [[UI("Total"), list.length, T.ink]].concat(sitsIn(list).map(function (k) { return [SIT[k].n(), count(list, "sit", k), tc(SIT[k].c)]; }), LEVEL_ORDER.map(function (k) { return [LEVEL[k].n(), count(list, "level", k), tc(LEVEL[k].c)]; }));
       return '<div class="kp">' + cells.map(function (c) { return '<div><span style="color:' + c[2] + '">' + esc(c[0]) + '</span><b style="color:' + c[2] + '">' + c[1] + "</b></div>"; }).join("") + "</div>";
     };
     const bar = function (parts, tot) { return '<div class="bar">' + (tot ? parts.filter(function (x) { return x.n; }).map(function (x) { const wd = x.n / tot * 100; return '<span style="width:' + wd + "%;background:" + x.c + ";color:" + x.ink + '">' + (wd >= 5 ? x.n : "") + "</span>"; }).join("") : "") + "</div>"; };
     const leg = function (order, MAP) { return '<div class="leg">' + order.map(function (k) { return '<span><i style="background:' + MAP[k].c + '"></i>' + esc(MAP[k].n()) + "</span>"; }).join("") + "</div>"; };
-    const sitsOf = function (list) { return SIT_ORDER.filter(function (k) { return k !== "done" || count(list, "sit", "done"); }); };
+    const sitsOf = sitsIn;
     const lg = SLOTS_PDF.filter(function (k) { return B.logos[k] && B.logos[k].img; }).map(function (k) { return '<img src="' + esc(B.logos[k].img) + '" alt="' + esc(B.logos[k].label || k) + '">'; }).join("");
     const hd = function (t) { return '<header><div>' + (B.eyebrow ? '<div class="eb">' + esc(B.eyebrow) + "</div>" : "") + "<h1>" + esc(t) + "</h1><p>" + subline().replace(/<[^>]+>/g, "") + "</p></div>" + (lg ? '<div class="lg">' + lg + "</div>" : "") + "</header>"; };
     const pages = [];
+    const cl = ["done", "cancelled"].filter(function (k) { return count(base, "sit", k); }), CLH = cl.map(function (k) { return SIT[k].n() + "</th><th>"; }).join("");
     if (o.pages === "all" || o.pages === "macro") {
       const maxI = Math.max.apply(null, isl.map(function (n) { return base.filter(function (p) { return p.island === n; }).length; }).concat([1]));
       pages.push(hd((org ? org + " / " : "") + L("Executive portfolio", "Portfólio executivo")) + kp(base) +
         '<div class="two"><section><h2>' + L("By island and situation", "Distribuição por ilha e situação") + "</h2>" + isl.map(function (n) { const sub = base.filter(function (p) { return p.island === n; }); return '<div class="ir"><span>' + esc(n) + '</span><div style="width:' + Math.max(6, sub.length / maxI * 100) + '%">' + bar(sitParts(sub), sub.length) + "</div><b>" + sub.length + "</b></div>"; }).join("") + leg(sitsOf(base), SIT) + "</section>" +
         "<section><h2>" + L("By level", "Distribuição por nível") + "</h2>" + bar(lvlParts(base), base.length) + leg(LEVEL_ORDER, LEVEL) + "</section></div>" +
-        "<h2>" + L("Portfolio by island", "Carteira por ilha") + '</h2><table><thead><tr><th>' + L("Island", "Ilha") + UI("</th><th>Total</th><th>") + SIT.doing.n() + "</th><th>" + L("Blocked", "Bloqueados") + UI("</th><th>Backlog</th><th>") + L("Strategic", "Estratégicos") + "</th><th>" + L("Tactical", "Táticos") + "</th><th>" + L("Operational", "Operacionais") + "</th><th>" + L("Overdue", "Prazo vencido") + "</th></tr></thead><tbody>" +
-        isl.map(function (n) { const x = base.filter(function (p) { return p.island === n; }); return "<tr><td>" + esc(n) + "</td>" + [x.length, count(x, "sit", "doing"), count(x, "sit", "blocked"), count(x, "sit", "backlog"), count(x, "level", UI("Estratégico")), count(x, "level", UI("Tático")), count(x, "level", UI("Operacional")), count(x, "att", "late")].map(function (v) { return '<td class="n">' + v + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" +
+        "<h2>" + L("Portfolio by island", "Carteira por ilha") + '</h2><table><thead><tr><th>' + L("Island", "Ilha") + UI("</th><th>Total</th><th>") + SIT.doing.n() + "</th><th>" + L("Blocked", "Bloqueados") + UI("</th><th>Backlog</th><th>") + CLH + L("Strategic", "Estratégicos") + "</th><th>" + L("Tactical", "Táticos") + "</th><th>" + L("Operational", "Operacionais") + "</th><th>" + L("Overdue", "Prazo vencido") + "</th></tr></thead><tbody>" +
+        isl.map(function (n) { const x = base.filter(function (p) { return p.island === n; }); return "<tr><td>" + esc(n) + "</td>" + [x.length, count(x, "sit", "doing"), count(x, "sit", "blocked"), count(x, "sit", "backlog")].concat(cl.map(function (k) { return count(x, "sit", k); }), [count(x, "level", UI("Estratégico")), count(x, "level", UI("Tático")), count(x, "level", UI("Operacional")), count(x, "att", "late")]).map(function (v) { return '<td class="n">' + v + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" +
         '<p class="ft"><b>' + L("Executive agenda: blockers, deadlines, capacity and decisions.", "Pauta executiva: bloqueios, prazos, capacidade e decisões.") + "</b><br>" + L("Backlog is counted in the indicators; detailed discussion on the following pages.", "Backlog contabilizado nos indicadores; discussão detalhada nas páginas seguintes.") + "</p>");
+    }
+    if (yearOf() && (o.pages === "all" || o.pages === "macro")) {
+      const y = yearOf(), Y = yearStats(base, y), mx = Math.max.apply(null, Y.map(function (z) { return z.done + z.cancelled; }).concat([1]));
+      const es = base.filter(function (p) { return p.level === UI("Estratégico"); }), so = { done: 0, doing: 1, blocked: 2, backlog: 3, cancelled: 4 };
+      es.sort(function (a, b) { return (so[a.sit] - so[b.sit]) || a.title.localeCompare(b.title); });
+      pages.push(hd((org ? org + " / " : "") + L("Results ", "Resultados de ") + y) +
+        "<h2>" + L("Projects closed by month", "Projetos encerrados por mês") + '</h2><div class="yc">' + Y.map(function (z, m) { return "<div><b>" + (z.done + z.cancelled || "") + '</b><span>' + ["cancelled", "done"].map(function (k) { return z[k] ? '<i style="height:' + z[k] / mx * 100 + "%;background:" + SIT[k].c + '"></i>' : ""; }).join("") + "</span><em>" + esc(mName(m)) + "</em></div>"; }).join("") + "</div>" + leg(["done", "cancelled"], SIT) +
+        '<table class="dense" style="margin-top:3mm"><thead><tr><th>' + L("Indicator", "Indicador") + "</th>" + Y.map(function (z, m) { return "<th>" + esc(mName(m)) + "</th>"; }).join("") + "</tr></thead><tbody>" + yearRows(Y).map(function (q) { return "<tr><td>" + esc(q.n) + "</td>" + q.v.map(function (v) { return '<td class="n">' + (v || "–") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" +
+        (es.length ? "<h2>" + L("Strategic projects · ", "Projetos estratégicos · ") + es.length + '</h2><table class="dense"><thead><tr><th>' + L("Project", "Projeto") + " (GLPI)</th><th>" + L("Island", "Ilha") + "</th><th>" + L("Situation", "Estado") + "</th><th>" + L("Progress", "Avanço") + "</th><th>" + L("Due", "Prazo") + "</th></tr></thead><tbody>" + es.map(function (p) { return "<tr><td>" + esc(p.title) + "</td><td>" + esc(p.island) + '</td><td style="color:' + tcol(SIT[p.sit].c, T.bg) + ';font-weight:700">' + esc(SIT[p.sit].n()) + '</td><td class="n">' + p.progress + '%</td><td class="n">' + fmtD(p.end) + "</td></tr>"; }).join("") + "</tbody></table>" : ""));
     }
     const wantI = o.pages === "all" ? isl : o.pages.indexOf("i:") === 0 ? [o.pages.slice(2)] : [];
     wantI.forEach(function (n) {
-      const list = base.filter(function (p) { return p.island === n; }), disc = list.filter(function (p) { return p.sit !== "backlog"; });
-      const lo = { "Estratégico": 0, "Tático": 1, "Operacional": 2 }, so = { doing: 0, blocked: 1, backlog: 2, done: 3 };
+      const list = base.filter(function (p) { return p.island === n; }), disc = list.filter(isOpen);
+      const lo = { "Estratégico": 0, "Tático": 1, "Operacional": 2 }, so = { doing: 0, blocked: 1, backlog: 2, done: 3, cancelled: 4 };
       disc.sort(function (a, b) { return (lo[a.level] - lo[b.level]) || (so[a.sit] - so[b.sit]) || a.title.localeCompare(b.title); });
       const dense = disc.length > (L4 ? 30 : 18);
       pages.push(hd((org ? org + " / " : "") + n) + kp(list) +
@@ -411,6 +486,7 @@
       ".ir{display:grid;grid-template-columns:30mm 1fr 8mm;align-items:center;gap:2mm;margin:1.2mm 0;font-size:7.5pt}.ir>div{min-width:0}.ir b{text-align:right}.leg{display:flex;flex-wrap:wrap;gap:1mm 5mm;font-size:7pt;color:" + T.ink2 + ";margin-top:2mm}.leg i{display:inline-block;width:2.5mm;height:2.5mm;margin-right:1.2mm;vertical-align:-.3mm}" +
       "table{width:100%;border-collapse:collapse;font-size:7.5pt}th{background:" + T.head + ";color:" + T.hink + ";text-align:left;padding:1.4mm 2mm;font-weight:600}td{padding:1.2mm 2mm;border-bottom:.2mm solid " + T.line + ";vertical-align:top}tbody tr:nth-child(even) td{background:" + T.zebra + "}td.n{white-space:nowrap}td.nt{max-width:55mm;color:" + T.ink2 + "}td.bad{color:" + tcol(SIT.blocked.c, T.bg) + "}td.warn{color:" + tcol(SIT.backlog.c, T.bg) + "}" +
       "table.dense{font-size:6.3pt}table.dense td,table.dense th{padding:.8mm 1.5mm}.ft{font-size:7pt;color:" + T.ink2 + ";margin-top:3mm}.ft b{color:" + T.h + ";font-size:8pt}" +
+      ".yc{display:grid;grid-template-columns:repeat(12,1fr);gap:3mm;height:36mm}.yc div{display:grid;grid-template-rows:auto 1fr auto;text-align:center;font-size:7pt;min-height:0}.yc span{display:flex;flex-direction:column;justify-content:flex-end;gap:.4mm;min-height:0;border-bottom:.2mm solid " + T.line + "}.yc i{display:block}.yc em{font-style:normal;color:" + T.ink2 + "}" +
       ".wm{position:absolute;inset:0;z-index:2;pointer-events:none;display:flex;align-items:center;justify-content:center}.wm img{max-width:55%;max-height:45%;object-fit:contain}.wm span{font-size:" + (L4 ? "46" : "60") + "pt;font-weight:800;color:" + T.h + ";letter-spacing:2mm;white-space:nowrap;text-transform:uppercase}" +
       ".wm.d,.wm.c{flex-direction:column;gap:6mm}.wm.d{transform:rotate(-30deg)}.wm.tile{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(" + (L4 ? 4 : 3) + ",1fr);transform:rotate(-24deg) scale(1.3)}.wm.tile .t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm}.wm.tile img{max-width:30mm;max-height:18mm}.wm.tile span{font-size:16pt;letter-spacing:.6mm}" +
       ".pn{position:absolute;right:12mm;bottom:6mm;font-size:6.5pt;color:#8a94a6;z-index:1}@media screen{body{background:#e9edf4}.pg{margin:8mm auto;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}}";
@@ -431,7 +507,7 @@
 
   /* ---------- GLPI import ---------- */
   function norm(s) { return String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim(); }
-  function pick(row, names) { const ks = Object.keys(row); for (let i = 0; i < names.length; i++) { const k = ks.find(function (x) { return norm(x) === norm(names[i]); }); if (k != null && row[k] !== "" && row[k] != null) return row[k]; } return ""; }
+  function pick(row, names) { const ks = Object.keys(row); for (let i = 0; i < names.length; i++) { const k = ks.find(function (x) { return norm(x).replace(/^plug-?ins - projeto - /, "") === norm(names[i]); }); /* GLPI prefixes the plugin's own columns */ if (k != null && row[k] !== "" && row[k] != null) return row[k]; } return ""; }
   function toISO(v) {
     if (v == null || v === "") return "";
     if (typeof v === "number") { if (v > 20000 && v < 80000) return new Date(Math.round((v - 25569) * 86400000)).toISOString().slice(0, 10); return ""; }
@@ -439,11 +515,12 @@
     const s = String(v).trim();
     let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return m[1] + "-" + m[2] + "-" + m[3];
     m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/); if (m) { const y = m[3].length === 2 ? "20" + m[3] : m[3]; return y + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[1]).slice(-2); }
+    m = s.match(/^(\d{2})-(\d{2})-(\d{4})/); if (m) return m[3] + "-" + m[2] + "-" + m[1]; /* GLPI: dd-mm-yyyy hh:mm */
     return "";
   }
   function pct(v) { if (v === "" || v == null) return 0; let n = typeof v === "number" ? v : parseFloat(String(v).replace("%", "").replace(",", ".")); if (isNaN(n)) return 0; if (n <= 1 && !/%/.test(String(v))) n = n * 100; return Math.max(0, Math.min(100, Math.round(n))); }
   function levelOf(v) { const n = norm(v); return n.indexOf("estrat") === 0 ? UI("Estratégico") : n.indexOf("tat") === 0 ? UI("Tático") : UI("Operacional"); }
-  function sitFromState(v) { const n = norm(v); if (/bloq|block|pend|suspen/.test(n)) return "blocked"; if (/backlog|novo|aguard|planej/.test(n)) return "backlog"; if (/conclu|fechad|finaliz|encerr|cancel/.test(n)) return "done"; return "doing"; }
+  function sitFromState(v) { const n = norm(v); if (/bloq|block|pend|suspen/.test(n)) return "blocked"; if (/backlog|novo|aguard|planej/.test(n)) return "backlog"; if (/cancel/.test(n)) return "cancelled"; if (/conclu|fechad|finaliz|encerr/.test(n)) return "done"; return "doing"; }
   /* rows: [{Nome, Localização, Prioridade, Estado, Tipo, Percentual finalizado, Grupo gerente, Data planejada para começo, ...}] */
   function parse(rows, map) {
     const out = [], skipped = [];
@@ -460,12 +537,16 @@
         start: toISO(pick(r, ["Data planejada para começo", "Data planejada para comeco", UI("Início planejado"), "Planned start"])), end: toISO(pick(r, ["Data planejada para fim", UI("Fim planejado"), "Planned end"])),
         realStart: toISO(pick(r, ["Data real do começo", "Data real do comeco", UI("Início real")])), realEnd: toISO(pick(r, ["Data real de fim", UI("Fim real")])),
         level: levelOf(pick(r, [UI("Nível"), "Nivel", "Level"])), approach: String(pick(r, [UI("Abordagem"), "Approach"]) || "").trim(),
+        resp: String(pick(r, [UI("Responsável Cliente")]) || "").trim(), upd: toISO(pick(r, [UI("Última atualização")])),
         imp: String(pick(r, ["Importante"]) || "").trim(), urg: String(pick(r, ["Urgente"]) || "").trim(), note: String(pick(r, [UI("Encaminhamento")]) || "").trim()
       });
     });
     return { rows: out, skipped: skipped };
   }
-  const PF_STATUSES = function () { return [{ id: "backlog", name: UI("Backlog"), cat: "todo" }, { id: "doing", name: L("In progress", "Processando"), cat: "doing" }, { id: "blocked", name: L("Blocked", "Bloqueado"), cat: "doing" }, { id: "done", name: L("Done", "Concluído"), cat: "done" }]; };
+  /* results of one year: every open project, plus what was closed in that year (without an actual end date: closed projects last updated in it) */
+  function inYear(r, y) { const s = sitFromState(r.state); return (s !== "done" && s !== "cancelled") || (r.realEnd || r.upd || "").slice(0, 4) === String(y); }
+  const PF_STATUSES = function () { return [{ id: "backlog", name: UI("Backlog"), cat: "todo" }, { id: "doing", name: L("In progress", "Em andamento"), cat: "doing" }, { id: "blocked", name: L("Blocked", "Bloqueado"), cat: "doing" }, { id: "done", name: L("Done", "Concluído"), cat: "done" }, CANC()]; };
+  const CANC = function () { return { id: "cancelled", name: L("Cancelled", "Cancelado"), cat: "done" }; };
   /* writes everything in one multi-path update; keeps pfSvc / pfNote that people typed in the platform */
   function apply(parsed, meta) {
     const D = A.data(), items = D.items || {}, s = D.settings || {}, u = {}, now = Date.now();
@@ -473,6 +554,8 @@
     const epics = {}; Object.keys(items).forEach(function (k) { if (items[k].pfIsland) epics[items[k].pfIsland] = k; });
     const ss = s.statuses || [], has = function (id) { return ss.some(function (x) { return x.id === id; }); };
     if (!(has("backlog") && has("doing") && has("blocked") && has("done"))) u["settings/statuses"] = PF_STATUSES();
+    else if (!has("cancelled") && parsed.rows.some(function (r) { return sitFromState(r.state) === "cancelled"; })) u["settings/statuses"] = ss.concat([CANC()]);
+    const doneAt = function (r) { return sitFromState(r.state) === "done" && r.realEnd ? Date.parse(r.realEnd + "T12:00:00Z") : null; };
     const stId = function (sit) { return sit; };
     const order = (s.portfolio && s.portfolio.order) || DEFAULT_ORDER.slice();
     parsed.rows.forEach(function (r) { if (order.indexOf(r.island) < 0) order.push(r.island); });
@@ -484,21 +567,21 @@
       needEpics.forEach(function (name) { const id = A.db.ref().push().key; epics[name] = id; u["items/" + id] = { type: "epic", title: name, pfIsland: name, status: "doing", order: 1000 * (order.indexOf(name) + 1), created: now, by: A.me.email, key: pre + "-" + (++seq) }; });
       let created = 0, updated = 0;
       parsed.rows.forEach(function (r, i) {
-        const pf = { id: r.id, unit: r.unit, prio: r.prio, gtype: r.gtype, group: r.group, level: r.level, approach: r.approach, imp: r.imp, urg: r.urg, island: r.island, state: r.state, realStart: r.realStart || null, realEnd: r.realEnd || null, at: now };
+        const pf = { id: r.id, unit: r.unit, prio: r.prio, gtype: r.gtype, group: r.group, level: r.level, approach: r.approach, imp: r.imp, urg: r.urg, island: r.island, state: r.state, realStart: r.realStart || null, realEnd: r.realEnd || null, resp: r.resp, at: now };
         Object.keys(pf).forEach(function (k) { if (pf[k] === "" || pf[k] == null) delete pf[k]; });
         const k = byGid[r.id];
         if (k) {
           const p = "items/" + k + "/";
-          u[p + "title"] = r.title; u[p + "status"] = stId(sitFromState(r.state)); u[p + "progress"] = r.progress; u[p + "start"] = r.start || null; u[p + "end"] = r.end || null; u[p + "parent"] = epics[r.island]; u[p + "pf"] = pf;
+          u[p + "title"] = r.title; u[p + "status"] = stId(sitFromState(r.state)); u[p + "progress"] = r.progress; u[p + "start"] = r.start || null; u[p + "end"] = r.end || null; u[p + "parent"] = epics[r.island]; u[p + "pf"] = pf; if (doneAt(r)) u[p + "doneAt"] = doneAt(r);
           if (r.note && !items[k].pfNote) u[p + "pfNote"] = r.note;
           updated++;
         } else {
           const id = A.db.ref().push().key, it = { type: "task", title: r.title, status: stId(sitFromState(r.state)), progress: r.progress, parent: epics[r.island], order: 10000 + i, created: now, by: A.me.email, key: pre + "-" + (++seq), pf: pf };
-          if (r.start) it.start = r.start; if (r.end) it.end = r.end; if (r.note) it.pfNote = r.note;
+          if (r.start) it.start = r.start; if (r.end) it.end = r.end; if (r.note) it.pfNote = r.note; if (doneAt(r)) it.doneAt = doneAt(r);
           u["items/" + id] = it; created++;
         }
       });
-      const P = Object.assign({}, s.portfolio || {}, { on: true, org: meta.org || (s.portfolio || {}).org || "", source: "GLPI", ref: meta.ref || today(), map: meta.map, order: order, at: now, by: A.me.email, file: meta.file || "" });
+      const P = Object.assign({}, s.portfolio || {}, { on: true, org: meta.org || (s.portfolio || {}).org || "", source: "GLPI", ref: meta.ref || today(), map: meta.map, order: order, at: now, by: A.me.email, file: meta.file || "" }); if (meta.year !== undefined) P.year = meta.year || null;
       u["settings/portfolio"] = P;
       return A.db.ref("planning/" + A.ID + "/data").update(u).then(function () { return { created: created, updated: updated, epics: needEpics.length, missing: Object.keys(byGid).filter(function (g) { return !parsed.rows.some(function (r) { return r.id === g; }); }).length }; });
     });
@@ -524,15 +607,17 @@
     const s = S();
     A.modal("<h2>" + IC("upload", 18) + " " + L("Import the GLPI project export", "Importar a exportação de projetos do GLPI") + '</h2><p class="muted small">' + L("Same columns as the GLPI export (Name with the ID in brackets, Location, Priority, State, Type, Percent done, Manager group, dates, Level, Approach…). Projects are matched by the GLPI ID: new ones are created, existing ones are updated, and the next steps and classifications typed here are kept.", "Mesmas colunas da exportação do GLPI (Nome com o ID entre parênteses, Localização, Prioridade, Estado, Tipo, Percentual finalizado, Grupo gerente, datas, Nível, Abordagem…). Os projetos são casados pelo ID do GLPI: os novos são criados, os existentes são atualizados e os encaminhamentos e classificações feitos aqui são mantidos.") + "</p>" +
       '<form class="pl-form" id="pfImp"><div class="g2"><label>' + L("Organisation", "Organização") + '<input name="org" value="' + esc(s.org || "") + '" placeholder="FUABC"></label><label>' + L("Reference date", "Data-base") + '<input type="date" name="ref" value="' + esc(today()) + '"></label></div>' +
+      "<label>" + L("Results year (optional): open projects plus those closed in the year, with the January to December view", "Ano dos resultados (opcional): projetos em aberto e os encerrados no ano, com a visão de janeiro a dezembro") + '<input type="number" name="year" min="2000" max="2100" step="1" value="' + esc(s.year || "") + '" placeholder="' + new Date().getFullYear() + '"></label>' +
       "<label>" + L("File (.xlsx or .csv)", "Arquivo (.xlsx ou .csv)") + '<input type="file" name="file" accept=".xlsx,.csv" required></label><div id="pfPrev"></div>' +
       '<div class="pl-row-end"><button type="button" class="pl-btn" data-close>' + L("Cancel", "Cancelar") + '</button><button class="pl-btn primary" id="pfGo" disabled>' + L("Import", "Importar") + "</button></div></form>", function (box, close) {
       const f = box.querySelector("#pfImp"), prev = box.querySelector("#pfPrev"), go = box.querySelector("#pfGo");
       let parsed = null, map = Object.assign({}, DEFAULT_MAP, s.map || {}), file = "";
+      f.year.oninput = function () { if (f.file.files[0]) f.file.onchange(); };
       f.file.onchange = function () {
         const fl = f.file.files[0]; if (!fl) return; file = fl.name; prev.innerHTML = '<p class="muted small">' + L("Reading…", "Lendo…") + "</p>";
         readFile(fl).then(function (r) {
           if (r.cfg) map = Object.assign(map, r.cfg); if (r.ref) f.ref.value = r.ref;
-          parsed = parse(r.base, map);
+          parsed = parse(r.base, map); const yr = Number(f.year.value) || 0; if (yr) parsed.rows = parsed.rows.filter(function (x) { return inYear(x, yr); });
           const ex = {}; Object.keys(A.data().items || {}).forEach(function (k) { const it = A.data().items[k]; if (it.pf && it.pf.id) ex[it.pf.id] = 1; });
           const nNew = parsed.rows.filter(function (x) { return !ex[x.id]; }).length, groups = {};
           parsed.rows.forEach(function (x) { groups[x.group || "—"] = x.island; });
@@ -548,7 +633,7 @@
         prev.querySelectorAll("[data-g]").forEach(function (i) { map[i.dataset.g] = i.value.trim() || UNMAPPED; });
         parsed.rows.forEach(function (r) { r.island = map[r.group || "—"] || r.island; });
         go.disabled = true; go.textContent = L("Importing…", "Importando…");
-        apply(parsed, { org: f.org.value.trim(), ref: f.ref.value, map: map, file: file }).then(function (r) {
+        apply(parsed, { org: f.org.value.trim(), ref: f.ref.value, map: map, file: file, year: Number(f.year.value) || null }).then(function (r) {
           close(); A.toast(L("Imported: ", "Importado: ") + r.created + L(" new, ", " novos, ") + r.updated + L(" updated", " atualizados") + (r.missing ? " · " + r.missing + L(" not in this export", " não vieram nesta exportação") : ""));
           st.island = null; st.item = null;
         }, function (er) { go.disabled = false; go.textContent = L("Import", "Importar"); A.fail(er); });
@@ -558,7 +643,8 @@
   /* programmatic import (same rules as the dialog) – rows as in the GLPI export */
   function importRows(rows, meta) {
     meta = meta || {}; const map = Object.assign({}, DEFAULT_MAP, (S().map || {}), meta.map || {});
-    return apply(parse(rows, map), { org: meta.org, ref: meta.ref, map: map, file: meta.file });
+    const ps = parse(rows, map); if (meta.year) ps.rows = ps.rows.filter(function (x) { return inYear(x, meta.year); });
+    return apply(ps, { org: meta.org, ref: meta.ref, map: map, file: meta.file, year: meta.year });
   }
   window.CMPortfolio = { render: render, importDialog: function (api) { A = api || A; importDialog(); }, importRows: function (rows, meta, api) { A = api || A; return importRows(rows, meta); }, _parse: parse, _sitFromState: sitFromState, pdfHtml: function (o, api) { A = api || A; return pdfHtml(o); }, reset: function () { st.island = null; st.item = null; st.f = {}; } };
 })();

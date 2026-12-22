@@ -859,6 +859,24 @@ body.no-sp .kb-card .pts, body.no-sp .bl-row .pts, body.no-sp .sp-f, body.no-sp 
 .pf-dblock p { margin: 0 0 6px; }
 .pf-wmprev { display: flex; gap: 10px; align-items: center; }
 .pf-wmprev img { max-height: 48px; max-width: 160px; border: 1px solid var(--line); border-radius: 6px; padding: 4px; background: #fff; }
+.pf-yc { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; height: 190px; margin-top: 8px; }
+.pf-ycol { display: grid; grid-template-rows: 18px 1fr 20px; border: 0; background: none; padding: 0 2px; border-radius: 6px; font: inherit; color: inherit; cursor: pointer; min-width: 0; text-align: center; }
+.pf-ycol:hover, .pf-ycol.on { background: color-mix(in srgb, currentColor 9%, transparent); }
+.pf-ycol b { font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+.pf-ycol .b { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 0; width: 100%; max-width: 44px; margin: 0 auto; }
+.pf-ycol .b i { display: block; border-radius: 2px; }
+.pf-ycol .m { font-size: var(--fs-11); border-top: 1px solid currentColor; padding-top: 3px; }
+.pf-t th.mc, .pf-t td.mc { text-align: center; padding: 4px 2px; min-width: 34px; }
+.pf-t .pf-name { white-space: normal; }
+.rp-tw.mt { margin-top: 14px; }
+.pf-yw { max-height: 640px; overflow: auto; margin-top: 10px; }
+.pf-yt thead th { position: sticky; top: 0; z-index: 1; }
+.pf-yt .pf-name { white-space: normal; min-width: 240px; font-size: var(--fs-12); }
+.pf-yt td.mc i { display: grid; place-items: center; height: 18px; border-radius: 3px; font-style: normal; font-size: var(--fs-11); font-weight: 700; }
+.pf-yt td.nod { color: var(--ink3); font-size: var(--fs-12); text-align: center; }
+.pf-t tbody tr.grp, .pf-t tbody tr.grp:nth-child(even) { background: #e3ebf6; }
+.pl-view.br-on .pf-t tbody tr.grp, .pl-view.br-on .pf-t tbody tr.grp:nth-child(even) { background: var(--br-tile); }
+.pl-view.br-on .pf-yt td.nod { color: var(--br-ink2); }
 .pf-tip { position: fixed; z-index: 90; background: #0e1a33; color: #fff; font-size: var(--fs-12); padding: 5px 8px; border-radius: 6px; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.2); white-space: nowrap; }
 @media (max-width: 900px) { .pf-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) {

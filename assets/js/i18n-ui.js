@@ -3985,7 +3985,7 @@
   ],
   "Concluída": [
     "Completed",
-    "Completada",
+    "Completados",
     "Concluída"
   ],
   "Fechada": [
@@ -5600,7 +5600,7 @@
   ],
   "Concluído": [
     "Completed",
-    "Completado",
+    "Completados",
     "Concluído"
   ],
   "SLA: pausado": [
@@ -8210,7 +8210,30 @@
   "workspace goes": "workspace pasa",
   "workspaces go": "workspaces pasan",
   "…or create a new area": "…o crea una nueva área",
-  "End your session": "Cerrar la sesión"
+  "End your session": "Cerrar la sesión",
+  "Started": "Iniciados",
+  "Active in the month": "Activos en el mes",
+  "Cancelled ": "Cancelados",
+  "completed": "completados",
+  "cancelled": "cancelados",
+  "Backlog, not started": "Backlog, no iniciado",
+  "No dates in GLPI": "Sin fechas en GLPI",
+  "Active": "Activo",
+  "Not active": "Sin actividad",
+  "due ": "plazo ",
+  "Results by month · ": "Resultados mes a mes · ",
+  "Projects closed in each month. Click a month to filter.": "Proyectos cerrados en cada mes. Haz clic en un mes para filtrar.",
+  "closed projects have no actual end date in GLPI: they count in the totals above, not in a month.": "proyectos cerrados o cancelados no tienen fecha real de fin en GLPI: cuentan en los totales de arriba, pero no en un mes.",
+  "Projects from January to December ": "Proyectos de enero a diciembre de ",
+  "Click a project to open it. ✓ completed · × cancelled · ◆ planned due date.": "Haz clic en el proyecto para abrir el detalle. ✓ completado · × cancelado · ◆ plazo planificado.",
+  "Strategic results ": "Resultados estratégicos de ",
+  "Closed in": "Cerrado en",
+  "Customer owner": "Responsable del cliente",
+  "Results ": "Resultados de ",
+  "Projects closed by month": "Proyectos cerrados por mes",
+  "Strategic projects · ": "Proyectos estratégicos · ",
+  "Results year (optional): open projects plus those closed in the year, with the January to December view": "Año de los resultados (opcional): proyectos abiertos y los cerrados en el año, con la vista de enero a diciembre",
+  "Completed": "Completados"
 });
   const own = function (o,k) { return Object.prototype.hasOwnProperty.call(o,k); };
   function text(s) {

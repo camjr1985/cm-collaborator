@@ -41,7 +41,7 @@ await a.waitForSelector(".pf-prev"); const pv = await a.textContent(".pf-prev");
 check(/94 projetos/.test(pv) && /94 novos/.test(pv), "pré-visualização: 94 projetos novos");
 check(await a.inputValue('#pfImp [name=ref]') === "2026-11-24", "data-base lida da aba Configuração (24/11/2026)");
 await a.click("#pfGo"); await a.waitForSelector(".pf-tiles"); await a.waitForTimeout(300);
-const exp = { Total: 94, Processando: 32, Bloqueado: 31, Backlog: 31, "Estratégico": 13, "Tático": 24, Operacional: 57 };
+const exp = { Total: 94, "Em andamento": 32, Bloqueado: 31, Backlog: 31, "Estratégico": 13, "Tático": 24, Operacional: 57 };
 for (const k of Object.keys(exp)) check(await tileVal(a, k) === exp[k], "cartão " + k + " = " + exp[k]);
 const isl = await a.$$eval(".pf-t tbody tr[data-island]", (rs) => rs.map((r) => [...r.cells].slice(0, 5).map((c) => c.textContent.trim()).join("|")));
 const want = ["Sistemas|24|9|13|2", "Desenvolvimento|10|1|6|3", "Indicadores|23|3|7|13", "Infraestrutura|20|6|1|13", "Assistencial|9|9|0|0", "Projetos - PMO|8|4|4|0"];
