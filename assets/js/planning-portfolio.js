@@ -197,6 +197,11 @@
     A = Object.assign({}, keep, { data: function () { return D; }, items: function () { return Object.keys(D.items || {}).map(function (k) { return Object.assign({ id: k }, D.items[k]); }); }, statusOf: function (it) { return ss.find(function (x) { return x.id === it.status; }) || ss[0]; } });
     try { return projects(); } finally { A = keep; }
   }
+  function tkRows(D) { /* ticket indicators of the two portfolios */
+    const C = window.CMTickets, a = C && C.sumOf(A.data().settings), b = C && C.sumOf((D || {}).settings); if (!a && !b) return "";
+    const nf = function (v) { return v.toLocaleString(window.MB_LOCALE || "pt-BR", { maximumFractionDigits: 1 }); }, r = function (n, g, u) { const p = a ? g(a) : null, q = b ? g(b) : null, d = p != null && q != null ? q - p : null; return "<tr><td>" + esc(n) + '</td><td class="num">' + (p == null ? "–" : nf(p) + u) + '</td><td class="num">' + (q == null ? "–" : nf(q) + u) + '</td><td class="num"><b>' + (d == null ? "–" : (d > 0 ? "+" : "") + nf(d)) + "</b></td></tr>"; };
+    return r(L("Tickets", "Chamados"), function (s) { return s.n; }, "") + r(L("Tickets still open", "Chamados em aberto"), C.opened, "") + r(L("Tickets resolved", "Chamados resolvidos"), function (s) { return s.n ? s.sv / s.n * 100 : 0; }, "%");
+  }
   function compareDialog() {
     const others = (list$ || []).filter(function (p) { return p.id !== A.ID; }), mine = ((list$ || []).find(function (p) { return p.id === A.ID; }) || {}).title || L("This portfolio", "Este portfólio");
     A.modal("<h2>" + L("Compare portfolios", "Comparar portfólios") + '</h2><div class="pf-sw"><label><span>' + esc(mine) + " × </span><select id=\"pfCmp\">" + others.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.title) + "</option>"; }).join("") + '</select></label></div><div id="pfCmpB"></div><div class="pl-row-end"><button type="button" class="pl-btn" data-close>' + L("Close", "Fechar") + "</button></div>", function (box) {
@@ -212,7 +217,7 @@
           const cell = function (p) { return p ? sitCell(p.sit) + " · " + p.progress + "% · " + fmtD(p.end) : '<span class="muted">' + L("not in this one", "não está neste") + "</span>"; };
           const diff = Object.keys(Object.assign({}, ma, mb)).filter(function (k) { const p = ma[k], q = mb[k]; return !p || !q || p.sit !== q.sit || p.progress !== q.progress || p.end !== q.end; }).map(function (k) { return [ma[k], mb[k]]; }).sort(function (p, q) { return (p[0] || p[1]).title.localeCompare((q[0] || q[1]).title); });
           const th = "<th>" + esc(mine) + "</th><th>" + esc(nm) + "</th>";
-          out.innerHTML = (b.length ? "" : '<p class="pf-warn">' + IC("alert", 14) + " " + esc(nm) + L(" is still blank.", " ainda está em branco.") + "</p>") + '<div class="pf-rev"><table class="rp-t pf-cmpt"><thead><tr><th>' + L("Indicator", "Indicador") + "</th>" + th + "<th>" + L("Difference", "Diferença") + "</th></tr></thead><tbody>" + rows.join("") + "</tbody></table></div>" +
+          out.innerHTML = (b.length ? "" : '<p class="pf-warn">' + IC("alert", 14) + " " + esc(nm) + L(" is still blank.", " ainda está em branco.") + "</p>") + '<div class="pf-rev"><table class="rp-t pf-cmpt"><thead><tr><th>' + L("Indicator", "Indicador") + "</th>" + th + "<th>" + L("Difference", "Diferença") + "</th></tr></thead><tbody>" + rows.join("") + tkRows(x.val()) + "</tbody></table></div>" +
             (b.length ? '<h3 class="mt">' + L("Projects that differ", "Projetos com diferença") + " · " + diff.length + '</h3><div class="pf-rev"><table class="rp-t"><thead><tr><th>' + L("Project", "Projeto") + "</th>" + th + "</tr></thead><tbody>" + diff.map(function (p) { return '<tr><td class="nm">' + esc((p[0] || p[1]).title) + "</td><td>" + cell(p[0]) + "</td><td>" + cell(p[1]) + "</td></tr>"; }).join("") + "</tbody></table></div>" : "");
         }, function (e) { out.innerHTML = '<p class="d-err">' + esc(e.message) + "</p>"; });
       };
@@ -309,7 +314,7 @@
 
   /* ---------- views ---------- */
   function actions() {
-    return '<button class="pl-btn sm" data-act="brand" title="' + L("Colours and logos", "Cores e logos") + '">' + IC("settings", 14) + " " + L("Appearance", "Aparência") + "</button>" + (A.canEdit() ? '<button class="pl-btn sm" data-act="import">' + IC("upload", 14) + " " + L("Import GLPI export", "Importar exportação do GLPI") + "</button>" : "") +
+    return '<button class="pl-btn sm" data-act="brand" title="' + L("Colours and logos", "Cores e logos") + '">' + IC("settings", 14) + " " + L("Appearance", "Aparência") + "</button>" + (A.canEdit() ? '<button class="pl-btn sm" data-act="import">' + IC("upload", 14) + " " + L("Load projects and tickets", "Carregar projetos e chamados") + "</button>" : "") +
       '<button class="pl-btn sm" data-act="csv">' + IC("export", 14) + " CSV</button>" +
       '<button class="pl-btn sm primary" data-act="pdf">' + IC("export", 14) + " " + L("Executive PDF (A4)", "PDF executivo (A4)") + "</button>";
   }
@@ -335,7 +340,7 @@
       isl.map(function (n) { const s = list.filter(function (p) { return p.island === n; }); return '<tr data-island="' + esc(n) + '" tabindex="0"><td class="pf-name">' + esc(n) + "</td>" + [s.length, count(s, "sit", "doing"), count(s, "sit", "blocked"), count(s, "sit", "backlog")].concat(cl.map(function (k) { return count(s, "sit", k); }), [count(s, "level", UI("Estratégico")), count(s, "level", UI("Tático")), count(s, "level", UI("Operacional")), count(s, "att", "late")]).map(function (x) { return '<td class="num">' + x + "</td>"; }).join("") + "</tr>"; }).join("") +
       '<tr class="tot"><td>TOTAL</td>' + [list.length, count(list, "sit", "doing"), count(list, "sit", "blocked"), count(list, "sit", "backlog")].concat(cl.map(function (k) { return count(list, "sit", k); }), [count(list, "level", UI("Estratégico")), count(list, "level", UI("Tático")), count(list, "level", UI("Operacional")), count(list, "att", "late")]).map(function (x) { return '<td class="num">' + x + "</td>"; }).join("") + "</tr></tbody></table></div>";
     const filtered = Object.keys(f).some(function (k) { return f[k]; });
-    return head(esc(org ? org + " / " : "") + L("Executive portfolio", "Portfólio executivo"), subline(), actions()) + filterBar(all) + tiles + att +
+    return head(esc(org ? org + " / " : "") + L("Executive portfolio", "Portfólio executivo"), subline(), actions()) + filterBar(all) + tiles + att + (window.CMTickets ? window.CMTickets.top(A) : "") +
       '<div class="pf-grid"><section class="rp-card"><h3>' + L("By island and situation", "Distribuição por ilha e situação") + '</h3><p class="muted small">' + L("Click an island to drill down; click a colour to filter.", "Clique na ilha para detalhar; clique numa cor para filtrar.") + "</p>" + bars + legend(sitsIn(list), SIT) + "</section>" +
       '<section class="rp-card"><h3>' + L("By level", "Distribuição por nível") + "</h3>" + seg(lvlParts(list), list.length) + legend(LEVEL_ORDER, LEVEL) +
       "<h3 class=\"mt\">" + L("Projects by unit (top 10)", "Projetos por unidade (top 10)") + "</h3>" + (ur.length ? hbars(ur, ur[0].n, "unit") : "") + "</section></div>" +
@@ -402,7 +407,7 @@
     const all = projects();
     if (!all.length) {
       v.innerHTML = '<div class="rp pf">' + switcher() + head(L("Portfolio", "Portfólio"), L("One page by island, BI-style, with drill-down down to the project and its ITSM tickets.", "One page por ilhas, no estilo BI, com drill-down até o projeto e os chamados do ITSM."), "") +
-        '<div class="pl-empty"><p>' + L("No projects yet. Import the GLPI project export (.xlsx or .csv) to build the portfolio.", "Ainda não há projetos. Importe a exportação de projetos do GLPI (.xlsx ou .csv) para montar o portfólio.") + "</p>" + (A.canEdit() ? '<button class="pl-btn primary" data-act="import">' + IC("upload", 15) + " " + L("Import GLPI export", "Importar exportação do GLPI") + "</button>" : "") + "</div></div>";
+        '<div class="pl-empty"><p>' + L("No projects yet. Load the two GLPI files, projects and tickets, to build the complete view. You can also load only one of them.", "Ainda não há projetos. Carregue os dois arquivos do GLPI, projetos e chamados, para montar a visão completa. Também dá para carregar só um deles.") + "</p>" + (A.canEdit() ? '<button class="pl-btn primary" data-act="import">' + IC("upload", 15) + " " + L("Load projects and tickets", "Carregar projetos e chamados") + "</button>" : "") + "</div>" + (window.CMTickets ? window.CMTickets.card(A) : "") + "</div>";
       bind(v); return;
     }
     if (st.island && !all.some(function (p) { return p.island === st.island; })) st.island = null;
@@ -429,8 +434,8 @@
     const sw = v.querySelector("#pfSw"); if (sw) sw.onchange = function () { location.href = "?id=" + encodeURIComponent(sw.value); };
     const cl = v.querySelector("[data-clear]"); if (cl) cl.onclick = function () { st.f = {}; rerender(); };
     const bl = v.querySelector("#pfBl"); if (bl) bl.onchange = function () { st.withBacklog = bl.checked; rerender(); };
-    v.querySelectorAll("[data-go-tk]").forEach(function (b) { b.onclick = function () { A.go("tickets"); window.scrollTo(0, 0); }; });
-    v.querySelectorAll("[data-act]").forEach(function (b) { b.onclick = function () { const a = b.dataset.act; if (a === "import") importDialog(); else if (a === "newpf") newDialog(); else if (a === "compare") compareDialog(); else if (a === "csv") csv(); else if (a === "pdf") pdfDialog(); else if (a === "brand" && window.CMBrand) window.CMBrand.dialog(A); else if (a === "drawer") A.openDrawer(st.item); }; });
+    if (window.CMTickets) window.CMTickets.bind(v, A, rerender);
+    v.querySelectorAll("[data-act]").forEach(function (b) { b.onclick = function () { const a = b.dataset.act; if (a === "import") loadDialog(); else if (a === "newpf") newDialog(); else if (a === "compare") compareDialog(); else if (a === "csv") csv(); else if (a === "pdf") pdfDialog(); else if (a === "brand" && window.CMBrand) window.CMBrand.dialog(A); else if (a === "drawer") A.openDrawer(st.item); }; });
     v.querySelectorAll("[data-svc]").forEach(function (b) { b.onclick = function () { const val = b.dataset.svc || null; A.patch(st.item, { pfSvc: val }).then(function () { A.toast(val ? L("Classified as ", "Classificado como ") + SVC[val].n() : L("Back to project only", "Voltou a ser só projeto")); }); }; });
     const ns = v.querySelector("#pfNoteSave"); if (ns) ns.onclick = function () { A.patch(st.item, { pfNote: (document.getElementById("pfNote").value || "").trim() || null }).then(function () { A.toast(L("Next step saved", "Encaminhamento salvo")); }); };
     /* hover tooltip for bars */
@@ -532,6 +537,7 @@
         (es.length ? "<h2>" + L("Strategic projects · ", "Projetos estratégicos · ") + es.length + "</h2>" + esH + esP[0].join("") + "</tbody></table>" : ""));
       esP.slice(1).forEach(function (c) { pages.push(hd((org ? org + " / " : "") + esT + CONT) + esH + c.join("") + "</tbody></table>"); });
     }
+    if (window.CMTickets && ["all", "macro", "tickets"].indexOf(o.pages) >= 0) window.CMTickets.pdf(A, { hd: function (t) { return hd(t); }, portrait: L4, T: T }).forEach(function (x) { pages.push(x); });
     const wantI = o.pages === "all" ? isl : o.pages.indexOf("i:") === 0 ? [o.pages.slice(2)] : [];
     wantI.forEach(function (n) {
       const list = base.filter(function (p) { return p.island === n; }), disc = list.filter(isOpen);
@@ -558,7 +564,6 @@
       const th = '<table class="dense yt"><colgroup><col><col style="width:24mm">' + new Array(13).join('<col style="width:' + (L4 ? 7 : 9.5) + 'mm">') + "</colgroup><thead><tr><th>" + L("Project", "Projeto") + " (GLPI)</th><th>" + L("Situation", "Estado") + "</th>" + Array.apply(null, Array(12)).map(function (_, m) { return '<th class="mc">' + esc(mName(m)) + "</th>"; }).join("") + "</tr></thead><tbody>";
       split(rows, L4 ? 232 : 152, L4 ? 232 : 152, 3.5, 1.5).forEach(function (c, i) { pages.push(hd((org ? org + " / " : "") + L("January to December ", "Janeiro a dezembro de ") + y + (i ? CONT : "")) + '<p class="ft" style="margin:0 0 2mm">' + L("✓ completed · × cancelled · ◆ planned due date · colour = current situation", "✓ concluído · × cancelado · ◆ prazo planejado · cor = situação atual") + "</p>" + th + c.join("") + "</tbody></table>"); });
     }
-    if (window.CMTickets && ["all", "macro", "tickets"].indexOf(o.pages) >= 0) window.CMTickets.pdf(A, { hd: function (t) { return hd(t); }, portrait: L4, T: T }).forEach(function (x) { pages.push(x); });
     const W = o.wm || {}, op = W.op == null ? 0.12 : W.op;
     let wm = "";
     if (W.text || W.img) {
@@ -722,7 +727,19 @@
     const h = split(lines[0]); return lines.slice(1).map(function (l) { const v = split(l), r = {}; h.forEach(function (k, i) { r[k.trim()] = (v[i] || "").trim(); }); return r; });
   }
   /* import in four steps, with a review before anything is written: file → columns → statuses and islands → review */
-  function importDialog() {
+  /* both GLPI files at once: each one goes through its own review, projects first */
+  function loadDialog() {
+    const tk = window.CMTickets && A.ws().canCreate, n = projects().length, t = tk && window.CMTickets.has(A) ? A.data().settings.tickets : null;
+    const now = function (x) { return '<small class="muted">' + (x ? L("Loaded now: ", "Carregados agora: ") + x : L("Nothing loaded yet", "Nada carregado ainda")) + "</small>"; };
+    A.modal("<h2>" + IC("upload", 18) + " " + L("Load projects and tickets", "Carregar projetos e chamados") + '</h2><p class="muted small">' + L("Choose one or both GLPI files (.xlsx or .csv). You review each one before anything is saved.", "Escolha um ou os dois arquivos do GLPI (.xlsx ou .csv). Você revisa cada um antes de gravar.") + '</p><form class="pl-form" id="pfLoad"><label>1. ' + L("Projects file", "Arquivo de projetos") + '<input type="file" name="p" accept=".xlsx,.csv">' + now(n) + "</label>" +
+      (tk ? "<label>2. " + L("Tickets file", "Arquivo de chamados") + '<input type="file" name="t" accept=".xlsx,.csv">' + now(t ? Number(t.n).toLocaleString(window.MB_LOCALE || "pt-BR") : 0) + "</label>" : '<p class="muted small">' + L("The owner of the workspace loads the tickets.", "Quem carrega os chamados é o dono do workspace.") + "</p>") +
+      '<div class="pl-row-end"><button type="button" class="pl-btn" data-close>' + L("Cancel", "Cancelar") + '</button><button class="pl-btn primary" id="pfLoadGo" disabled>' + L("Next", "Avançar") + "</button></div></form>", function (box, close) {
+      const f = box.querySelector("#pfLoad"), go = box.querySelector("#pfLoadGo"), P = function () { return f.p.files[0]; }, T = function () { return f.t && f.t.files[0]; };
+      f.onchange = function () { go.disabled = !(P() || T()); };
+      f.onsubmit = function (e) { e.preventDefault(); const p = P(), q = T(); if (!p && !q) return; close(); const second = q ? function () { window.CMTickets.importDialog(A, q); } : null; if (p) importDialog(p, second); else second(); };
+    });
+  }
+  function importDialog(preset, after) {
     const s = S(), KEEP = L("(not imported)", "(não importar)");
     const STEPS = [L("File", "Arquivo"), L("Columns", "Colunas"), L("Status and islands", "Status e ilhas"), L("Review", "Revisão")];
     A.modal("<h2>" + IC("upload", 18) + " " + L("Import the GLPI project export", "Importar a exportação de projetos do GLPI") + '</h2><ol class="pf-steps" id="pfSteps"></ol>' +
@@ -782,10 +799,11 @@
         readFile(fl).then(function (r) {
           if (f.file.files[0] !== fl) return;
           if (r.cfg) map = Object.assign(map, r.cfg); if (r.ref) f.ref.value = r.ref;
+          if (headersOf(r.base).some(function (h) { return norm(h) === "numero do chamado"; })) throw new Error(L("This is the tickets file. Choose the projects file here.", "Este é o arquivo de chamados. Escolha aqui o de projetos."));
           raw = r.base; heads = headersOf(raw); cols = guessCols(heads, s.cols); states = {};
           fi.innerHTML = raw.length ? '<p class="small"><b>' + raw.length + "</b> " + L("rows", "linhas") + " · <b>" + heads.length + "</b> " + L("columns", "colunas") + "</p>" : warn(L("The file has no rows.", "O arquivo não tem linhas."));
           go.disabled = !ok();
-        }, function (e) { fi.innerHTML = '<p class="d-err">' + esc(e.message) + "</p>"; });
+        }).catch(function (e) { fi.innerHTML = '<p class="d-err">' + esc(e.message) + "</p>"; });
       };
       back.onclick = function () { step--; draw(); };
       f.onsubmit = function (e) {
@@ -794,10 +812,10 @@
         saving = true; go.disabled = back.disabled = true; go.textContent = L("Importing…", "Importando…");
         apply(parsed, { org: f.org.value.trim(), ref: f.ref.value, map: map, file: file, year: Number(f.year.value) || null, cols: cols, states: Object.keys(states).map(function (v) { return { n: v, s: states[v] }; }) }).then(function (r) {
           close(); A.toast(L("Imported: ", "Importado: ") + r.created + L(" new, ", " novos, ") + r.updated + L(" updated", " atualizados") + (r.missing ? " · " + r.missing + L(" not in this export", " não vieram nesta exportação") : ""));
-          st.island = null; st.item = null;
+          st.island = null; st.item = null; if (after) after();
         }, function (er) { saving = false; back.disabled = false; go.disabled = false; go.textContent = L("Confirm import", "Confirmar importação"); A.fail(er); });
       };
-      draw();
+      draw(); if (preset) { const dt = new DataTransfer(); dt.items.add(preset); f.file.files = dt.files; f.file.onchange(); }
     });
   }
   /* programmatic import (same rules as the dialog) – rows as in the GLPI export */
@@ -806,5 +824,5 @@
     const ps = parse(rows, map); if (meta.year) ps.rows = ps.rows.filter(function (x) { return inYear(x, meta.year); });
     return apply(ps, { org: meta.org, ref: meta.ref, map: map, file: meta.file, year: meta.year });
   }
-  window.CMPortfolio = { render: render, importDialog: function (api) { A = api || A; importDialog(); }, importRows: function (rows, meta, api) { A = api || A; return importRows(rows, meta); }, _parse: parse, _sitFromState: sitFromState, pdfDialog: function (api) { A = api || A; pdfDialog("tickets"); }, csvRows: csvRows, pdfHtml: function (o, api) { A = api || A; return pdfHtml(o); }, reset: function () { st.island = null; st.item = null; st.f = {}; } };
+  window.CMPortfolio = { render: render, importDialog: function (api) { A = api || A; importDialog(); }, loadDialog: function (api) { A = api || A; loadDialog(); }, importRows: function (rows, meta, api) { A = api || A; return importRows(rows, meta); }, _parse: parse, _sitFromState: sitFromState, pdfDialog: function (api) { A = api || A; pdfDialog("tickets"); }, csvRows: csvRows, pdfHtml: function (o, api) { A = api || A; return pdfHtml(o); }, reset: function () { st.island = null; st.item = null; st.f = {}; } };
 })();

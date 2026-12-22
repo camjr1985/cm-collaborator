@@ -660,3 +660,18 @@ Tickets|Tickets
 Sort|Ordenar
 resolved in |resuelto en 
 open for |abierto desde hace 
+Load projects and tickets|Cargar proyectos y tickets
+No projects yet. Load the two GLPI files, projects and tickets, to build the complete view. You can also load only one of them.|Aún no hay proyectos. Cargue los dos archivos de GLPI, proyectos y tickets, para montar la visión completa. También puede cargar solo uno.
+Loaded now: |Cargados ahora: 
+Nothing loaded yet|Nada cargado todavía
+Choose one or both GLPI files (.xlsx or .csv). You review each one before anything is saved.|Elija uno o los dos archivos de GLPI (.xlsx o .csv). Revisa cada uno antes de guardar.
+Projects file|Archivo de proyectos
+Tickets file|Archivo de tickets
+The owner of the workspace loads the tickets.|Los tickets los carga el propietario del espacio de trabajo.
+This is the tickets file. Choose the projects file here.|Este es el archivo de tickets. Elija aquí el de proyectos.
+Tickets still open|Tickets abiertos
+Tickets resolved|Tickets resueltos
+Open the ticket list|Ver la lista de tickets
+Tickets opened and resolved by month|Tickets abiertos y resueltos por mes
+Click a unit to see its results.|Haga clic en la unidad para ver sus resultados.
+The results are in the Portfolio. To see the list and open each ticket, import the ticket file.|Los resultados están en el Portafolio. Para ver la lista y filtrar cada ticket, importe el archivo de tickets.
