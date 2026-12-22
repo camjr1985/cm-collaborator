@@ -639,6 +639,7 @@
     { k: "end", t: "date", l: function () { return L("Planned end", "Fim planejado"); }, n: ["Data planejada para fim", UI("Fim planejado"), "Planned end"] },
     { k: "realStart", t: "date", l: function () { return L("Actual start", "Início real"); }, n: ["Data real do começo", "Data real do comeco", UI("Início real")] },
     { k: "realEnd", t: "date", l: function () { return L("Actual end", "Fim real"); }, n: ["Data real de fim", UI("Fim real")] },
+    { k: "created", t: "date", l: function () { return L("Creation date", "Data de criação"); }, n: ["Data de criação", "Data de criacao", "Creation date"] },
     { k: "upd", t: "date", l: function () { return L("Last update", "Última atualização"); }, n: [UI("Última atualização")] },
     { k: "resp", l: function () { return L("Customer owner", "Responsável do cliente"); }, n: [UI("Responsável Cliente")] },
     { k: "approach", l: function () { return L("Approach", "Abordagem"); }, n: [UI("Abordagem"), "Approach"] },
@@ -671,12 +672,12 @@
       const group = tx("group"), state = tx("state"), sit = states && states[state] ? states[state] : sitFromState(state);
       if (sit === "skip") return;
       out.push({ id: id, title: name, group: group, island: map[group] || tx("island") || UNMAPPED, unit: tx("unit"), prio: tx("prio"), state: state, sit: sit, gtype: tx("gtype"), progress: pct(g("progress")),
-        start: dt("start"), end: dt("end"), realStart: dt("realStart"), realEnd: dt("realEnd"), level: levelOf(g("level")), approach: tx("approach"), resp: tx("resp"), upd: dt("upd"), imp: tx("imp"), urg: tx("urg"), note: tx("note") });
+        start: dt("start"), end: dt("end"), realStart: dt("realStart"), realEnd: dt("realEnd"), level: levelOf(g("level")), approach: tx("approach"), resp: tx("resp"), upd: dt("upd"), created: dt("created"), imp: tx("imp"), urg: tx("urg"), note: tx("note") });
     });
     return { rows: out, skipped: skipped, badDates: badDates };
   }
-  /* results of one year: every open project, plus what was closed in that year (without an actual end date: closed projects last updated in it) */
-  function inYear(r, y) { const s = rowSit(r); return (s !== "done" && s !== "cancelled") || (r.realEnd || r.upd || "").slice(0, 4) === String(y); }
+  /* results of one year: the projects created in it. Files without the creation date: every open project plus what was closed in that year */
+  function inYear(r, y) { if (r.created) return r.created.slice(0, 4) === String(y); const s = rowSit(r); return (s !== "done" && s !== "cancelled") || (r.realEnd || r.upd || "").slice(0, 4) === String(y); }
   const PF_STATUSES = function () { return [{ id: "backlog", name: UI("Backlog"), cat: "todo" }, { id: "doing", name: L("In progress", "Em andamento"), cat: "doing" }, { id: "blocked", name: L("Blocked", "Bloqueado"), cat: "doing" }, { id: "done", name: L("Done", "Concluído"), cat: "done" }, CANC()]; };
   const CANC = function () { return { id: "cancelled", name: L("Cancelled", "Cancelado"), cat: "done" }; };
   /* writes everything in one multi-path update; keeps pfSvc / pfNote that people typed in the platform */
@@ -753,7 +754,7 @@
     const STEPS = [L("File", "Arquivo"), L("Columns", "Colunas"), L("Status and islands", "Status e ilhas"), L("Review", "Revisão")];
     A.modal("<h2>" + IC("upload", 18) + " " + L("Import the GLPI project export", "Importar a exportação de projetos do GLPI") + '</h2><ol class="pf-steps" id="pfSteps"></ol>' +
       '<form class="pl-form" id="pfImp"><div id="pfS0"><p class="muted small">' + L("Choose the file. You will review the columns, the statuses and the result before importing; nothing is saved until you confirm.", "Escolha o arquivo. Você revisa as colunas, os status e o resultado antes de importar; nada é gravado até confirmar.") + '</p><div class="g2"><label>' + L("Organisation", "Organização") + '<input name="org" value="' + esc(s.org || "") + '" placeholder="FUABC"></label><label>' + L("Reference date", "Data-base") + '<input type="date" name="ref" value="' + esc(today()) + '"></label></div>' +
-      "<label>" + L("Results year (optional): open projects plus those closed in the year, with the January to December view", "Ano dos resultados (opcional): projetos em aberto e os encerrados no ano, com a visão de janeiro a dezembro") + '<input type="number" name="year" min="2000" max="2100" step="1" value="' + esc(s.year || "") + '" placeholder="' + new Date().getFullYear() + '"></label>' +
+      "<label>" + L("Results year (optional): projects created in the year, with the January to December view", "Ano dos resultados (opcional): projetos criados no ano, com a visão de janeiro a dezembro") + '<input type="number" name="year" min="2000" max="2100" step="1" value="' + esc(s.year || "") + '" placeholder="' + new Date().getFullYear() + '"></label>' +
       "<label>" + L("File (.xlsx or .csv)", "Arquivo (.xlsx ou .csv)") + '<input type="file" name="file" accept=".xlsx,.csv"></label><div id="pfFile"></div></div><div id="pfPrev"></div>' +
       '<div class="pl-row-end"><button type="button" class="pl-btn" data-close>' + L("Cancel", "Cancelar") + '</button><button type="button" class="pl-btn" id="pfBack" hidden>' + L("Back", "Voltar") + '</button><button class="pl-btn primary" id="pfGo" disabled>' + L("Next", "Avançar") + "</button></div></form>", function (box, close) {
       const f = box.querySelector("#pfImp"), prev = box.querySelector("#pfPrev"), go = box.querySelector("#pfGo"), back = box.querySelector("#pfBack"), fi = box.querySelector("#pfFile");
@@ -797,7 +798,7 @@
         const up = rows.filter(function (x) { return ex[x.id]; }), ch = up.filter(function (x) { return ex[x.id].status !== x.sit; }).length, n = function (k, v) { return rows.filter(function (x) { return x[k] === v; }).length; };
         const isl = {}; rows.forEach(function (x) { isl[x.island] = (isl[x.island] || 0) + 1; });
         const row = function (a, b) { return "<div><span>" + a + "</span><b>" + b + "</b></div>"; };
-        return '<div class="pf-prev"><p><b>' + rows.length + "</b> " + L("projects", "projetos") + " · <b>" + (rows.length - up.length) + "</b> " + L("new", "novos") + " · <b>" + up.length + "</b> " + L("to update", "para atualizar") + (ch ? " (" + ch + " " + L("change status", "mudam de status") + ")" : "") + (yr && all.rows.length > rows.length ? " · " + (all.rows.length - rows.length) + " " + L("closed in other years (left out)", "encerrados em outros anos (fora)") : "") + "</p>" +
+        return '<div class="pf-prev"><p><b>' + rows.length + "</b> " + L("projects", "projetos") + " · <b>" + (rows.length - up.length) + "</b> " + L("new", "novos") + " · <b>" + up.length + "</b> " + L("to update", "para atualizar") + (ch ? " (" + ch + " " + L("change status", "mudam de status") + ")" : "") + (yr && all.rows.length > rows.length ? " · " + (all.rows.length - rows.length) + " " + L("of other years (left out)", "de outros anos (fora)") : "") + "</p>" +
           '<div class="pf-kv">' + SIT_ORDER.map(function (k) { return row(esc(SIT[k].n()), n("sit", k)); }).join("") + LEVEL_ORDER.map(function (k) { return row(esc(LEVEL[k].n()), n("level", k)); }).join("") + "</div>" +
           '<p class="muted small">' + Object.keys(isl).map(function (k) { return esc(k) + ": " + isl[k]; }).join(" · ") + "</p>" +
           (all.skipped.length ? warn(all.skipped.length + " " + L("without an ID (ignored)", "sem ID (ignorados)") + ": " + esc(all.skipped.slice(0, 3).join("; ")) + (all.skipped.length > 3 ? "…" : "")) : "") + (dup.length ? warn(L("Repeated IDs in the file (fix the file or the ID column): ", "IDs repetidos no arquivo (corrija o arquivo ou a coluna de ID): ") + esc(dup.slice(0, 8).join(", "))) : "") + (all.badDates.length ? warn(all.badDates.length + " " + L("dates were not recognised and will be empty", "datas não reconhecidas ficarão vazias")) : "") + (isl[UNMAPPED] ? warn(isl[UNMAPPED] + " " + L("projects without an island", "projetos sem ilha")) : "") +
@@ -833,5 +834,5 @@
     const ps = parse(rows, map); if (meta.year) ps.rows = ps.rows.filter(function (x) { return inYear(x, meta.year); });
     return apply(ps, { org: meta.org, ref: meta.ref, map: map, file: meta.file, year: meta.year });
   }
-  window.CMPortfolio = { render: render, importDialog: function (api) { A = api || A; importDialog(); }, page: function (n) { st.pg = n; st.island = null; st.item = null; }, loadDialog: function (api) { A = api || A; loadDialog(); }, importRows: function (rows, meta, api) { A = api || A; return importRows(rows, meta); }, _parse: parse, _sitFromState: sitFromState, pdfDialog: function (api) { A = api || A; pdfDialog("tickets"); }, csvRows: csvRows, pdfHtml: function (o, api) { A = api || A; return pdfHtml(o); }, reset: function () { st.island = null; st.item = null; st.f = {}; } };
+  window.CMPortfolio = { render: render, importDialog: function (api) { A = api || A; importDialog(); }, page: function (n) { st.pg = n; st.island = null; st.item = null; }, loadDialog: function (api) { A = api || A; loadDialog(); }, importRows: function (rows, meta, api) { A = api || A; return importRows(rows, meta); }, _parse: parse, _inYear: inYear, _sitFromState: sitFromState, pdfDialog: function (api) { A = api || A; pdfDialog("tickets"); }, csvRows: csvRows, pdfHtml: function (o, api) { A = api || A; return pdfHtml(o); }, reset: function () { st.island = null; st.item = null; st.f = {}; } };
 })();

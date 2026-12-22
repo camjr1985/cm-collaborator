@@ -8413,7 +8413,9 @@
   "Next page": "Página siguiente",
   "Page ": "Página ",
   "Pages": "Páginas",
-  " of ": " de "
+  " of ": " de ",
+  "Creation date": "Fecha de creación",
+  "Results year (optional): projects created in the year, with the January to December view": "Año de los resultados (opcional): proyectos creados en el año, con la vista de enero a diciembre"
 });
   const own = function (o,k) { return Object.prototype.hasOwnProperty.call(o,k); };
   function text(s) {
