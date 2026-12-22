@@ -149,7 +149,7 @@
   const VIEWS = { colaboracao: "boards", planejamento: "plans", itsm: "itsm", "business-game": "games", saude: "sst" };
   let DIR = null; /* context of the module directory (hub-dir.js) */
   function applyView(el) {
-    const rt = (location.hash || "").slice(1).split(":"), v = rt[0] === "empresa" ? "company" : VIEWS[rt[0]] || "";
+    const rt = (location.hash || "").slice(1).split(":"), v = rt[0] === "empresa" ? "company" : rt[0] === "espaco" ? "space" : VIEWS[rt[0]] || "";
     let co = ""; try { co = decodeURIComponent(rt.slice(1).join(":")); } catch (e) { /* malformed link */ }
     el.dataset.view = v;
     const mt = el.querySelector('[data-smod="' + ({ boards: "collab", plans: "planning", games: "game", itsm: "itsm", sst: "sst" })[v] + '"]'); if (mt) mt.click();
