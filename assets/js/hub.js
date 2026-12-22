@@ -146,26 +146,14 @@
       }).join("") + "</div></section>";
   }
   /* module views reached from the top-bar "Módulos" switcher: #colaboracao · #planejamento · #business-game */
-  const VIEWS = { colaboracao: "boards", planejamento: "plans", "business-game": "games" };
+  const VIEWS = { colaboracao: "boards", planejamento: "plans", itsm: "itsm", "business-game": "games", saude: "sst" };
+  let DIR = null; /* context of the module directory (hub-dir.js) */
   function applyView(el) {
     const v = VIEWS[(location.hash || "").slice(1)] || "";
     el.dataset.view = v;
-    const mt = el.querySelector('[data-smod="' + ({ boards: "collab", plans: "planning", games: "game" })[v] + '"]'); if (mt) mt.click();
-    el.querySelectorAll(".ws-sec").forEach(function (sec) {
-      if (!v) { sec.classList.remove("vf-empty"); return; }
-      const sel = v === "plans" ? ".is-plan" : v === "games" ? ".is-game" : ".board-card:not(.is-plan):not(.is-game):not(.is-itsm)";
-      sec.classList.toggle("vf-empty", !sec.querySelector(sel) && !(v === "games" && sec.querySelector("[data-newgame]:not(.locked)")) && !(v === "plans" && sec.querySelector("[data-newplan]")));
-    });
-    let bar = el.querySelector(".view-bar");
-    if (!v) { if (bar) bar.remove(); return; }
-    const T = { boards: [LL("Collaboration", "Colaboração"), LL("Your boards, by workspace. Start a new one from a template.", "Seus quadros, por workspace. Comece um novo a partir de um template.")],
-      plans: [LL("Planning", "Planejamento"), LL("Your plannings, by workspace. Create a new one with the methods below.", "Seus planejamentos, por workspace. Crie um novo com os métodos abaixo.")],
-      games: ["Business Game", LL("Your games, by workspace. Professors create a new game with “New game”.", "Suas partidas, por workspace. Professores criam uma nova partida em “Nova partida”.")] }[v];
-    const mid = v === "plans" ? "planning" : v === "games" ? "game" : "collab", mic = window.CMModules && window.CMModules.icon ? '<span class="mod-tile-ic" data-m="' + mid + '">' + window.CMModules.icon(mid, 18) + "</span> " : "";
-    const html = '<div class="view-bar"><div><span class="eyebrow">' + esc(LL("Module", "Módulo")) + '</span><h2>' + mic + esc(T[0]) + '</h2><p class="muted small">' + esc(T[1]) + '</p></div><a class="btn sm" href="#">' + esc(LL("Show everything", "Ver tudo")) + "</a></div>";
-    if (bar) bar.outerHTML = html; else { const ub = el.querySelector(".userbar"); if (ub) ub.insertAdjacentHTML("afterend", html); }
-    el.querySelector(".view-bar a").onclick = function (e) { e.preventDefault(); history.replaceState(null, "", location.pathname + location.search); applyView(el); };
-    window.scrollTo({ top: 0 });
+    const mt = el.querySelector('[data-smod="' + ({ boards: "collab", plans: "planning", games: "game", itsm: "itsm", sst: "sst" })[v] + '"]'); if (mt) mt.click();
+    if (DIR && window.CMHubDir) window.CMHubDir.draw(el, v, DIR);
+    if (v) window.scrollTo({ top: 0 });
   }
   function planCard(id, p, wsName) {
     const m = (window.PLAN_METHODS || {})[p.method] || {};
@@ -542,6 +530,8 @@
           n.innerHTML = LL("Contact the administrator who invited you", "Fale com o administrador que convidou você") + ' – <a href="mailto:' + esc(v.by) + '">' + esc(v.by) + "</a> – " + LL("to be added to a workspace, company or plan.", "para ser incluído(a) num workspace, empresa ou plano.") + (v.note ? '<br><span class="small">' + esc(v.note) + "</span>" : "");
         }, function () { /* no invite record */ });
         bindFeedback();
+        DIR = { wss: wss, admin: admin, me: ME, A: A, isOwner: isOwner, wsMods: wsMods, plan: PLAN === "admin" ? null : PLAN, owned: OWNED, toast: toast, planLimit: planLimit, home: function () { applyView(el); },
+          createBoard: function (w) { createDialog("blank", wss, w); }, createPlan: function (w) { planDialog(wss, w); } };
         applyView(el); window.addEventListener("hashchange", function () { applyView(el); });
         el.querySelectorAll("[data-howto]").forEach(function (b) { b.onclick = function () { welcomeDialog(user); }; });
         db.ref("announcement").once("value").then(function (s) {

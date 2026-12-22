@@ -110,9 +110,9 @@
       { id: "security", name: L("Account security", "Segurança da conta"), desc: L("Optional authenticator and mobile setup guide", "Autenticador opcional e guia no celular"), core: true, icon: "lock", href: "conta/seguranca/" },
       { id: "collab", name: L("Collaboration", "Colaboração"), desc: L("AI whiteboards, templates and live workshops", "Quadros colaborativos com IA, templates e dinâmicas ao vivo"), core: true, icon: "board", href: "workspaces/#colaboracao" },
       { id: "planning", name: L("Planning", "Planejamento"), desc: L("Roadmap, Waterfall, Scrum, Kanban, OKRs and reports", "Roadmap, Waterfall, Scrum, Kanban, OKRs e relatórios"), core: true, icon: "planning", href: "workspaces/#planejamento" },
-      { id: "itsm", name: "ITSM", desc: L("Service management (ITIL 4)", "Gestão de serviços (ITIL 4)"), icon: "itsm", href: "itsm/" },
+      { id: "itsm", name: "ITSM", desc: L("Service management (ITIL 4)", "Gestão de serviços (ITIL 4)"), icon: "itsm", href: "workspaces/#itsm" },
       { id: "game", name: "Business Game", desc: L("Business simulation for education", "Simulação empresarial para educação"), icon: "game", href: "workspaces/#business-game" },
-      { id: "sst", name: L("Health", "Saúde"), desc: L("Work health & safety centre and SHE", "Central de Saúde e Segurança do Trabalho e SHE"), icon: "sst", href: "sst/" }
+      { id: "sst", name: L("Health", "Saúde"), desc: L("Work health & safety centre and SHE", "Central de Saúde e Segurança do Trabalho e SHE"), icon: "sst", href: "workspaces/#saude" }
     ];
   }
   const pageOk = {};
@@ -208,8 +208,7 @@
           const a = apps().find(function (x) { return x.id === b.dataset.app; }); close();
           if (!a.core && !acc.admin && !(acc[a.id] && acc[a.id].ok)) return contact(a.id, ((acc[a.id] || {}).ws || [])[0]);
           if (a.id === "itsm" && !avail.itsm) return soon(a.name);
-          const ws = ((acc[a.id] || {}).ws || [])[0];
-          const url = BASE + a.href + ((a.id === "itsm" || a.id === "sst") && ws ? "?ws=" + encodeURIComponent(ws) : "");
+          const url = BASE + a.href; /* every module opens its directory: spaces and items by company */
           if (location.href.split("#")[0] === url.split("#")[0] && url.indexOf("#") > 0) { location.hash = url.split("#")[1]; return; }
           location.href = url;
         }; });

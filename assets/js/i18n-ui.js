@@ -8280,7 +8280,22 @@
   " is still blank.": " todavía está en blanco.",
   "Difference": "Diferencia",
   "Projects that differ": "Proyectos con diferencia",
-  "Compare": "Comparar"
+  "Compare": "Comparar",
+  "Open health centre": "Abrir central de Salud",
+  "Nothing in this module yet.": "Todavía no hay nada en este módulo.",
+  "Also here:": "También aquí:",
+  "This company has no spaces yet.": "Esta empresa todavía no tiene espacios.",
+  "Shared with me": "Compartidos conmigo",
+  "Companies": "Empresas",
+  "Nothing found.": "No se encontró nada.",
+  "Show spaces without items in this module": "Mostrar espacios sin elementos en este módulo",
+  "New space": "Nuevo espacio",
+  "A space (workspace) holds the boards, plannings and other modules of a team.": "Un espacio (workspace) reúne los tableros, planificaciones y demás módulos de un equipo.",
+  "No company (personal)": "Sin empresa (personal)",
+  "Create space": "Crear espacio",
+  "The company plan allows ": "El plan de la empresa permite ",
+  "Space created": "Espacio creado",
+  "Search by name": "Buscar por nombre"
 });
   const own = function (o,k) { return Object.prototype.hasOwnProperty.call(o,k); };
   function text(s) {
