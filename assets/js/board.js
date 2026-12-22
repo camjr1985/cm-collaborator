@@ -2487,7 +2487,7 @@
       return Promise.all([window.CMAuth.isAdmin(), db.ref("boards/" + CFG.id + "/info").once("value")]).then(function (r) {
         const admin = r[0], info = r[1].val();
         if (!info) return gateScreen("Board not found", t("This board does not exist or was removed."), '<a class="btn primary" href="' + ROOT + 'workspaces/">' + t("My boards") + "</a>");
-        const wsP = info.ws ? db.ref("workspaces/" + info.ws + "/info/name").once("value").then(function (s) { return s.val(); }, function () { return null; }) : Promise.resolve(null);
+        const wsP = info.ws ? Promise.all(["name", "org"].map(function (k) { return db.ref("workspaces/" + info.ws + "/info/" + k).once("value").then(function (s) { return s.val(); }, function () { return null; }); })).then(function (v) { CFG.wsOrg = v[1]; return v[0]; }) : Promise.resolve(null);
         const roleP = admin ? Promise.resolve("editor") : db.ref("workspaces/" + info.ws + "/members/" + key + "/role").once("value").then(function (s) { return s.val() || "viewer"; });
         const ownP = info.ws && !admin ? db.ref("workspaces/" + info.ws + "/info/owner").once("value").then(function (s) { return s.val() === key; }, function () { return false; }) : Promise.resolve(admin);
         return Promise.all([wsP, roleP, ownP]).then(function (x) {
@@ -2500,7 +2500,7 @@
           CFG.readOnly = role === "viewer" && !x[2]; /* the workspace owner is not always listed as a member */
           CFG.isAdmin = admin;
           CFG.signedIn = true;
-          CFG.crumbs = [{ label: t("My boards"), href: ROOT + "workspaces/" }].concat(wsName ? [{ label: wsName }] : []).concat([{ label: CFG.title }]);
+          CFG.crumbs = [{ label: t("My boards"), href: ROOT + (window.CMModules ? window.CMModules.back("collab", { org: CFG.wsOrg }) : "workspaces/") }].concat(wsName ? [{ label: wsName }] : []).concat([{ label: CFG.title }]);
           me.id = user.uid;
           if (!me.name) me.name = user.displayName || user.email.split("@")[0];
           saveMe();

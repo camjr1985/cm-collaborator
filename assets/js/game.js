@@ -340,7 +340,7 @@
     document.title = (info.title || "Business Game") + " · " + (window.CMCOLLAB_BRAND || "CM Collaborator");
     document.documentElement.lang = LOCALE[LANG];
     if (b.color) document.documentElement.style.setProperty("--inst", b.color); else document.documentElement.style.removeProperty("--inst");
-    app.innerHTML = '<header class="gm-top"><a class="gm-back" href="../workspaces/" title="' + X("Meus quadros", "My boards", "Mis tableros") + '">' + IC("back", 18) + "</a>" +
+    app.innerHTML = '<header class="gm-top"><a class="gm-back" href="' + (window.CMModules ? "../" + window.CMModules.back("game", wsInfo) : "../workspaces/") + '" title="' + X("Meus quadros", "My boards", "Mis tableros") + '">' + IC("back", 18) + "</a>" +
       (b.logo ? '<img class="gm-inst-logo" src="' + esc(b.logo) + '" alt="">' : '<span class="gm-logo">CM</span>') +
       '<div class="gm-title"><h1>' + esc(info.title || "Business Game") + '</h1><span class="gm-sub">' + esc((b.name ? b.name + " · " : "") + "Business Game · " + scenName(cfg.scenario)) + "</span></div>" +
       '<span class="gm-chip ' + (r && r.status === "open" ? "open" : "") + '">' + (cr ? W("round") + " " + cr + "/" + totalRounds() + " · " + roundStatus(cr) : X("Em preparação", "Setting up", "En preparación")) + "</span>" +
@@ -1207,7 +1207,7 @@
       const mods = wsInfo.modules, list = Array.isArray(mods) ? mods : (mods && typeof mods === "object" ? Object.keys(mods).map(function (k) { return mods[k] === true ? k : mods[k]; }) : null);
       if (list && list.indexOf("game") < 0) return gate(X("Business Game não disponível neste workspace", "Business Game is not available in this workspace", "Business Game no disponible en este workspace"), X("Este workspace não inclui o módulo Business Game. Escolha outro workspace ou peça ao administrador para incluir o módulo.", "This workspace does not include the Business Game module. Pick another workspace or ask the administrator to add it.", "Este workspace no incluye el módulo Business Game."));
       const c0 = LANG === "en" ? "USD" : LANG === "pt-pt" || LANG === "es" ? "EUR" : "BRL";
-      app.innerHTML = '<header class="gm-top"><a class="gm-back" href="../workspaces/">' + IC("back", 18) + '</a><span class="gm-logo">CM</span><div class="gm-title"><h1>' + X("Nova partida", "New game", "Nueva partida") + '</h1><span class="gm-sub">Business Game · ' + esc(wsInfo.name || wsId) + "</span></div></header>" +
+      app.innerHTML = '<header class="gm-top"><a class="gm-back" href="' + (window.CMModules ? "../" + window.CMModules.back("game", wsInfo) : "../workspaces/") + '">' + IC("back", 18) + '</a><span class="gm-logo">CM</span><div class="gm-title"><h1>' + X("Nova partida", "New game", "Nueva partida") + '</h1><span class="gm-sub">Business Game · ' + esc(wsInfo.name || wsId) + "</span></div></header>" +
         '<main class="gm-view"><form class="gm-panel gm-form gm-new" id="newF"><h2>' + X("Criar partida", "Create game", "Crear partida") + "</h2>" +
         '<label class="gm-f"><span>' + X("Nome da partida (turma)", "Game name (class)", "Nombre de la partida (curso)") + '</span><input name="title" required maxlength="80" placeholder="' + esc(X("Ex.: Administração 5º semestre – 2026/2", "E.g. Business 101 – Fall 2026", "Ej.: Administración 5º semestre")) + '"></label>' +
         '<div class="gm-fg"><label class="gm-f"><span>' + X("Modo do jogo", "Game mode", "Modo de juego") + '</span><select name="mode">' + modeOptions("project") + "</select></label>" +

@@ -1055,6 +1055,22 @@ button.ochip:hover { border-color: rgba(44,196,179,.55); color: var(--ink); }
 .mdir-ws p { margin: 8px 0 0; }
 .mdir-oth button { font: inherit; font-size: var(--fs-12); border: 1px solid var(--line); border-radius: 99px; background: none; color: var(--ink-2); padding: 2px 10px; margin: 0 4px 4px 0; cursor: pointer; }
 .mdir-oth button:hover { border-color: var(--brand); color: var(--ink); }
+.mdir-oth a { display: inline-block; font-size: var(--fs-13); border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; margin: 0 4px 4px 0; color: var(--ink); }
+#hub[data-view="company"] > .start-sec { display: none; }
+.mdir-ws li b { font-size: var(--fs-14); font-weight: 600; }
+.mdir-hc { margin: 12px 0 0; }
+.mdir-back { display: inline-block; margin-bottom: 12px; font-weight: 600; font-size: var(--fs-14); }
+.mdir-h h2 small { font-size: var(--fs-16); font-weight: 500; }
+.mdir-b.one { display: block; }
+.mdir-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.mdir-tile { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 12px 14px; color: var(--ink); }
+.mdir-tile:hover { border-color: var(--brand); text-decoration: none; }
+.mdir-tile b { display: block; font-size: var(--fs-24); line-height: 1.2; font-variant-numeric: tabular-nums; } .mdir-tile span { font-size: var(--fs-13); color: var(--ink-2); }
+.mdir-ws h4 { display: flex; align-items: center; gap: 8px; }
+.mdir-sp h5 { margin: 12px 0 0; font-size: var(--fs-13); color: var(--ink-2); font-weight: 600; } .mdir-sp ul { margin-top: 4px; }
+.mdir-pp { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; font-size: var(--fs-13); }
+.mdir-pp summary { cursor: pointer; overflow-wrap: anywhere; } .mdir-pp ul { margin-left: 16px; }
+#mdSpaces, #mdPeople { scroll-margin-top: 80px; }
 #spF { display: grid; gap: 12px; }
 #spF [hidden] { display: none; }
 @media (max-width: 760px) {

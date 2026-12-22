@@ -177,7 +177,7 @@
     document.body.classList.toggle("no-sp", !spOn());
     const who = {}; items().forEach(function (i) { if (i.assignee) who[i.assignee] = 1; }); Object.keys(members).forEach(function (k) { who[members[k].email] = 1; });
     app.innerHTML =
-      '<header class="pl-top"><a class="pl-back" href="' + (info.board ? "../board/?id=" + encodeURIComponent(info.board) : "../workspaces/") + '" title="' + (info.board ? L("Back to the board", "Voltar ao quadro") : L("My boards", "Meus quadros")) + '">←</a><span class="pl-logo">CM</span>' +
+      '<header class="pl-top"><a class="pl-back" href="' + (window.CMModules ? "../" + window.CMModules.back("planning", wsInfo) : "../workspaces/") + '" title="' + L("Back to the plannings", "Voltar aos planejamentos") + '">←</a><span class="pl-logo">CM</span>' +
       '<div class="pl-title"><span class="pl-ws">' + esc(wsInfo.name || info.ws) + " · " + IC(m.icon, 13) + " " + esc(m.name) + '</span><h1>' + esc(info.title) + "</h1></div>" +
       '<nav class="pl-tabs">' + views.map(function (v) { return '<button data-view="' + v + '" class="' + (v === view ? "on" : "") + '">' + esc((m.label && m.label[v]) || VIEWN[v]) + (v === "okr" && window.CMNewBadge ? window.CMNewBadge("okr") : "") + "</button>"; }).join("") + "</nav>" +
       '<div class="pl-actions">' + (canEdit ? '<button class="pl-btn primary" id="newBtn">' + IC("plus", 16) + " " + L("Create", "Criar") + " ▾</button>" : '<span class="pl-ro">' + L("View only", "Só leitura") + "</span>") +

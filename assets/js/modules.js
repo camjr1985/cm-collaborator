@@ -235,5 +235,8 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else setTimeout(start, 0);
 
-  window.CMModules = { LIST: LIST, PACKAGES: PACKAGES, get: get, active: active, has: has, forWorkspace: forWorkspace, gate: gate, request: request, key: key, access: access, contact: contact, apps: apps, icon: modIcon, video: videoHtml, showVideo: showVideo };
+  /* "Back" from an item: the list of its module, inside its company (then the list goes back to the company overview) */
+  const BACK = { collab: "colaboracao", planning: "planejamento", itsm: "itsm", game: "business-game", sst: "saude" };
+  function back(mod, wsInfo) { const o = wsInfo && wsInfo.org; return "workspaces/#" + (BACK[mod] || "") + (o ? ":" + encodeURIComponent(o) : ""); }
+  window.CMModules = { back: back, LIST: LIST, PACKAGES: PACKAGES, get: get, active: active, has: has, forWorkspace: forWorkspace, gate: gate, request: request, key: key, access: access, contact: contact, apps: apps, icon: modIcon, video: videoHtml, showVideo: showVideo };
 })();
