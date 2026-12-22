@@ -878,6 +878,10 @@ body.no-sp .kb-card .pts, body.no-sp .bl-row .pts, body.no-sp .sp-f, body.no-sp 
 .pl-view.br-on .pf-t tbody tr.grp, .pl-view.br-on .pf-t tbody tr.grp:nth-child(even) { background: var(--br-tile); }
 .pl-view.br-on .pf-yt td.nod { color: var(--br-ink2); }
 .pl-card.pf-impcard { max-width: 920px; width: 100%; }
+.pf-sw { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pf-sw label { display: flex; gap: 8px; align-items: center; font-size: var(--fs-13); font-weight: 600; color: var(--ink2); min-width: 0; max-width: 100%; }
+.pf-sw select { font: inherit; font-size: var(--fs-13); font-weight: 600; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); min-width: 0; max-width: min(380px, 100%); }
+.pl-view.br-on .pf-sw label { color: var(--br-ink2); }
 .pf-steps { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 8px 0 12px; padding: 0; font-size: var(--fs-13); color: var(--ink3); }
 .pf-steps b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 99px; border: 1px solid var(--line); font-size: var(--fs-12); margin-right: 2px; }
 .pf-steps .on { color: var(--ink); font-weight: 600; } .pf-steps .on b { background: #0e1a33; border-color: #0e1a33; color: #fff; }

@@ -1617,6 +1617,7 @@
   function pfOn() { const p = (data.settings || {}).portfolio; return !!(p && p.on !== false); }
   function pfApi() {
     return { db: db, ID: ID, me: me, data: function () { return data; }, items: items, statusOf: statusOf, canEdit: function () { return canEdit; }, openDrawer: openDrawer, patch: patch, toast: toast, fail: fail, modal: modal, renderView: renderView,
+      ws: function () { const k = A.key(me.email); return { id: info.ws, area: info.area || wsInfo.area || "", isAdm: isAdm, meKey: k, canCreate: isAdm || wsInfo.owner === k }; },
       svc: function () { return svc; }, svcLoad: svcLoad };
   }
   function pfBlock(it, dis) {

@@ -155,6 +155,70 @@
     if (st.item) { const it = A.data().items[st.item]; h += " › <span>" + esc(it ? it.title : "") + "</span>"; }
     return h + "</nav>";
   }
+  /* ---------- several portfolios in the workspace: each one is a planning with settings.portfolio.on ---------- */
+  let list$ = null, listFor = "";
+  function loadList() {
+    const w = A.ws && A.ws(); if (!w || !w.id || listFor === A.ID) return; listFor = A.ID; list$ = null;
+    A.db.ref("workspaces/" + w.id + "/plannings").once("value").then(function (x) {
+      const v = x.val() || {};
+      return Promise.all(Object.keys(v).map(function (k) { return A.db.ref("planning/" + k + "/data/settings/portfolio/on").once("value").then(function (o) { return o.val() === true ? { id: k, title: v[k].title || k, created: v[k].created || 0 } : null; }, function () { return null; }); }));
+    }).then(function (l) { list$ = l.filter(Boolean).sort(function (a, b) { return a.created - b.created; }); rerender(); }, function () { list$ = []; });
+  }
+  function switcher() {
+    const w = A.ws && A.ws(); if (!w) return "";
+    const l = list$ || []; if (l.length < 2 && !w.canCreate) return "";
+    return '<div class="pf-sw">' + (l.length ? '<label><span>' + L("Portfolio", "Portfólio") + '</span><select id="pfSw">' + l.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === A.ID ? " selected" : "") + ">" + esc(p.title) + "</option>"; }).join("") + "</select></label>" : "") +
+      (l.length > 1 ? '<button class="pl-btn sm" data-act="compare">' + IC("dashboard", 14) + " " + L("Compare", "Comparar") + "</button>" : "") +
+      (w.canCreate ? '<button class="pl-btn sm" data-act="newpf">+ ' + L("New portfolio", "Novo portfólio") + "</button>" : "") + "</div>";
+  }
+  function slug(t) { return norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48); }
+  /* a blank portfolio, ready for an import; keeps the organisation and the appearance of the current one */
+  function create(title) {
+    const w = A.ws(), s = A.data().settings || {};
+    const lim = w.isAdm ? Promise.resolve(null) : Promise.all([A.db.ref("plans/" + w.meKey).once("value").then(function (x) { return x.val(); }, function () { return null; }), A.db.ref("workspaces/" + w.id + "/boards").once("value"), A.db.ref("workspaces/" + w.id + "/plannings").once("value")]).then(function (q) { const pl = window.CMPlan ? window.CMPlan(q[0]) : null; return pl && Object.keys(q[1].val() || {}).length + Object.keys(q[2].val() || {}).length >= pl.boards ? pl : null; });
+    return lim.then(function (over) {
+      if (over) throw new Error(L("Your plan allows ", "Seu plano permite ") + over.boards + L(" boards and plannings per workspace.", " quadros e planejamentos por workspace."));
+      const id = (slug(title) || "portfolio") + "-" + Math.random().toString(36).slice(2, 6), TS = window.firebase.database.ServerValue.TIMESTAMP, u = {}, p = S();
+      const inf = { title: title, ws: w.id, method: "hybrid", created: TS, createdBy: A.me.email }; if (w.area) inf.area = w.area;
+      const set = { prefix: (slug(title).replace(/-/g, "").slice(0, 5) || "pf").toUpperCase(), seq: 0, statuses: PF_STATUSES(), portfolio: { on: true, org: p.org || "", source: "GLPI", at: Date.now(), by: A.me.email } };
+      if (s.brand) set.brand = s.brand; if (p.year) set.portfolio.year = p.year; if (p.map) set.portfolio.map = p.map; if (p.order) set.portfolio.order = p.order;
+      u["planning/" + id + "/info"] = inf; u["planning/" + id + "/data"] = { settings: set }; u["workspaces/" + w.id + "/plannings/" + id] = { title: title, method: "hybrid", created: TS };
+      return A.db.ref().update(u).then(function () { return id; });
+    });
+  }
+  function newDialog() {
+    A.modal("<h2>" + L("New portfolio", "Novo portfólio") + '</h2><p class="muted small">' + L("It starts blank, in this same workspace. Then import the file and compare it with the others.", "Começa em branco, neste mesmo workspace. Depois é só importar o arquivo e comparar com os outros.") + '</p><form class="pl-form" id="pfNew"><label>' + L("Portfolio name", "Nome do portfólio") + '<input name="t" maxlength="80" required></label><div class="pl-row-end"><button type="button" class="pl-btn" data-close>' + L("Cancel", "Cancelar") + '</button><button class="pl-btn primary">' + L("Create", "Criar") + "</button></div></form>", function (box) {
+      const f = box.querySelector("#pfNew"); f.onsubmit = function (e) { e.preventDefault(); const t = f.t.value.trim(), b = f.querySelector(".primary"); if (!t || b.disabled) return; b.disabled = true; create(t).then(function (id) { location.href = "?id=" + encodeURIComponent(id); }, function (er) { b.disabled = false; A.fail(er); }); };
+    });
+  }
+  /* projects of another portfolio, with the same rules */
+  function projectsOf(D) {
+    const keep = A, ss = (D.settings || {}).statuses || PF_STATUSES();
+    A = Object.assign({}, keep, { data: function () { return D; }, items: function () { return Object.keys(D.items || {}).map(function (k) { return Object.assign({ id: k }, D.items[k]); }); }, statusOf: function (it) { return ss.find(function (x) { return x.id === it.status; }) || ss[0]; } });
+    try { return projects(); } finally { A = keep; }
+  }
+  function compareDialog() {
+    const others = (list$ || []).filter(function (p) { return p.id !== A.ID; }), mine = ((list$ || []).find(function (p) { return p.id === A.ID; }) || {}).title || L("This portfolio", "Este portfólio");
+    A.modal("<h2>" + L("Compare portfolios", "Comparar portfólios") + '</h2><div class="pf-sw"><label><span>' + esc(mine) + " × </span><select id=\"pfCmp\">" + others.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.title) + "</option>"; }).join("") + '</select></label></div><div id="pfCmpB"></div><div class="pl-row-end"><button type="button" class="pl-btn" data-close>' + L("Close", "Fechar") + "</button></div>", function (box) {
+      const card = box.querySelector(".pl-card"), sel = box.querySelector("#pfCmp"), out = box.querySelector("#pfCmpB"); card.classList.add("pf-impcard");
+      const load = function () {
+        const id = sel.value, nm = sel.options[sel.selectedIndex].text; out.innerHTML = '<p class="muted small">' + L("Loading…", "Carregando…") + "</p>";
+        A.db.ref("planning/" + id + "/data").once("value").then(function (x) {
+          if (sel.value !== id) return;
+          const a = projects(), b = projectsOf(x.val() || {}), key = function (p) { return p.gid ? "#" + p.gid : norm(p.title); }, ma = {}, mb = {};
+          a.forEach(function (p) { ma[key(p)] = p; }); b.forEach(function (p) { mb[key(p)] = p; });
+          const row = function (n, f) { const u = a.filter(f).length, v = b.filter(f).length, d = v - u; return "<tr><td>" + esc(n) + '</td><td class="num">' + u + '</td><td class="num">' + v + '</td><td class="num"><b>' + (d > 0 ? "+" : "") + d + "</b></td></tr>"; };
+          const rows = [row("Total", function () { return true; })].concat(SIT_ORDER.map(function (k) { return row(SIT[k].n(), function (p) { return p.sit === k; }); }), LEVEL_ORDER.map(function (k) { return row(LEVEL[k].n(), function (p) { return p.level === k; }); }), [row(ATT.late.n(), function (p) { return p.att === "late"; }), row(ATT.nodate.n(), function (p) { return p.att === "nodate"; })]);
+          const cell = function (p) { return p ? sitCell(p.sit) + " · " + p.progress + "% · " + fmtD(p.end) : '<span class="muted">' + L("not in this one", "não está neste") + "</span>"; };
+          const diff = Object.keys(Object.assign({}, ma, mb)).filter(function (k) { const p = ma[k], q = mb[k]; return !p || !q || p.sit !== q.sit || p.progress !== q.progress || p.end !== q.end; }).map(function (k) { return [ma[k], mb[k]]; }).sort(function (p, q) { return (p[0] || p[1]).title.localeCompare((q[0] || q[1]).title); });
+          const th = "<th>" + esc(mine) + "</th><th>" + esc(nm) + "</th>";
+          out.innerHTML = (b.length ? "" : '<p class="pf-warn">' + IC("alert", 14) + " " + esc(nm) + L(" is still blank.", " ainda está em branco.") + "</p>") + '<div class="pf-rev"><table class="rp-t pf-cmpt"><thead><tr><th>' + L("Indicator", "Indicador") + "</th>" + th + "<th>" + L("Difference", "Diferença") + "</th></tr></thead><tbody>" + rows.join("") + "</tbody></table></div>" +
+            (b.length ? '<h3 class="mt">' + L("Projects that differ", "Projetos com diferença") + " · " + diff.length + '</h3><div class="pf-rev"><table class="rp-t"><thead><tr><th>' + L("Project", "Projeto") + "</th>" + th + "</tr></thead><tbody>" + diff.map(function (p) { return '<tr><td class="nm">' + esc((p[0] || p[1]).title) + "</td><td>" + cell(p[0]) + "</td><td>" + cell(p[1]) + "</td></tr>"; }).join("") + "</tbody></table></div>" : "");
+        }, function (e) { out.innerHTML = '<p class="d-err">' + esc(e.message) + "</p>"; });
+      };
+      sel.onchange = load; load();
+    });
+  }
   function subline() {
     const s = S();
     return "PMO | " + L("Reference date: ", "Data-base: ") + fmtLong(s.ref) + " | " + L("Source: ", "Fonte: ") + esc(s.source || "GLPI") + (s.file ? " · " + esc(s.file) : "");
@@ -334,14 +398,15 @@
     A = api;
     useBrand();
     if (tip) tip.hidden = true;
+    loadList();
     const all = projects();
     if (!all.length) {
-      v.innerHTML = '<div class="rp pf">' + head(L("Portfolio", "Portfólio"), L("One page by island, BI-style, with drill-down down to the project and its ITSM tickets.", "One page por ilhas, no estilo BI, com drill-down até o projeto e os chamados do ITSM."), "") +
+      v.innerHTML = '<div class="rp pf">' + switcher() + head(L("Portfolio", "Portfólio"), L("One page by island, BI-style, with drill-down down to the project and its ITSM tickets.", "One page por ilhas, no estilo BI, com drill-down até o projeto e os chamados do ITSM."), "") +
         '<div class="pl-empty"><p>' + L("No projects yet. Import the GLPI project export (.xlsx or .csv) to build the portfolio.", "Ainda não há projetos. Importe a exportação de projetos do GLPI (.xlsx ou .csv) para montar o portfólio.") + "</p>" + (A.canEdit() ? '<button class="pl-btn primary" data-act="import">' + IC("upload", 15) + " " + L("Import GLPI export", "Importar exportação do GLPI") + "</button>" : "") + "</div></div>";
       bind(v); return;
     }
     if (st.island && !all.some(function (p) { return p.island === st.island; })) st.island = null;
-    v.innerHTML = '<div class="rp pf">' + crumbs() + (st.item ? projectView(all) : st.island ? islandView(all) : macro(all)) + "</div>";
+    v.innerHTML = '<div class="rp pf">' + switcher() + crumbs() + (st.item ? projectView(all) : st.island ? islandView(all) : macro(all)) + "</div>";
     bind(v);
   }
   function rerender() { A.renderView(); }
@@ -361,9 +426,10 @@
       const fn = function () { st.f[s.dataset.sel] = s.value; if (s.dataset.sel === "q") { clearTimeout(bind._t); bind._t = setTimeout(function () { rerender(); const q = document.querySelector('[data-sel="q"]'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 250); } else rerender(); };
       s.oninput = s.dataset.sel === "q" ? fn : null; s.onchange = s.dataset.sel === "q" ? null : fn;
     });
+    const sw = v.querySelector("#pfSw"); if (sw) sw.onchange = function () { location.href = "?id=" + encodeURIComponent(sw.value); };
     const cl = v.querySelector("[data-clear]"); if (cl) cl.onclick = function () { st.f = {}; rerender(); };
     const bl = v.querySelector("#pfBl"); if (bl) bl.onchange = function () { st.withBacklog = bl.checked; rerender(); };
-    v.querySelectorAll("[data-act]").forEach(function (b) { b.onclick = function () { const a = b.dataset.act; if (a === "import") importDialog(); else if (a === "csv") csv(); else if (a === "pdf") pdfDialog(); else if (a === "brand" && window.CMBrand) window.CMBrand.dialog(A); else if (a === "drawer") A.openDrawer(st.item); }; });
+    v.querySelectorAll("[data-act]").forEach(function (b) { b.onclick = function () { const a = b.dataset.act; if (a === "import") importDialog(); else if (a === "newpf") newDialog(); else if (a === "compare") compareDialog(); else if (a === "csv") csv(); else if (a === "pdf") pdfDialog(); else if (a === "brand" && window.CMBrand) window.CMBrand.dialog(A); else if (a === "drawer") A.openDrawer(st.item); }; });
     v.querySelectorAll("[data-svc]").forEach(function (b) { b.onclick = function () { const val = b.dataset.svc || null; A.patch(st.item, { pfSvc: val }).then(function () { A.toast(val ? L("Classified as ", "Classificado como ") + SVC[val].n() : L("Back to project only", "Voltou a ser só projeto")); }); }; });
     const ns = v.querySelector("#pfNoteSave"); if (ns) ns.onclick = function () { A.patch(st.item, { pfNote: (document.getElementById("pfNote").value || "").trim() || null }).then(function () { A.toast(L("Next step saved", "Encaminhamento salvo")); }); };
     /* hover tooltip for bars */
