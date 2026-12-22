@@ -1100,3 +1100,6 @@ div.pf-hbr:hover { background: none; }
   .tk-yc .pf-ycol b { font-size: 9px; letter-spacing: -.3px; }
   .tk-pair { gap: 1px; }
 }
+.pl-view.br-dark .tk-tile { color: color-mix(in srgb, var(--tc) 48%, #fff) !important; }
+.pl-view.br-on .tk-lh select { background: var(--br-card); color: var(--br-ink); border-color: var(--br-line); }
+.pl-view.br-dark .pf-tile:not(.on):not(:disabled):hover { background: color-mix(in srgb, var(--br-card) 84%, var(--br-ink)); }

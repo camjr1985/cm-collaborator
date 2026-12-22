@@ -80,7 +80,7 @@
   }
 
   /* ---------- view ---------- */
-  function tile(l, n, c, key, val, small) { const on = key && f[key] === val; return '<button class="pf-tile' + (on ? " on" : "") + '"' + (key ? ' data-set="' + key + '" data-v="' + esc(val) + '"' : " disabled") + ' style="color:' + c + '"><span class="pf-tl">' + esc(l) + "</span><b>" + n + "</b>" + (small ? '<small class="muted">' + esc(small) + "</small>" : "") + "</button>"; }
+  function tile(l, n, c, key, val, small) { const on = key && f[key] === val; return '<button class="pf-tile tk-tile' + (on ? " on" : "") + '"' + (key ? ' data-set="' + key + '" data-v="' + esc(val) + '"' : " disabled") + ' style="--tc:' + c + ';color:var(--tc)"><span class="pf-tl">' + esc(l) + "</span><b>" + n + "</b>" + (small ? '<small class="muted">' + esc(small) + "</small>" : "") + "</button>"; }
   function chart(M, on, click) {
     const mx = Math.max.apply(null, M.map(function (x) { return Math.max(x.o, x.r); }).concat([1]));
     return '<div class="pf-yc tk-yc">' + M.map(function (x, m) { const t = mName(m, true) + ": " + num(x.o) + " " + L("opened", "abertos") + ", " + num(x.r) + " " + L("resolved", "resolvidos"), tag = click ? "button" : "div"; return "<" + tag + ' class="pf-ycol' + (on === String(m) ? " on" : "") + '"' + (click ? ' data-set="m" data-v="' + m + '"' : "") + ' title="' + esc(t) + '" aria-label="' + esc(t) + '"><b>' + num(x.o) + '</b><span class="tk-pair"><i style="height:' + x.o / mx * 100 + "%;background:" + C_OPEN + '"></i><i style="height:' + x.r / mx * 100 + "%;background:" + C_DONE + '"></i></span><span class="m">' + esc(mName(m)) + "</span></" + tag + ">"; }).join("") + "</div>" + legend([[C_OPEN, L("Opened", "Abertos")], [C_DONE, L("Resolved", "Resolvidos")]]);
