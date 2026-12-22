@@ -313,11 +313,19 @@
   }
 
   /* ---------- views ---------- */
-  function actions() {
+  function actions(noCsv) {
     return '<button class="pl-btn sm" data-act="brand" title="' + L("Colours and logos", "Cores e logos") + '">' + IC("settings", 14) + " " + L("Appearance", "Aparência") + "</button>" + (A.canEdit() ? '<button class="pl-btn sm" data-act="import">' + IC("upload", 14) + " " + L("Load projects and tickets", "Carregar projetos e chamados") + "</button>" : "") +
-      '<button class="pl-btn sm" data-act="csv">' + IC("export", 14) + " CSV</button>" +
+      (noCsv ? "" : '<button class="pl-btn sm" data-act="csv">' + IC("export", 14) + " CSV</button>") +
       '<button class="pl-btn sm primary" data-act="pdf">' + IC("export", 14) + " " + L("Executive PDF (A4)", "PDF executivo (A4)") + "</button>";
   }
+  /* two pages when the portfolio has both: 1 projects, 2 support tickets */
+  function two() { return !!(window.CMTickets && window.CMTickets.has(A)); }
+  function pageNames() { const y = yearOf() || (A.data().settings.tickets || {}).year || ""; return [L("Project results ", "Resultados de Projetos ") + y, L("Support results ", "Resultados de Suporte ") + y]; }
+  function pager(end) {
+    const n = pageNames(), p = st.pg === 2 ? 2 : 1, arrow = function (d, t, s) { return '<button class="pl-btn sm" data-page="' + (p + d) + '"' + (p + d < 1 || p + d > 2 ? " disabled" : "") + ' aria-label="' + t + '">' + s + "</button>"; };
+    return '<nav class="pf-pager' + (end ? " end" : "") + '" aria-label="' + L("Pages", "Páginas") + '">' + arrow(-1, L("Previous page", "Página anterior"), "←") + n.map(function (x, i) { return '<button class="pf-pg' + (p === i + 1 ? " on" : "") + '" data-page="' + (i + 1) + '"' + (p === i + 1 ? ' aria-current="page"' : "") + "><b>" + (i + 1) + "</b><span>" + esc(x) + "</span></button>"; }).join("") + arrow(1, L("Next page", "Próxima página"), "→") + '<small class="muted">' + L("Page ", "Página ") + p + L(" of ", " de ") + "2</small></nav>";
+  }
+  function supportPage() { const t = A.data().settings.tickets, org = S().org || ""; return head(esc((org ? org + " / " : "") + pageNames()[1]), L("Reference date: ", "Data-base: ") + fmtLong(S().ref) + " | " + L("Source: ", "Fonte: ") + "GLPI · " + esc(t.file || ""), actions(true)) + window.CMTickets.card(A); }
   function macro(all) {
     const org = S().org || "";
     const list = all.filter(function (p) { return pass(p); });
@@ -340,12 +348,12 @@
       isl.map(function (n) { const s = list.filter(function (p) { return p.island === n; }); return '<tr data-island="' + esc(n) + '" tabindex="0"><td class="pf-name">' + esc(n) + "</td>" + [s.length, count(s, "sit", "doing"), count(s, "sit", "blocked"), count(s, "sit", "backlog")].concat(cl.map(function (k) { return count(s, "sit", k); }), [count(s, "level", UI("Estratégico")), count(s, "level", UI("Tático")), count(s, "level", UI("Operacional")), count(s, "att", "late")]).map(function (x) { return '<td class="num">' + x + "</td>"; }).join("") + "</tr>"; }).join("") +
       '<tr class="tot"><td>TOTAL</td>' + [list.length, count(list, "sit", "doing"), count(list, "sit", "blocked"), count(list, "sit", "backlog")].concat(cl.map(function (k) { return count(list, "sit", k); }), [count(list, "level", UI("Estratégico")), count(list, "level", UI("Tático")), count(list, "level", UI("Operacional")), count(list, "att", "late")]).map(function (x) { return '<td class="num">' + x + "</td>"; }).join("") + "</tr></tbody></table></div>";
     const filtered = Object.keys(f).some(function (k) { return f[k]; });
-    return head(esc(org ? org + " / " : "") + L("Executive portfolio", "Portfólio executivo"), subline(), actions()) + filterBar(all) + tiles + att + (window.CMTickets ? window.CMTickets.top(A) : "") +
+    return head(esc(org ? org + " / " : "") + (two() ? esc(pageNames()[0]) : L("Executive portfolio", "Portfólio executivo")), subline(), actions()) + filterBar(all) + tiles + att +
       '<div class="pf-grid"><section class="rp-card"><h3>' + L("By island and situation", "Distribuição por ilha e situação") + '</h3><p class="muted small">' + L("Click an island to drill down; click a colour to filter.", "Clique na ilha para detalhar; clique numa cor para filtrar.") + "</p>" + bars + legend(sitsIn(list), SIT) + "</section>" +
       '<section class="rp-card"><h3>' + L("By level", "Distribuição por nível") + "</h3>" + seg(lvlParts(list), list.length) + legend(LEVEL_ORDER, LEVEL) +
       "<h3 class=\"mt\">" + L("Projects by unit (top 10)", "Projetos por unidade (top 10)") + "</h3>" + (ur.length ? hbars(ur, ur[0].n, "unit") : "") + "</section></div>" +
       (yearOf() && count(list, "level", UI("Estratégico")) ? '<section class="rp-card"><h3>' + L("Strategic results ", "Resultados estratégicos de ") + yearOf() + " · " + count(list, "level", UI("Estratégico")) + "</h3>" + projTable(list.filter(function (p) { return p.level === UI("Estratégico"); }), { island: true }) + "</section>" : "") +
-      (window.CMTickets ? window.CMTickets.card(A) : "") + yearView(list, f) +
+      yearView(list, f) +
       '<section class="rp-card"><h3>' + L("Portfolio by island", "Carteira por ilha") + "</h3>" + table + "</section>" +
       (filtered ? '<section class="rp-card"><h3>' + L("Projects in the filter", "Projetos no filtro") + " · " + list.length + "</h3>" + projTable(list, { island: true }) + "</section>" : "") +
       '<p class="pf-foot">' + L("Executive agenda: blockers, deadlines, capacity and decisions. Backlog is counted in the indicators; the detail by island leaves it out.", "Pauta executiva: bloqueios, prazos, capacidade e decisões. O backlog entra nos indicadores; o detalhe por ilha não inclui o backlog.") + "</p>";
@@ -411,7 +419,7 @@
       bind(v); return;
     }
     if (st.island && !all.some(function (p) { return p.island === st.island; })) st.island = null;
-    v.innerHTML = '<div class="rp pf">' + switcher() + crumbs() + (st.item ? projectView(all) : st.island ? islandView(all) : macro(all)) + "</div>";
+    v.innerHTML = '<div class="rp pf">' + switcher() + (two() && !st.item && !st.island ? pager() + (st.pg === 2 ? supportPage() : macro(all)) + pager(true) : crumbs() + (st.item ? projectView(all) : st.island ? islandView(all) : macro(all))) + "</div>";
     bind(v);
   }
   function rerender() { A.renderView(); }
@@ -435,6 +443,7 @@
     const cl = v.querySelector("[data-clear]"); if (cl) cl.onclick = function () { st.f = {}; rerender(); };
     const bl = v.querySelector("#pfBl"); if (bl) bl.onchange = function () { st.withBacklog = bl.checked; rerender(); };
     if (window.CMTickets) window.CMTickets.bind(v, A, rerender);
+    v.querySelectorAll("[data-page]").forEach(function (b) { b.onclick = function () { st.pg = Number(b.dataset.page); rerender(); v.scrollTop = 0; window.scrollTo(0, 0); }; });
     v.querySelectorAll("[data-act]").forEach(function (b) { b.onclick = function () { const a = b.dataset.act; if (a === "import") loadDialog(); else if (a === "newpf") newDialog(); else if (a === "compare") compareDialog(); else if (a === "csv") csv(); else if (a === "pdf") pdfDialog(); else if (a === "brand" && window.CMBrand) window.CMBrand.dialog(A); else if (a === "drawer") A.openDrawer(st.item); }; });
     v.querySelectorAll("[data-svc]").forEach(function (b) { b.onclick = function () { const val = b.dataset.svc || null; A.patch(st.item, { pfSvc: val }).then(function () { A.toast(val ? L("Classified as ", "Classificado como ") + SVC[val].n() : L("Back to project only", "Voltou a ser só projeto")); }); }; });
     const ns = v.querySelector("#pfNoteSave"); if (ns) ns.onclick = function () { A.patch(st.item, { pfNote: (document.getElementById("pfNote").value || "").trim() || null }).then(function () { A.toast(L("Next step saved", "Encaminhamento salvo")); }); };
@@ -824,5 +833,5 @@
     const ps = parse(rows, map); if (meta.year) ps.rows = ps.rows.filter(function (x) { return inYear(x, meta.year); });
     return apply(ps, { org: meta.org, ref: meta.ref, map: map, file: meta.file, year: meta.year });
   }
-  window.CMPortfolio = { render: render, importDialog: function (api) { A = api || A; importDialog(); }, loadDialog: function (api) { A = api || A; loadDialog(); }, importRows: function (rows, meta, api) { A = api || A; return importRows(rows, meta); }, _parse: parse, _sitFromState: sitFromState, pdfDialog: function (api) { A = api || A; pdfDialog("tickets"); }, csvRows: csvRows, pdfHtml: function (o, api) { A = api || A; return pdfHtml(o); }, reset: function () { st.island = null; st.item = null; st.f = {}; } };
+  window.CMPortfolio = { render: render, importDialog: function (api) { A = api || A; importDialog(); }, page: function (n) { st.pg = n; st.island = null; st.item = null; }, loadDialog: function (api) { A = api || A; loadDialog(); }, importRows: function (rows, meta, api) { A = api || A; return importRows(rows, meta); }, _parse: parse, _sitFromState: sitFromState, pdfDialog: function (api) { A = api || A; pdfDialog("tickets"); }, csvRows: csvRows, pdfHtml: function (o, api) { A = api || A; return pdfHtml(o); }, reset: function () { st.island = null; st.item = null; st.f = {}; } };
 })();

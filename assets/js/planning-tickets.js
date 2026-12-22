@@ -156,7 +156,6 @@
   function sum(k) { return sumOf(A.data().settings, k); }
   function has(api) { A = api; return !!sum(); }
   function strip(s) { return '<div class="pf-tiles small">' + tile(L("Tickets", "Chamados"), num(s.n), "var(--ink)") + tile(L("Open", "Em aberto"), num(opened(s)), "#b42318") + tile(L("Resolved", "Resolvidos"), pct(s.sv, s.n), "#1b7f4b") + tile(L("Resolved within 24 h", "Resolvidos em até 24 h"), pct(s.d1, s.sv), "#1b7f4b") + tile(L("Median time to resolve", "Tempo mediano de solução"), dur(s.med), "var(--ink)") + tile(L("Open for over 30 days", "Abertos há mais de 30 dias"), num(s.old), "#b42318") + "</div>"; }
-  function top(api) { A = api; const s = sum(); return s ? strip(s) : ""; }
   function sbars(g, name, click) { const mx = Math.max.apply(null, g.map(function (x) { return x[1]; }).concat([1])), tag = click ? "button" : "div"; return '<div class="pf-hb">' + g.map(function (x) { return "<" + tag + ' class="pf-hbr tk-hbr"' + (click ? ' data-tku="' + esc(x[0]) + '"' : "") + ' title="' + esc(name(x[0])) + '"><span class="l">' + esc(name(x[0])) + '</span><span class="t"><i style="width:' + x[1] / mx * 100 + '%"></i></span><b>' + num(x[1]) + '</b><small class="muted">' + (x[2] ? num(x[2]) + " " + L("open", "em aberto") : "") + "</small></" + tag + ">"; }).join("") + "</div>"; }
   function card(api) {
     A = api; let s = sum(unit); if (!s) { unit = ""; s = sum(); } if (!s) return ""; const id = function (x) { return x || NONE(); }, list = !S().nolist;
@@ -259,10 +258,10 @@
         saving = true; go.disabled = back.disabled = true; go.textContent = L("Importing…", "Importando…");
         const y = Number(fm.year.value) || y0, at = Date.now(), cfg = { on: true, title: title.trim(), year: y, ref: P.ref, root: P.root, n: P.rows.length, at: at, by: A.me.email, file: file, cols: cols, states: Object.keys(states).map(function (v) { return { n: v, s: states[v] }; }) };
         const D = A.data(); const keep = A; A = Object.assign({}, keep, { data: function () { return { settings: Object.assign({}, D.settings, { tickets: cfg }) }; } }); cfg.sum = JSON.stringify(fullSum(P.rows, y)); A = keep;
-        const rows = P.rows; gz(encode(rows)).then(function (z) { const u = {}; u["tickets"] = { z: z, n: rows.length, at: at, by: A.me.email, file: file }; u["data/settings/tickets"] = cfg; return A.db.ref("planning/" + A.ID).update(u); }).then(function () { pack = rows; packAt = at; f = f0(); page = 0; unit = ""; close(); A.toast(num(rows.length) + " " + L("tickets imported", "chamados importados")); A.go("portfolio"); if (after) after(); }, function (er) { saving = false; back.disabled = go.disabled = false; go.textContent = L("Confirm import", "Confirmar importação"); A.fail(er); });
+        const rows = P.rows; gz(encode(rows)).then(function (z) { const u = {}; u["tickets"] = { z: z, n: rows.length, at: at, by: A.me.email, file: file }; u["data/settings/tickets"] = cfg; return A.db.ref("planning/" + A.ID).update(u); }).then(function () { pack = rows; packAt = at; f = f0(); page = 0; unit = ""; close(); A.toast(num(rows.length) + " " + L("tickets imported", "chamados importados")); if (window.CMPortfolio.page) window.CMPortfolio.page(2); A.go("portfolio"); if (after) after(); }, function (er) { saving = false; back.disabled = go.disabled = false; go.textContent = L("Confirm import", "Confirmar importação"); A.fail(er); });
       };
       draw(); if (preset) { const dt = new DataTransfer(); dt.items.add(preset); fm.file.files = dt.files; fm.file.onchange(); }
     });
   }
-  window.CMTickets = { render: render, card: card, top: top, has: has, bind: bindCard, sumOf: sumOf, opened: opened, dur: dur, pdf: pdf, importDialog: function (api, file, after) { A = api; importDialog(file, after); } };
+  window.CMTickets = { render: render, card: card, has: has, bind: bindCard, sumOf: sumOf, opened: opened, dur: dur, pdf: pdf, importDialog: function (api, file, after) { A = api; importDialog(file, after); } };
 })();
